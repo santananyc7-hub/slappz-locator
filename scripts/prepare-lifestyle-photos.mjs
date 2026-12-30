@@ -29,7 +29,6 @@ import path from 'node:path';
 
 const SRC = 'brand/source/lifestyle';
 const OUT = 'public/brand/slappz/lifestyle';
-const CAMPAIGN = 'public/brand/slappz/campaign';
 const ASPECT = 4 / 5;
 const WIDTH = 1100;
 const QUALITY = 82;

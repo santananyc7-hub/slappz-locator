@@ -19,7 +19,7 @@ export function WhereSlappzHits({ retailers }: { retailers: Retailer[] }) {
       id="where-slappz-hits"
       kicker="LOCATIONS"
       title="BOROUGH BY BOROUGH"
-      lead="Where it's landed so far. New York only — when that changes, this list changes with it."
+      lead="Every market it has reached so far. New York only — when that changes, so does this."
       cta={{ label: 'VIEW ALL LOCATIONS', href: '/where-to-buy-slappz' }}
     >
       <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">

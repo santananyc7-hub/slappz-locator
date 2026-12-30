@@ -144,10 +144,16 @@ layer is drawn over it from live conditions. `src/lib/scene.ts` is the whole of 
 - **It fails to night, silently.** Every error path returns the clear-night scene the site
   shipped with. A hero showing the wrong weather is a cosmetic miss; a hero showing nothing
   is a broken homepage. Do not make this throw.
-- **Three frames**, night / golden / day, the same street and truck regenerated at each time
-  so only the light changes. **The video loop is night-only** — it was generated from the
-  night still, and playing it over a day frame would cross-fade one time of day into
-  another.
+- **Three frames**, night / golden / day, the same shot regenerated at each time so only
+  the light changes. The setting is under a steel bridge in winter — bare trees, dry
+  cobbles, the skyline across the water, and SLAPPZ's SSR as the only strong colour.
+  `golden` holds the EVENING frame, which SLAPPZ chose as the look.
+- **The video loop belongs to ONE phase** — currently evening. It is generated FROM that
+  phase's still, so playing it over another phase would cross-fade one time of day into
+  another. Change the phase and the loop has to be regenerated with it.
+- **The SSR is a hardtop, not a convertible.** Generators default to drawing it open, and
+  SLAPPZ caught it. Any regenerated frame must state the roof is closed — solid roof panel,
+  full windshield frame, windows up — and the result has to be checked before it ships.
 - **Weather is CSS**, a few hundred bytes, no canvas and no library, all of it under
   `motion-safe:` so reduced-motion keeps the colour and loses the movement.
 

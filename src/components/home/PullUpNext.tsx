@@ -76,8 +76,8 @@ export function PullUpNext() {
               <span className="text-acid">AREA</span>
             </h2>
             <p className="mt-5 max-w-md text-[16px] leading-relaxed text-muted">
-              SLAPPZ moves shop by shop. Tell us where you are and which shop you want it in —
-              that&apos;s how the next market gets picked.
+              This moves one shop at a time. Tell us your area and the shop you want it in —
+              that&apos;s how we decide where to go next.
             </p>
           </div>
 

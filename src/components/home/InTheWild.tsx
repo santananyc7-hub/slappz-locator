@@ -66,7 +66,7 @@ export function InTheWild() {
       // product in hand", and CLAUDE.md describes the brand as one that "shows up in
       // person". Concrete about behaviour, which is what the three tiles below evidence.
       title="WE SHOW UP"
-      lead="The city it all comes out of. There's more on Instagram."
+      lead="The city it comes out of. There's more of it on Instagram."
     >
       <div className="grid gap-2.5 sm:grid-cols-3">
         {TILES.map((tile, i) => (

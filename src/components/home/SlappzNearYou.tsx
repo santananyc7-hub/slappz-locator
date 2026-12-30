@@ -26,7 +26,7 @@ export function SlappzNearYou({ retailers }: { retailers: Retailer[] }) {
     <Section
       kicker="VERIFIED RETAILERS"
       title="WHO'S GOT IT"
-      lead="A few of the shops keeping it on the shelf. Drop your ZIP in the locator above for the ones closest to you."
+      lead="A few of the shops keeping it stocked. Search your ZIP up top for the closest ones."
       cta={{ label: 'SEARCH BY ZIP', href: '/#locator' }}
     >
       <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">

@@ -44,8 +44,9 @@ export function ThisIsSlappz() {
             </h2>
 
             <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-paper sm:text-[19px]">
-              We started SLAPPZ because we wanted a pre-roll we&apos;d actually smoke
-              ourselves — and we wanted it to come from here.
+              We built SLAPPZ around a pre-roll we&apos;d smoke ourselves, rolled in the
+              borough we&apos;re from. Everything since has been about getting it onto more
+              shelves without changing what&apos;s in it.
             </p>
 
             <div className="mt-4 max-w-lg space-y-3 text-[15px] leading-relaxed text-muted">

@@ -3,7 +3,7 @@
 import { useMediaQuery } from '@/lib/useMediaQuery';
 
 /**
- * Hero ambient loop — the SSR rolling under the elevated line.
+ * Hero ambient loop — a slow winter evening under the bridge.
  *
  * Generated FROM the hero still it sits on top of, so the first frame matches the static
  * image and the handover is invisible. That pairing is the whole trick, and it is also why
@@ -21,8 +21,8 @@ import { useMediaQuery } from '@/lib/useMediaQuery';
  *      The image is what paints; this is decoration arriving later.
  *   4. `preload="none"`, so it costs nothing until the browser chooses to fetch it.
  *
- * The file is a palindrome — the generated clip followed by its own reverse — so `loop`
- * returns to frame one with no visible cut. Do not replace it with a one-way clip without
+ * The file loops seamlessly because its tail is crossfaded into its head, so `loop` returns
+ * to frame one with no visible cut. Do not replace it with a one-way clip without
  * re-mirroring it; a hard jump every few seconds in a hero is worse than no motion at all.
  */
 export function HeroVideo({ poster }: { poster: string }) {
@@ -43,7 +43,7 @@ export function HeroVideo({ poster }: { poster: string }) {
       aria-hidden="true"
       tabIndex={-1}
     >
-      <source src="/brand/slappz/campaign/hero-ssr-loop.mp4" type="video/mp4" />
+      <source src="/brand/slappz/campaign/hero-bridge-loop.mp4" type="video/mp4" />
     </video>
   );
 }

@@ -30,8 +30,8 @@ export function CarrySlappz() {
         </h2>
 
         <p className="mt-5 max-w-lg text-[16px] leading-relaxed text-muted">
-          We&apos;ll visit your shop, meet the team, leave samples and talk about
-          getting SLAPPZ 1g pre-rolls on your shelves.
+          We&apos;ll come to the shop, meet your budtenders, leave samples and work out
+          what the 1g pre-rolls look like on your shelf.
         </p>
 
         <ul className="mt-9 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">

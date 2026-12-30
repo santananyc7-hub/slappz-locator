@@ -111,7 +111,7 @@ export default async function Page({
         <Section
           kicker="PRODUCTS"
           title="THE LINEUP"
-          lead="1g pre-rolls. Pick the one you want, then find who has it."
+          lead="Four flavors, one gram each. Pick yours, then find who has it."
           cta={{ label: 'VIEW ALL', href: '/products' }}
         >
           <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">

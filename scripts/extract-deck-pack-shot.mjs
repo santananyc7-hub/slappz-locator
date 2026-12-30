@@ -59,10 +59,19 @@ const HEADER = 0.09;
 const TUBE_MAX_L = 110;
 const TUBE_MIN_CHROMA = 42;
 /**
- * Pull the silhouette in by this many working pixels before using it. Whatever survives the
- * test above, the outermost pixel of any cut edge is still part plate by anti-aliasing.
+ * Pull the silhouette in by this many working pixels before using it.
+ *
+ * Sized by MEASUREMENT, not by eye. The cut edge keeps a bright rim — part plate bleed, part
+ * the specular highlight running down a glossy cylinder — and at ERODE = 5 it survived: the
+ * outermost three rows of the finished 163px-tall shot were still rgb(~210) and fully
+ * opaque, which is what SLAPPZ was seeing as a white background. Three output rows is about
+ * fourteen working pixels at this scale, so this clears it with margin.
+ *
+ * If the working width or the output size changes, re-measure rather than assuming this
+ * number still covers it: profile the first rows of a finished shot and find where the
+ * values drop to the product.
  */
-const ERODE = 5;
+const ERODE = 6;
 /** A row counts as tube only if its span is at least this fraction of the widest span. */
 const SPAN_FLOOR = 0.45;
 /** Final served width, matching the existing pack shots. */
@@ -85,17 +94,53 @@ const isTube = (i) => {
   return max <= TUBE_MAX_L || max - min >= TUBE_MIN_CHROMA;
 };
 
-// Pass 1 — per-row extent of the tube.
+/**
+ * Pass 1 — per-row extent of the tube: the run cluster, not the bounding box.
+ *
+ * Two earlier readings of "extent" both failed, and the reason is worth keeping.
+ *
+ * Taking the row's first and last matching pixel put a grey RECTANGLE around every pack
+ * shot. `isTube` accepts dark pixels, because the tube's crimped ends and unlit side are
+ * dark, and the deck's plate carries a dark vignette into the corners of the page. Those
+ * corner pixels matched, so each row's extent reached the page edge and the silhouette
+ * became the bounding box — a filled rectangle whose soft edge read as a frame on the card.
+ *
+ * Taking only the LONGEST run shredded the tube into stripes: the artwork on the label is
+ * bright and unsaturated in places, so `isTube` drops out inside the product and one row is
+ * many short runs, not one.
+ *
+ * So: start from the longest run and absorb neighbouring runs while the gap stays small.
+ * Gaps inside the label are tens of pixels; the vignette specks sit hundreds of pixels away
+ * at the page edge and are never reached. This keeps the product whole and the page out.
+ */
+const GAP_MAX = Math.round(W * 0.012);
+
 const rows = [];
 let widest = 0;
 for (let y = top; y < H; y++) {
-  let lo = -1, hi = -1;
-  for (let x = 0; x < W; x++) {
-    if (isTube((y * W + x) * C)) {
-      if (lo < 0) lo = x;
-      hi = x;
+  const runs = [];
+  let runStart = -1;
+  for (let x = 0; x <= W; x++) {
+    const on = x < W && isTube((y * W + x) * C);
+    if (on) {
+      if (runStart < 0) runStart = x;
+    } else if (runStart >= 0) {
+      runs.push([runStart, x - 1]);
+      runStart = -1;
     }
   }
+
+  let lo = -1, hi = -1;
+  if (runs.length) {
+    let best = 0;
+    for (let i = 1; i < runs.length; i++) {
+      if (runs[i][1] - runs[i][0] > runs[best][1] - runs[best][0]) best = i;
+    }
+    [lo, hi] = runs[best];
+    for (let i = best - 1; i >= 0 && lo - runs[i][1] <= GAP_MAX; i--) lo = runs[i][0];
+    for (let i = best + 1; i < runs.length && runs[i][0] - hi <= GAP_MAX; i++) hi = runs[i][1];
+  }
+
   const span = lo < 0 ? 0 : hi - lo + 1;
   rows[y] = { lo, hi, span };
   if (span > widest) widest = span;
@@ -144,7 +189,29 @@ const rgb = await src
   .clone()
   .removeAlpha()
   .extract({ left: xLeft, top: yTop, width: cropW, height: cropH })
+  .raw()
   .toBuffer();
+
+/**
+ * Black out every pixel the mask does not keep, BEFORE the resize.
+ *
+ * This is what actually produced the white edge, and it is worth understanding because no
+ * amount of eroding fixes it. Zeroing alpha hides a pixel; it does not change its colour.
+ * The pixels just outside the silhouette were still bright plate, so when the image was
+ * scaled from 680px down to 165px, each output pixel averaged its neighbours — visible
+ * product AND invisible plate — and the bright plate bled back in along the whole edge as a
+ * near-white rim, fully opaque.
+ *
+ * With the hidden pixels set to black, that same bleed is black, which on the cards' near
+ * black surface cannot be seen at all.
+ */
+for (let i = 0, p = 0; i < rgb.length; i += 3, p += 1) {
+  if (alpha[p] === 0) {
+    rgb[i] = 0;
+    rgb[i + 1] = 0;
+    rgb[i + 2] = 0;
+  }
+}
 
 // A one-pixel blur on the mask alone softens the eroded edge without letting any plate back
 // in — the blur can only make edge pixels MORE transparent, never less.
@@ -152,7 +219,7 @@ const softAlpha = await sharp(alpha, { raw: { width: cropW, height: cropH, chann
   .blur(1.2)
   .toBuffer();
 
-const cut = await sharp(rgb)
+const cut = await sharp(rgb, { raw: { width: cropW, height: cropH, channels: 3 } })
   .joinChannel(softAlpha, { raw: { width: cropW, height: cropH, channels: 1 } })
   .png()
   .toBuffer();

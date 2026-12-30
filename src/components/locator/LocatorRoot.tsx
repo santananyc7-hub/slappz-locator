@@ -268,7 +268,7 @@ export function LocatorRoot({
               trade when there are only two hand-cut sources to begin with. */}
           <picture>
             <source media="(min-width: 640px)" srcSet={SCENE_FRAMES[scene.phase].wide} />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
+
             <img
               src={SCENE_FRAMES[scene.phase].tall}
               alt=""
@@ -282,7 +282,7 @@ export function LocatorRoot({
           {/* Ambient loop over the still — desktop only, never on reduced motion, and it
               mounts after hydration so it cannot delay LCP. See HeroVideo. The poster is
               the still already painted underneath, so a stall shows no seam. */}
-          {scene.phase === 'night' && <HeroVideo poster={SCENE_FRAMES.night.wide} />}
+          {scene.phase === 'golden' && <HeroVideo poster={SCENE_FRAMES.golden.wide} />}
 
           {/* Live weather, over the frame and under the scrim, so the scrim keeps the type
               legible whatever the sky is doing. */}
@@ -346,7 +346,7 @@ export function LocatorRoot({
               hero is a leaf or a wisp of smoke, and § BRAND RULE bans both outright — along
               with Rasta palettes and neon-green-on-black dispensary templates. The honest
               signals available to this brand are the words and the product itself. */}
-          <p className="meta on-image rise mb-3 text-acid">NEW YORK CANNABIS · 1G PRE-ROLLS</p>
+          <p className="meta on-image rise mb-3 text-acid">NEW YORK · 1G PRE-ROLLS</p>
 
           <h1 className="rise">
             {/* Desktop is the LARGEST step, not a step down. This used to read
@@ -370,7 +370,7 @@ export function LocatorRoot({
               where a mid grey has almost nothing to separate it from the image behind. The
               hero is the one place the secondary text has to be as bright as the primary. */}
           <p className="on-image rise rise-1 mt-4 max-w-2xl text-[17px] leading-relaxed text-paper sm:text-[19px]">
-            Licensed New York dispensaries carrying SLAPPZ. Nearest first.
+            Search your ZIP and get the licensed shops carrying it, closest first.
           </p>
 
           <div className="rise rise-2 mt-7 max-w-3xl">
