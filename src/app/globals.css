@@ -257,6 +257,34 @@ body {
   97% { opacity: 0; }
 }
 
+/* Neon, two ways. See HeroNeon.tsx for why the hotspots sit where they do.
+
+   Both animate OPACITY ONLY — no transform, no filter, no box-shadow — so each hotspot stays
+   on the compositor and the hero costs nothing per frame on a phone.
+
+   The percentages are multiples of the element's resting opacity, not absolute values, which
+   is what lets four hotspots share two keyframes at four different brightnesses. */
+
+/* A working sign: a slow mains hum, never fully off. */
+@keyframes slappz-neon-glow {
+  0%, 100% { opacity: 0.82; }
+  38% { opacity: 1; }
+  63% { opacity: 0.74; }
+}
+
+/* A failing tube. Steady for most of the cycle, then a burst of stutter and a recovery.
+   `steps(1,end)` on the caller means these cut rather than ramp — a dimmer fading up and
+   down reads as breathing, and a real bad ballast snaps. */
+@keyframes slappz-neon-buzz {
+  0%, 56% { opacity: 1; }
+  58% { opacity: 0.25; }
+  60% { opacity: 0.95; }
+  62% { opacity: 0.3; }
+  65% { opacity: 1; }
+  67% { opacity: 0.45; }
+  70%, 100% { opacity: 1; }
+}
+
 @keyframes slappz-fade-in {
   from {
     opacity: 0;

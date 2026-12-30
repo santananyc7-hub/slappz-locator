@@ -21,9 +21,16 @@ import { useMediaQuery } from '@/lib/useMediaQuery';
  *      The image is what paints; this is decoration arriving later.
  *   4. `preload="none"`, so it costs nothing until the browser chooses to fetch it.
  *
- * The file is a palindrome — the generated clip followed by its own reverse — so `loop`
- * returns to frame one with no visible cut. Do not replace it with a one-way clip without
- * re-mirroring it; a hard jump every few seconds in a hero is worse than no motion at all.
+ * THE FILE IS NOT A PALINDROME, whatever this comment said before 2026-12-30. Measured by
+ * sampling mirrored frame pairs and diffing them: t=0 against t=9.166 comes back at 0.74
+ * mean absolute difference, so the loop point is clean — but t=1.5 against t=7.666 is 5.15
+ * and t=3.0 against t=6.166 is 3.19, which a mirrored file could not produce. It is a
+ * one-way clip whose first and last frames happen to match.
+ *
+ * That matters because the train overhead moves in one direction. A genuinely mirrored file
+ * would run it backwards for half of every cycle. Any replacement must keep this property:
+ * loop cleanly WITHOUT mirroring — `scripts/loopify.sh` does it by cross-fading the tail
+ * into the head. Do not "restore" the mirroring described by the old comment.
  */
 export function HeroVideo({ poster }: { poster: string }) {
   const isDesktop = useMediaQuery('(min-width: 1024px)');

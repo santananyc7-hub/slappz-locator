@@ -4,6 +4,8 @@ import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { HeroVideo } from './HeroVideo';
+import { HeroNeon } from './HeroNeon';
+import { HeroParallax } from './HeroParallax';
 import { HeroWeather } from './HeroWeather';
 import { SlappzWordmark } from '@/components/brand/SlappzWordmark';
 import { CheckIcon } from '@/components/brand/Icons';
@@ -266,22 +268,33 @@ export function LocatorRoot({
               the page that has to clear a five-second bar over cell data. A <picture>
               fetches exactly one. That costs next/image's automatic srcset, which is a fair
               trade when there are only two hand-cut sources to begin with. */}
-          <picture>
-            <source media="(min-width: 640px)" srcSet={SCENE_FRAMES[scene.phase].wide} />
-            <img
-              src={SCENE_FRAMES[scene.phase].tall}
-              alt=""
-              aria-hidden="true"
-              fetchPriority="high"
-              decoding="async"
-              className="absolute inset-0 h-full w-full object-cover object-center"
-            />
-          </picture>
+          {/* Pointer parallax wraps the ART ONLY — frame, loop, neon. Deliberately NOT the
+              scrim or the type: drifting the scrim would slide the measured contrast ramp
+              off the words it was tuned for, and drifting the type would move the search
+              box under the cursor. See HeroParallax. On touch it attaches nothing. */}
+          <HeroParallax>
+            <picture>
+              <source media="(min-width: 640px)" srcSet={SCENE_FRAMES[scene.phase].wide} />
+              <img
+                src={SCENE_FRAMES[scene.phase].tall}
+                alt=""
+                aria-hidden="true"
+                fetchPriority="high"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover object-center"
+              />
+            </picture>
 
-          {/* Ambient loop over the still — desktop only, never on reduced motion, and it
-              mounts after hydration so it cannot delay LCP. See HeroVideo. The poster is
-              the still already painted underneath, so a stall shows no seam. */}
-          {scene.phase === 'night' && <HeroVideo poster={SCENE_FRAMES.night.wide} />}
+            {/* Ambient loop over the still — desktop only, never on reduced motion, and it
+                mounts after hydration so it cannot delay LCP. See HeroVideo. The poster is
+                the still already painted underneath, so a stall shows no seam. */}
+            {scene.phase === 'night' && <HeroVideo poster={SCENE_FRAMES.night.wide} />}
+
+            {/* The signage buzzing. Pure CSS, every phase, phones included — it is the only
+                motion the mobile hero has, since the loop is desktop-only. Sits over the
+                loop so the night frame flickers too. See HeroNeon. */}
+            <HeroNeon />
+          </HeroParallax>
 
           {/* Live weather, over the frame and under the scrim, so the scrim keeps the type
               legible whatever the sky is doing. */}
