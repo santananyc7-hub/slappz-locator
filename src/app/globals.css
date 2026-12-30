@@ -235,6 +235,28 @@ body {
   animation-delay: 180ms;
 }
 
+/* Live hero weather — see components/locator/HeroWeather.tsx. Each layer is twice the
+   hero's height and translated by exactly half of itself, so the tile repeats with no seam
+   however long it runs. */
+@keyframes slappz-fall {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, 50%, 0); }
+}
+
+@keyframes slappz-haze {
+  from { opacity: 0.55; transform: translate3d(-2%, 0, 0); }
+  to { opacity: 1; transform: translate3d(2%, 0, 0); }
+}
+
+/* Sheet lightning: dark for most of the cycle, two quick strikes, then dark again. */
+@keyframes slappz-flash {
+  0%, 92%, 100% { opacity: 0; }
+  93% { opacity: 0.5; }
+  94% { opacity: 0.05; }
+  95% { opacity: 0.38; }
+  97% { opacity: 0; }
+}
+
 @keyframes slappz-fade-in {
   from {
     opacity: 0;

@@ -128,6 +128,35 @@ rather than dropping a loose file into `/public`.
 
 ---
 
+## LIVE HERO
+
+The hero is New York **right now**: the frame follows the city's time of day, and a weather
+layer is drawn over it from live conditions. `src/lib/scene.ts` is the whole of it.
+
+- **Source:** Open-Meteo. `$0 FREE SERVICE` — no key, no account, no billing, which is why it
+  was chosen over the alternatives (§ Stack: no API keys).
+- **Resolved on the SERVER**, cached 15 minutes. The hero is the LCP element; choosing it in
+  the browser would mean either holding it back for a fetch or painting the wrong frame and
+  swapping it. Server-side, the right `<picture>` is in the first HTML and costs no JS.
+- **New York's clock, not the visitor's.** Someone opening this in London at 2am is looking
+  at a photograph of Queens, and Queens is in the afternoon. One cached answer serves
+  everyone.
+- **It fails to night, silently.** Every error path returns the clear-night scene the site
+  shipped with. A hero showing the wrong weather is a cosmetic miss; a hero showing nothing
+  is a broken homepage. Do not make this throw.
+- **Three frames**, night / golden / day, the same street and truck regenerated at each time
+  so only the light changes. **The video loop is night-only** — it was generated from the
+  night still, and playing it over a day frame would cross-fade one time of day into
+  another.
+- **Weather is CSS**, a few hundred bytes, no canvas and no library, all of it under
+  `motion-safe:` so reduced-motion keeps the colour and loses the movement.
+
+`?scene=day&sky=rain` forces a combination **in development only** — it is guarded on
+NODE_ENV, because a hero that can be told to show the wrong city can be screenshotted
+showing the wrong city.
+
+---
+
 ## NAVIGATION VS HOMEPAGE
 
 These are two different problems and they get two different answers. **Do not make the

@@ -166,7 +166,10 @@ placed. The logo lockups are superseded by `/public/brand/slappz/logos/` — see
 
 | Asset | Source | Usage | Production ready |
 | --- | --- | --- | --- |
-| `hero-ssr-el-night.webp` | **AI-generated** (Higgsfield, GPT Image 2.5) | Homepage hero ≥640px + age-gate backdrop | 🟡 In use — generated, see note |
+| `hero-ssr-el-night.webp` | **AI-generated** (Higgsfield, GPT Image 2.5) | Homepage hero ≥640px, NIGHT + age-gate backdrop | 🟡 In use — generated, see note |
+| `hero-ssr-el-golden.webp` / `-tall` | **AI-generated** (Higgsfield, GPT Image 2.5) | Homepage hero, GOLDEN HOUR | 🟡 In use — generated |
+| `hero-ssr-el-day.webp` / `-tall` | **AI-generated** (Higgsfield, GPT Image 2.5) | Homepage hero, DAY | 🟡 In use — generated |
+| `hero-ssr-loop.mp4` | **AI-generated** (Higgsfield, Seedance 2.6) | Hero ambient loop, desktop + night only | 🟡 In use — 4s, 278KB |
 | `hero-ssr-el-night-tall.webp` | **AI-generated** (Higgsfield, GPT Image 2.5) | Homepage hero <640px | 🟡 In use — generated, see note |
 | `hero-queens-night.webp` | **AI-generated** (Recraft V4.1) | **Retired.** Superseded by the above | ⚪ Unplaced — kept, not deleted |
 | `hero-loop.mp4` | **AI-generated** (Seedance 2.0) | **Retired.** Was generated from `hero-queens-night` | ⚪ Unplaced — kept, not deleted |

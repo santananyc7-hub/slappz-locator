@@ -14,6 +14,7 @@ import { PullUpNext } from '@/components/home/PullUpNext';
 import { Faq, FAQS } from '@/components/home/Faq';
 import { CarrySlappz } from '@/components/home/CarrySlappz';
 import { geocode } from '@/lib/geocode';
+import { devSceneOverride, getScene } from '@/lib/scene';
 import { listActive, nearest } from '@/lib/repository/retailers';
 import { products } from '@/data/products';
 import { JsonLd } from '@/components/site/JsonLd';
@@ -45,6 +46,11 @@ export default async function Page({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const params = await searchParams;
+
+  // New York's time of day and weather, for the hero. Resolved here rather than in the
+  // browser so the right frame is in the first HTML — see lib/scene.ts. It never throws and
+  // never blocks the page: a failure returns the clear-night scene the site shipped with.
+  const scene = devSceneOverride(params) ?? (await getScene());
   const raw = params.q ?? params.zip;
   const query = (Array.isArray(raw) ? raw[0] : raw)?.trim() ?? '';
 
@@ -92,6 +98,7 @@ export default async function Page({
       <main>
         {/* 1 — FIND IT */}
         <LocatorRoot
+          scene={scene}
           allRetailers={allRetailers}
           initialQuery={query}
           initialResults={initialResults}

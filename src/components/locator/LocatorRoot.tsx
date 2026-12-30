@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { HeroVideo } from './HeroVideo';
+import { HeroWeather } from './HeroWeather';
 import { SlappzWordmark } from '@/components/brand/SlappzWordmark';
 import { CheckIcon } from '@/components/brand/Icons';
 import { NearestCard } from './NearestCard';
@@ -12,6 +13,7 @@ import { SearchPanel } from './SearchPanel';
 import { StickyCta } from './StickyCta';
 import { ZeroResults } from './ZeroResults';
 import { track } from '@/lib/analytics';
+import { DEFAULT_SCENE, SCENE_FRAMES, type Scene } from '@/lib/scene';
 import type { Coordinates, GeocodeResult, Retailer, RetailerResult } from '@/lib/types';
 
 /**
@@ -46,9 +48,16 @@ export function LocatorRoot({
   initialOrigin = null,
   initialStatus = 'idle',
   initialClosest = null,
+  scene = DEFAULT_SCENE,
 }: {
   /** Every active retailer, rendered before any search so the page answers the question on arrival. */
   allRetailers: Retailer[];
+  /**
+   * New York's time of day and weather right now, resolved on the server so the correct
+   * hero is already in the HTML. Defaults to clear night — the scene the site shipped with
+   * — so this component still renders if the lookup is skipped or fails.
+   */
+  scene?: Scene;
   initialQuery?: string;
   initialResults?: RetailerResult[] | null;
   initialOrigin?: GeocodeResult | null;
@@ -258,13 +267,10 @@ export function LocatorRoot({
               fetches exactly one. That costs next/image's automatic srcset, which is a fair
               trade when there are only two hand-cut sources to begin with. */}
           <picture>
-            <source
-              media="(min-width: 640px)"
-              srcSet="/brand/slappz/campaign/hero-ssr-el-night.webp"
-            />
+            <source media="(min-width: 640px)" srcSet={SCENE_FRAMES[scene.phase].wide} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/brand/slappz/campaign/hero-ssr-el-night-tall.webp"
+              src={SCENE_FRAMES[scene.phase].tall}
               alt=""
               aria-hidden="true"
               fetchPriority="high"
@@ -276,7 +282,11 @@ export function LocatorRoot({
           {/* Ambient loop over the still — desktop only, never on reduced motion, and it
               mounts after hydration so it cannot delay LCP. See HeroVideo. The poster is
               the still already painted underneath, so a stall shows no seam. */}
-          <HeroVideo poster="/brand/slappz/campaign/hero-ssr-el-night.webp" />
+          {scene.phase === 'night' && <HeroVideo poster={SCENE_FRAMES.night.wide} />}
+
+          {/* Live weather, over the frame and under the scrim, so the scrim keeps the type
+              legible whatever the sky is doing. */}
+          <HeroWeather weather={scene.weather} />
 
           {/* Scrim. Much lighter than the one the cab photograph needed, because this frame
               brings its own darkness — the left third is black in the source and the whole
