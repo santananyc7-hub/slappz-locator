@@ -177,18 +177,46 @@ placed. The logo lockups are superseded by `/public/brand/slappz/logos/` — see
 
 | Asset | Source | Usage | Production ready |
 | --- | --- | --- | --- |
-| `hero-ssr-el-night.webp` | **AI-generated** (Higgsfield, GPT Image 2.5) | Homepage hero ≥640px, NIGHT + age-gate backdrop | 🟡 In use — generated, see note |
-| `hero-ssr-el-golden.webp` / `-tall` | **AI-generated** (Higgsfield, GPT Image 2.5) | Homepage hero, GOLDEN HOUR | 🟡 In use — generated |
-| `hero-ssr-el-day.webp` / `-tall` | **AI-generated** (Higgsfield, GPT Image 2.5) | Homepage hero, DAY | 🟡 In use — generated |
-| `hero-ssr-loop.mp4` | **AI-generated** (Higgsfield, Seedance 2.6) | Hero ambient loop, desktop + night only | 🟡 In use — 4s, 278KB |
-| `hero-ssr-el-night-tall.webp` | **AI-generated** (Higgsfield, GPT Image 2.5) | Homepage hero <640px | 🟡 In use — generated, see note |
+| `hero-el-train-night.webp` / `-tall` | **AI-generated** (Higgsfield, Seedream 5.5) | Homepage hero, NIGHT + age-gate backdrop | 🟡 In use — generated, see note |
+| `hero-el-train-golden.webp` / `-tall` | **AI-generated** (Higgsfield, Seedream 5.5) | Homepage hero, GOLDEN HOUR | 🟡 In use — generated |
+| `hero-el-train-day.webp` / `-tall` | **AI-generated** (Higgsfield, Seedream 5.5) | Homepage hero, DAY | 🟡 In use — generated |
+| `hero-el-train-night-loop.mp4` | **AI-generated** (Higgsfield, Seedance 2.6) | Hero ambient loop, desktop, NIGHT | 🟡 In use — 4.3s, 299KB |
+| `hero-el-train-golden-loop.mp4` | **AI-generated** (Higgsfield, Seedance 2.6) | Hero ambient loop, desktop, GOLDEN | 🟡 In use — 4.3s, 208KB |
+| `hero-el-train-day-loop.mp4` | **AI-generated** (Higgsfield, Seedance 2.6) | Hero ambient loop, desktop, DAY | 🟡 In use — 4.3s, 241KB |
+| `hero-ssr-el-*.webp`, `hero-ssr-loop.mp4` | **AI-generated** (Higgsfield, GPT Image 2.5) | **Retired 2026-12-30.** The SSR under the el, superseded by the train | ⚪ Unplaced — kept, not deleted |
 | `hero-queens-night.webp` | **AI-generated** (Recraft V4.1) | **Retired.** Superseded by the above | ⚪ Unplaced — kept, not deleted |
 | `hero-loop.mp4` | **AI-generated** (Seedance 2.0) | **Retired.** Was generated from `hero-queens-night` | ⚪ Unplaced — kept, not deleted |
 | Blacklight shark/jellyfish artwork | 📎 IG reference | Reference only | 📎 Reference only |
 | Yellow-cab B2B graphic | 📎 IG reference | Future `/retailers` trade page | 🔴 Needed |
 | 2-year anniversary graphic | 📎 IG reference | Reference only | 📎 Reference only |
 
-> **`hero-ssr-el-night.webp` is generated imagery, not a photograph of anywhere real.** An
+> **THE HERO SCENE WAS REPLACED ON 2026-12-30.** It is now a graffiti-painted subway train
+> crossing an elevated line over an empty wet street — generated imagery, not a photograph of
+> anywhere real, and not a place SLAPPZ has been. Night came first (Higgsfield, Seedream 5.5,
+> 16:9, job `28dc11f4-12f8-46f4-a631-9470a66dc798`); golden (`f6abeac5-d574-486b-bff3-aa67da519669`)
+> and day (`446d1d6d-0840-47fb-b9c2-73cf373b8da7`) are RELIGHTS of that frame with the night
+> still passed back as an image reference, so the camera, the train and the street hold
+> across phases and only the light moves. Masters are 2720 × 1530; served copies are 2400 ×
+> 1357 webp, plus a 2:3 crop for the locator's own hero variant.
+>
+> **Why a graffitied train.** The R9 tube's art panel is a graffiti-covered subway car. The
+> hero is now a photograph of that same world, so the page and the product are one piece of
+> design rather than a product sitting on an unrelated backdrop. See CLAUDE.md
+> § PACKAGING LANGUAGE.
+>
+> **Each phase has its own loop** (Higgsfield, Seedance 2.6, 5s, generated from that phase's
+> own still), replacing the single night-only SSR clip. They are not interchangeable: the
+> night loop over the day frame cross-fades one time of day into another. Each is cut to a
+> seamless 4.25s by `scripts/loopify.sh`, which blends the tail back over the head — a
+> palindrome would have reversed the train's direction halfway through.
+>
+> **It clears the bar generated imagery has to clear here** (CLAUDE.md § NEVER): no logo, no
+> packaging, no real retailer, no identifiable person, and the graffiti is deliberately
+> illegible wildstyle so the frame carries no lettering that could read as a brand. Nothing
+> about it may be presented as a real place SLAPPZ was.
+
+> **RETIRED, kept for the reasoning.** `hero-ssr-el-night.webp` was generated imagery, not a
+> photograph of anywhere real. An
 > outer-borough street under an elevated line at night: wet asphalt throwing acid-green and
 > violet reflections, a train crossing the top with motion blur, and **SLAPPZ's yellow
 > Chevrolet SSR** parked at the kerb, three-quarter rear. Generated on Higgsfield (GPT Image

@@ -142,28 +142,40 @@ export async function getScene(): Promise<Scene> {
 }
 
 /**
- * The hero frame for a phase, landscape and portrait.
+ * The hero frame for a phase: landscape, portrait, and the ambient loop.
  *
- * Night is the frame the site shipped with. Day and golden are the same scene regenerated at
- * those times, so the camera, the truck and the street do not jump between phases — only the
- * light does.
+ * THE SCENE WAS REPLACED ON 2026-12-30. It used to be a yellow SSR parked under the
+ * elevated line. It is now a graffiti-painted subway train crossing that line over an empty
+ * wet street — the world printed on the R9 pre-roll tube, which is where the rest of the
+ * hero's design language comes from too (CLAUDE.md § PACKAGING LANGUAGE). SLAPPZ asked for
+ * it. The old `hero-ssr-el-*` frames and `hero-ssr-loop.mp4` are kept on disk and unused;
+ * nothing references them.
  *
- * The ambient video loop exists for NIGHT ONLY, because it was generated from the night
- * still. Playing it over a day frame would cross-fade one time of day into another, which is
- * exactly the mismatch that retired the previous loop. `HeroVideo` is rendered only when the
- * phase is night; do not loosen that without generating loops for the other frames.
+ * Night was generated first and the other two are RELIGHTS OF IT, so the camera, the train
+ * and the street do not jump between phases — only the light does. Keep that property: a
+ * phase frame regenerated on its own will not match its neighbours, and the phase can change
+ * under a visitor who leaves a tab open.
+ *
+ * EVERY PHASE NOW HAS A LOOP, which is new. Each one was generated FROM that phase's still,
+ * so the poster hands over to the video invisibly. They are not interchangeable: playing the
+ * night loop over the day frame cross-fades one time of day into another, which is the
+ * mismatch that retired an earlier loop. If a frame is ever regenerated, its loop has to be
+ * regenerated with it.
  */
-export const SCENE_FRAMES: Record<ScenePhase, { wide: string; tall: string }> = {
+export const SCENE_FRAMES: Record<ScenePhase, { wide: string; tall: string; loop: string }> = {
   night: {
-    wide: '/brand/slappz/campaign/hero-ssr-el-night.webp',
-    tall: '/brand/slappz/campaign/hero-ssr-el-night-tall.webp',
+    wide: '/brand/slappz/campaign/hero-el-train-night.webp',
+    tall: '/brand/slappz/campaign/hero-el-train-night-tall.webp',
+    loop: '/brand/slappz/campaign/hero-el-train-night-loop.mp4',
   },
   golden: {
-    wide: '/brand/slappz/campaign/hero-ssr-el-golden.webp',
-    tall: '/brand/slappz/campaign/hero-ssr-el-golden-tall.webp',
+    wide: '/brand/slappz/campaign/hero-el-train-golden.webp',
+    tall: '/brand/slappz/campaign/hero-el-train-golden-tall.webp',
+    loop: '/brand/slappz/campaign/hero-el-train-golden-loop.mp4',
   },
   day: {
-    wide: '/brand/slappz/campaign/hero-ssr-el-day.webp',
-    tall: '/brand/slappz/campaign/hero-ssr-el-day-tall.webp',
+    wide: '/brand/slappz/campaign/hero-el-train-day.webp',
+    tall: '/brand/slappz/campaign/hero-el-train-day-tall.webp',
+    loop: '/brand/slappz/campaign/hero-el-train-day-loop.mp4',
   },
 };

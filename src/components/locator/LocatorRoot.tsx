@@ -269,10 +269,23 @@ export function LocatorRoot({
             you are searching, which is why atmosphere works in this slot where a close-up
             product photograph did not.
 
-            The left third of the frame is already pure black in the source, which is why the
-            scrim below can be far lighter than the one the cab photograph needed: the
-            headline sits on darkness the image itself provides rather than on a gradient
-            painted over the top of it. */}
+            THE SCRIM IS TUNED TO FRAMES THAT NO LONGER EXIST, and this variant is not
+            currently rendered — the homepage uses `variant="section"`, with BrandHero's own
+            art window above it. It was tuned when the left third of the frame was pure
+            black, so the headline sat on darkness the image itself provided rather than on a
+            gradient painted over the top. The 2026-12-30 train frames are brighter there.
+            Measured mean contrast against the left third, unscrimmed:
+
+                frame            white     acid
+                old SSR night    15.6:1    10.1:1
+                train night      11.7:1     7.6:1
+                train golden     10.5:1     6.8:1
+                train day         5.2:1     3.4:1   <- large text only
+
+            Night and golden still clear AA comfortably. DAY DOES NOT for anything but large
+            display type. If this variant is ever brought back, darken the scrim for the day
+            frame before shipping it. This is the worked example CLAUDE.md § LIVE HERO points
+            at: nothing about the type changed, and the type still broke. */}
         <div className="absolute inset-0 -z-10">
           {/* ART DIRECTION, not just a resize. The hero box runs from 0.62 on a phone to 3.9
               on a wide monitor. A single landscape frame cover-cropped into a portrait box
@@ -302,7 +315,9 @@ export function LocatorRoot({
           {/* Ambient loop over the still — desktop only, never on reduced motion, and it
               mounts after hydration so it cannot delay LCP. See HeroVideo. The poster is
               the still already painted underneath, so a stall shows no seam. */}
-          {scene.phase === 'night' && <HeroVideo poster={SCENE_FRAMES.night.wide} />}
+          {/* One loop per phase since 2026-12-30 — see SCENE_FRAMES. Pass the loop that
+              belongs to the frame above it; they are not interchangeable. */}
+          <HeroVideo poster={SCENE_FRAMES[scene.phase].wide} src={SCENE_FRAMES[scene.phase].loop} />
 
           {/* Live weather, over the frame and under the scrim, so the scrim keeps the type
               legible whatever the sky is doing. */}

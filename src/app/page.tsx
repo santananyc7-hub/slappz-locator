@@ -120,6 +120,7 @@ export default async function Page({
           scene={scene}
           shopCount={allRetailers.length}
           markets={buildMarkets(allRetailers).map((m) => m.name)}
+          products={products}
         />
 
         {/* 2 — THE RANGE */}

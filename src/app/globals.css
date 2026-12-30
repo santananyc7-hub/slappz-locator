@@ -750,6 +750,254 @@ body {
 }
 
 /* =========================================================================
+   PACK SYSTEM
+   Added 2026-12-30. The hero's visual language is lifted off the R9 pre-roll
+   tube itself (/brand/ASSET_MANIFEST.md § 2), not invented for the web:
+
+     - the CIRCUIT TRACES printed on the pack's black right-hand panel
+     - the TORN COLLAGE edge that frames each SKU's art scene
+     - the CHROME strain plate
+     - the CATEGORY CHIP (acid or cab fill) and the 1G badge
+
+   Lifting the product's own graphic language is what makes the page fail
+   CLAUDE.md § DESIGN REVIEW TEST question 1 in the right direction: swap the
+   logo out and none of this reads as anyone else's, because it is printed on
+   something SLAPPZ actually sells.
+
+   Still no animation library, no canvas, no scroll library. Everything here
+   is CSS, and the REDUCED MOTION block below kills all of it.
+   ========================================================================= */
+
+/* --------------------------------------------------------- CIRCUIT TRACES
+   Light running along the pack's printed traces. Every animated path carries
+   pathLength="100" in the markup, so dash values are PERCENTAGES OF THE PATH
+   and one rule drives paths of wildly different lengths — without that, each
+   runner would need its own dasharray measured by hand. */
+
+.trace-run {
+  stroke-dasharray: var(--trace-dash, 7 93);
+  animation: slappz-trace var(--trace-duration, 7s) linear infinite;
+  animation-delay: var(--trace-delay, 0s);
+}
+
+@keyframes slappz-trace {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* The solder pads the traces run between, breathing out of phase with them. */
+.trace-node {
+  animation: slappz-node 4.2s ease-in-out infinite;
+  animation-delay: var(--trace-delay, 0s);
+}
+
+@keyframes slappz-node {
+  0%,
+  100% {
+    opacity: 0.22;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* ------------------------------------------------------------ PACK CYCLE
+   The hero steps through the four SKUs. Pack shot, chrome strain plate and
+   category chip are three separate stacks running the SAME keyframes with the
+   SAME per-cell delay, so they change together without a line of JavaScript
+   coordinating them.
+
+   FOUR IS BAKED INTO THE TIMING. A cell holds from 3% to 25% of the cycle —
+   that 25% is 1/4 — and the delay below divides by 4 to match. If the range
+   ever stops being four SKUs these percentages must be regenerated; HeroPack
+   slices to four so the hero degrades to the first four rather than breaking
+   silently. The 3% ramps overlap the outgoing cell's, which is what makes the
+   change a crossfade instead of a blink. */
+
+.pack-stack {
+  display: grid;
+}
+
+.pack-cell {
+  grid-area: 1 / 1;
+  opacity: 0;
+  animation: slappz-pack var(--pack-cycle, 13s) var(--ease-slappz) infinite;
+  animation-delay: calc(var(--pack-i, 0) * var(--pack-cycle, 13s) / 4);
+  will-change: opacity, transform;
+}
+
+@keyframes slappz-pack {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0);
+  }
+  2%,
+  25% {
+    opacity: 1;
+    transform: none;
+  }
+  27%,
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -28px, 0);
+  }
+}
+
+/* The pack shot drifts a few pixels while it is on screen, so the tube reads
+   as an object sitting in the frame rather than a PNG pasted on it. */
+.pack-float {
+  animation: slappz-float 9s ease-in-out infinite alternate;
+}
+
+@keyframes slappz-float {
+  from {
+    transform: translate3d(0, -5px, 0);
+  }
+  to {
+    transform: translate3d(0, 5px, 0);
+  }
+}
+
+/* ------------------------------------------------------------ CHROME PLATE
+   The strain name on the pack is bevelled chrome on black. The gradient is
+   the bevel; the sweep is the glint travelling across it.
+
+   `color` is set first and only replaced inside @supports, so a browser
+   without background-clip:text gets legible white type instead of invisible
+   transparent type. */
+
+.chrome {
+  color: #eef0f4;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .chrome {
+    background-image: linear-gradient(
+      172deg,
+      #ffffff 0%,
+      #e4e7ed 15%,
+      #979ca7 32%,
+      #ffffff 47%,
+      #a8adb8 60%,
+      #f3f5f9 76%,
+      #8d929d 100%
+    );
+    background-size: 230% 100%;
+    background-position: 115% 50%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: slappz-chrome var(--pack-cycle, 13s) var(--ease-slappz) infinite;
+    animation-delay: calc(var(--pack-i, 0) * var(--pack-cycle, 13s) / 4);
+  }
+}
+
+/* Glints once per cell, just after the name lands — not continuously, which
+   would turn a highlight into a shimmer. */
+@keyframes slappz-chrome {
+  0%,
+  6% {
+    background-position: 115% 50%;
+  }
+  18%,
+  100% {
+    background-position: -15% 50%;
+  }
+}
+
+/* -------------------------------------------------------------- TORN EDGE
+   The pack's art panel is cut with a ragged collage edge, not a straight
+   line. Two cuts: a bottom edge for the stacked phone layout, a left edge for
+   the two-column desktop one. The point counts are deliberately uneven so the
+   rag does not read as a repeating sawtooth. */
+
+@utility torn-bottom {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 9px),
+    93% calc(100% - 2px),
+    85% calc(100% - 8px),
+    77% calc(100% - 1px),
+    69% calc(100% - 11px),
+    60% calc(100% - 3px),
+    52% calc(100% - 9px),
+    44% 100%,
+    36% calc(100% - 5px),
+    27% calc(100% - 12px),
+    19% calc(100% - 2px),
+    10% calc(100% - 7px),
+    0 calc(100% - 2px)
+  );
+}
+
+@utility torn-left {
+  clip-path: polygon(
+    11px 0,
+    100% 0,
+    100% 100%,
+    3px 100%,
+    13px 91%,
+    4px 83%,
+    14px 74%,
+    2px 66%,
+    12px 57%,
+    5px 48%,
+    15px 39%,
+    3px 31%,
+    11px 22%,
+    4px 13%,
+    13px 6%
+  );
+}
+
+/* ------------------------------------------------------------ SCAN SWEEP
+   A band of light crossing the art panel, borrowed from the holographic strip
+   on the pack. One full-height element translated across its own height, so
+   it composites; the band is painted into its background rather than being a
+   second node. */
+
+.scan-band {
+  background: linear-gradient(
+    to bottom,
+    transparent 46%,
+    rgba(150, 230, 11, 0.16) 49.4%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(150, 230, 11, 0.16) 50.6%,
+    transparent 54%
+  );
+  animation: slappz-scan 9s linear infinite;
+}
+
+@keyframes slappz-scan {
+  0% {
+    transform: translate3d(0, -100%, 0);
+    opacity: 0;
+  }
+  14%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 100%, 0);
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------- CHIP CUT
+   The pack's HYBRID / INDICA / SATIVA chip has one clipped corner. It is the
+   hero's button shape too, so the primary action is wearing the product's own
+   furniture. */
+
+@utility chip-cut {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%);
+}
+
+/* =========================================================================
    REDUCED MOTION
    Collapse to opacity-only or nothing. Non-negotiable.
    ========================================================================= */
@@ -797,6 +1045,54 @@ body {
   .lift:hover,
   .lift:hover .lift-media {
     transform: none;
+  }
+
+  /* THE PACK SYSTEM, COLLAPSED.
+
+     The pack cycle is the one that needs care rather than a blanket `none`.
+     Every cell carries opacity:0 and is made visible only by the animation,
+     so killing the animation would leave an EMPTY hero. Cell 0 is pinned on
+     instead: the first SKU, its chrome plate and its chip, held still. The
+     other three stay hidden — they are decorative repeats of a range the page
+     lists in full two sections further down. */
+  .pack-cell {
+    animation: none;
+    transform: none;
+    opacity: 0;
+  }
+
+  .pack-cell-first {
+    opacity: 1;
+  }
+
+  .trace-run,
+  .trace-node,
+  .pack-float,
+  .scan-band,
+  .chrome {
+    animation: none;
+  }
+
+  /* Undashed, the runner becomes a solid coloured line across the whole hero
+     — including over the pack shot, which is the one place this field has to
+     stay in the background. Turned down to a printed trace. */
+  .trace-run {
+    stroke-dasharray: none;
+    stroke-opacity: 0.2;
+  }
+
+  .trace-node {
+    opacity: 0.5;
+  }
+
+  .pack-float {
+    transform: none;
+  }
+
+  /* The sweep has nowhere to rest that is not a bright bar across the art,
+     so it goes entirely rather than freezing mid-travel. */
+  .scan-band {
+    display: none;
   }
 
   .lift-rule {

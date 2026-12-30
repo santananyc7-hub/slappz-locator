@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 
 import { SlappzWordmark } from '@/components/brand/SlappzWordmark';
@@ -5,202 +6,247 @@ import { ArrowIcon } from '@/components/brand/Icons';
 import { HeroVideo } from '@/components/locator/HeroVideo';
 import { HeroWeather } from '@/components/locator/HeroWeather';
 import { CountUp } from '@/components/motion/CountUp';
+import { PackTraces } from '@/components/home/PackTraces';
+import { HeroPack } from '@/components/home/HeroPack';
 import { SCENE_FRAMES, type Scene } from '@/lib/scene';
+import type { Product } from '@/lib/types';
 
 /**
- * BRAND HERO — the top of the page since 2026-12-30, when SLAPPZ asked for a brand page
- * with the store locator at the bottom.
+ * BRAND HERO — rebuilt 2026-12-30 (second pass) around the R9 packaging.
  *
- * WHAT THIS REPLACED, AND THE RULE IT BENDS
- * -----------------------------------------
- * The locator's own photographic hero used to open the page with the ZIP search in it.
- * CLAUDE.md § NAVIGATION VS HOMEPAGE says the locator IS the homepage and stays first, and
- * § NORTH STAR wants someone off an Instagram link to know where to buy within seconds.
- * Moving the search below the fold is a real cost against both, and it is SLAPPZ's call —
- * they asked for it three times, escalating each time.
+ * WHAT WAS WRONG WITH THE FIRST ONE
+ * ---------------------------------
+ * It was a photograph with type on it. Good type, one nice piece of motion in
+ * the headline, and nothing about it that could only be SLAPPZ — which is
+ * exactly the failure CLAUDE.md § DESIGN REVIEW TEST question 1 is written to
+ * catch. SLAPPZ called it plain, and they were right.
  *
- * The cost is paid down rather than ignored: FIND A STORE is one of the two buttons in the
- * first screen and jumps straight to the locator, FIND SLAPPZ is the first item in the nav
- * on every breakpoint, and the skip link still targets it. The locator is one tap away from
- * the first screen on a phone — lower, not buried. If the five-second bar is ever measured
- * and missed, this is the first thing to put back.
+ * THE FIX IS THE PRODUCT'S OWN ARTWORK
+ * ------------------------------------
+ * The R9 tube is built as: a torn-edge window of NYC art, then a black panel
+ * routed with circuit traces carrying the strain name in chrome and a category
+ * chip. That is the composition this hero now uses, at page scale:
  *
- * THE IMAGE IS THE SAME ONE
- * -------------------------
- * Same live scene the locator hero used: New York's actual time of day, the weather layer
- * over it, the night loop on desktop. Nothing was regenerated for this — SLAPPZ asked for
- * the same images with a new layout. See CLAUDE.md § LIVE HERO; the rules there (server
- * resolved, fails to night, loop is night-only) are unchanged and still live in lib/scene.
+ *   ART WINDOW   the live New York scene, torn edge, weather over it
+ *   BLACK PANEL  circuit traces, the wordmark, the headline, the actions
+ *   SHELF BAND   the four packs cycling, each with its chrome plate and chip
  *
- * The h1 is the real wordmark plus a line that still carries the location language the page
- * title ranks on. It is NOT a second copy of the mark's alt text — see the note in
- * SlappzWordmark about the h1 reading twice.
+ * Nothing was generated for it. The scene is the same approved frame set, the
+ * pack shots are the ones already cut from the deck, and the trace field is
+ * markup. See CLAUDE.md § PACKAGING LANGUAGE.
+ *
+ * THE LIVE SCENE SURVIVES, IT IS JUST FRAMED NOW
+ * ----------------------------------------------
+ * § LIVE HERO is unchanged and still lives in lib/scene: server-resolved, New
+ * York's clock not the visitor's, three phases, night-only loop, fails to
+ * night silently. The only difference is that it now sits inside the torn
+ * window instead of behind everything — which is what the pack does with its
+ * own art, and what stops the hero reading as stock photography with a logo.
+ *
+ * FIND A STORE IS THE PRIMARY ACTION NOW
+ * --------------------------------------
+ * It used to be the outlined second button behind SEE THE RANGE. Moving the
+ * locator to the bottom of the page cost something against § NORTH STAR's
+ * five-second bar; making the route back to it the loudest thing in the first
+ * screen pays part of that back for free. Do not demote it again.
  */
 export function BrandHero({
   scene,
   shopCount,
   markets,
+  products,
 }: {
   scene: Scene;
   shopCount: number;
   /** Market names, already derived from the retailer data by the page. */
   markets: string[];
+  /** The live range. The shelf band cycles the first four. */
+  products: Product[];
 }) {
-  const stats: { value: number | string; label: string }[] = [
-    { value: 4, label: 'STRAINS' },
-    { value: '1G', label: 'EACH' },
-    { value: shopCount, label: 'LICENSED SHOPS' },
-  ];
-
   /**
    * The roulette takes the six best-stocked markets and repeats the first at
-   * the end, so the loop closes on an identical word. Six is what the keyframes
-   * in globals.css step through; fewer markets than that and the track simply
+   * the end, so the loop closes on an identical word. Six is what the
+   * keyframes in globals.css step through; fewer markets and the track simply
    * repeats sooner, which still reads correctly.
+   *
+   * It moved out of the h1 in this rebuild. In the headline it was carrying
+   * the whole hero; down here it is a live ticker under the actions, which is
+   * what it always actually was — a running statement of where the product is,
+   * taken from the retailer data, never typed (§ RETAILER RULES).
    */
   const roll = markets.slice(0, 6);
   const rollTrack = roll.length > 0 ? [...roll, roll[0]] : [];
+  const rollDuration = `${Math.max(rollTrack.length, 1) * 1.9}s`;
 
   return (
-    <section
-      id="top"
-      className="grain isolate relative overflow-hidden border-b border-hairline"
-    >
-      <div className="absolute inset-0 -z-10">
-        <picture>
-          <source media="(min-width: 640px)" srcSet={SCENE_FRAMES[scene.phase].wide} />
-          <img
-            src={SCENE_FRAMES[scene.phase].tall}
-            alt=""
-            aria-hidden="true"
-            fetchPriority="high"
-            decoding="async"
-            className="absolute inset-0 h-full w-full object-cover object-center"
-          />
-        </picture>
-
-        {scene.phase === 'night' && <HeroVideo poster={SCENE_FRAMES.night.wide} />}
-        <HeroWeather weather={scene.weather} />
-
-        {/* Scrim. Heavier at the bottom than the locator hero's was, because the type now
-            sits low in the frame rather than up in the dark left third — the subject is
-            allowed to own the middle of the image. Re-measure on any frame swap; there is a
-            worked example of that going wrong in LocatorRoot's scrim comment. */}
-        <div
-          className="absolute inset-0 lg:hidden"
-          style={{
-            background:
-              'linear-gradient(to bottom, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.42) 26%, rgba(0,0,0,0.5) 46%, rgba(0,0,0,0.88) 74%, #000 100%)',
-          }}
-        />
-        <div
-          className="absolute inset-0 hidden lg:block"
-          style={{
-            background:
-              'linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.16) 34%, rgba(0,0,0,0.62) 72%, #000 100%)',
-          }}
-        />
+    <section id="top" className="relative isolate overflow-hidden border-b border-hairline bg-ink">
+      {/* THE BLACK PANEL'S CIRCUIT FIELD. Masked away from the top-left corner,
+          where the wordmark and headline sit — the traces are atmosphere, and
+          atmosphere behind display type is just noise. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-90"
+        style={{
+          maskImage:
+            'radial-gradient(135% 120% at 4% 26%, transparent 0%, transparent 26%, #000 86%)',
+          WebkitMaskImage:
+            'radial-gradient(135% 120% at 4% 26%, transparent 0%, transparent 26%, #000 86%)',
+        }}
+      >
+        <PackTraces />
       </div>
 
-      {/* min-h in dvh, not vh — 100vh lies inside the Instagram in-app browser, which is
-          this site's primary runtime (CLAUDE.md § MOBILE-FIRST). */}
-      <div className="mx-auto flex min-h-[86dvh] max-w-[1400px] flex-col justify-end px-4 pt-24 pb-10 sm:px-6 sm:pt-28 sm:pb-14">
-        <Link
-          href="/#second-run"
-          className="meta rise mb-5 inline-flex min-h-11 w-fit items-center gap-2.5 bg-acid px-3.5 text-[12px] text-ink transition-transform hover:-translate-y-px sm:text-[13px]"
-        >
-          <span aria-hidden="true" className="inline-block h-2 w-2 bg-ink" />
-          SECOND RUN — OUT NOW
-        </Link>
+      <div className="mx-auto max-w-[1400px] px-4 pb-10 sm:px-6 sm:pb-14">
+        <div className="grid items-stretch gap-7 lg:grid-cols-[minmax(0,520px)_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[minmax(0,580px)_minmax(0,1fr)]">
+          {/* ---------------------------------------------------- ART WINDOW
+              Full-bleed strip above the type on a phone, a standing panel
+              beside it on a desktop — the two orientations the pack itself is
+              photographed in. The torn edge is on whichever side the black
+              panel meets it. */}
+          <div className="relative max-lg:torn-bottom lg:torn-left -mx-4 h-[18dvh] min-h-[132px] overflow-hidden sm:h-[22dvh] sm:-mx-6 lg:order-last lg:mx-0 lg:h-auto lg:min-h-[440px]">
+            {/* ONE FRAME, THROUGH next/image. Both of this window's shapes are
+                landscape — a full-width strip on a phone, a standing panel on a
+                desktop — so the tall frame, which exists for a PORTRAIT hero, was
+                the wrong crop at every size here and was being fetched for
+                nothing. With the pair down to one source there is no reason to
+                hand-roll a <picture>: next/image cuts the sizes, so a 390px phone
+                stops downloading a frame built for a 1440px monitor.
+                LocatorRoot's own hero still uses the pair and still has its
+                reasons — see the note there before changing that one. */}
+            <Image
+              src={SCENE_FRAMES[scene.phase].wide}
+              alt=""
+              aria-hidden="true"
+              fill
+              sizes="(min-width: 1024px) 62vw, 100vw"
+              priority
+              className="object-cover object-top lg:object-center"
+            />
 
-        <h1 className="rise rise-1">
-          <SlappzWordmark size="hero" alt="SLAPPZ" />
+            {/* Every phase has its own loop now, so the window moves whatever the clock
+                in New York says. HeroVideo is still desktop-only, still mounts after
+                hydration and still refuses to render under reduced motion — the rules in
+                that file are unchanged; only the night-only restriction is gone. */}
+            <HeroVideo
+              poster={SCENE_FRAMES[scene.phase].wide}
+              src={SCENE_FRAMES[scene.phase].loop}
+            />
+            <HeroWeather weather={scene.weather} />
 
-          {/* THE ROULETTE — the hero's one piece of headline motion.
-              The mark says the name; this says what it is and WHERE, and the
-              where is the part that moves.
+            {/* The holographic strip on the pack, running the window. */}
+            <div
+              aria-hidden="true"
+              className="scan-band pointer-events-none absolute inset-0"
+            />
 
-              It is a real sentence, not an effect bolted on: every market in
-              the track comes from the retailer data, so the line can never
-              claim somewhere SLAPPZ is not stocked (§ RETAILER RULES). The
-              full list is also in the DOM for a crawler and for anyone whose
-              animation never runs, which is why it is a <span> stack rather
-              than one element swapped by script. */}
-          <span className="display mt-3 block text-[34px] leading-[0.92] text-paper sm:mt-4 sm:text-[56px] lg:text-[66px]">
-            <span className="block">ON SHELVES IN</span>
+            {/* Just enough to seat the window into the black panel. The art is
+                meant to be SEEN here — it is not a backdrop for type any more,
+                so this is a fraction of the scrim the old full-bleed hero
+                needed. Re-measure it on any frame swap all the same. */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.05) 34%, rgba(0,0,0,0.3) 100%)',
+              }}
+            />
+          </div>
 
-            {rollTrack.length > 0 ? (
-              <span
-                className="roll relative mt-1 block text-acid"
-                // One item of the track, as a share of the whole track. The
-                // keyframes step by this, so the same CSS fits any list length.
-                style={
-                  {
-                    '--roll-step': `${100 / rollTrack.length}%`,
-                    '--roll-duration': `${rollTrack.length * 1.9}s`,
-                  } as React.CSSProperties
-                }
-              >
-                <span className="roll-track">
-                  {rollTrack.map((market, i) => (
-                    // The duplicate closing the loop is hidden from the
-                    // accessibility tree — it is the same word twice.
-                    <span key={`${market}-${i}`} aria-hidden={i === rollTrack.length - 1}>
-                      {market.toUpperCase()}
-                    </span>
-                  ))}
-                </span>
+          {/* ---------------------------------------------------- BLACK PANEL
+              min-h in dvh, not vh — 100vh lies inside the Instagram in-app
+              browser, this site's primary runtime (§ MOBILE-FIRST). */}
+          <div className="flex flex-col justify-center pt-5 lg:min-h-[440px] lg:pt-20">
+            <Link
+              href="/#second-run"
+              className="meta rise mb-5 inline-flex min-h-11 w-fit items-center gap-2.5 border border-acid/45 px-3.5 text-[12px] text-acid transition-colors hover:bg-acid hover:text-ink sm:text-[13px]"
+            >
+              <span aria-hidden="true" className="inline-block h-1.5 w-1.5 bg-acid" />
+              THE SECOND RUN — IN SHOPS NOW
+            </Link>
+
+            <h1 className="rise rise-1">
+              <SlappzWordmark size="hero" alt="SLAPPZ" />
+
+              <span className="display mt-3 block text-[32px] leading-[0.9] text-paper sm:text-[50px] lg:text-[60px]">
+                <span className="block">FOUR STRAINS.</span>
+                <span className="block text-acid">ONE FULL GRAM.</span>
               </span>
-            ) : (
-              <span className="mt-1 block text-acid">NEW YORK</span>
-            )}
-          </span>
-        </h1>
+            </h1>
 
-        {/* The rule under the rolling word, snapping shut and open with it. */}
-        <span
-          aria-hidden="true"
-          className="roll-rule rise rise-1 mt-4 block h-[3px] w-28 bg-acid sm:w-40"
-          style={{ ['--roll-duration' as string]: `${Math.max(rollTrack.length, 1) * 1.9}s` }}
-        />
+            <p className="rise rise-2 mt-5 max-w-lg text-[16px] leading-relaxed text-paper sm:text-[18px]">
+              Out of Queens, on the shelf in licensed New York dispensaries right now.
+            </p>
 
-        <p className="rise rise-2 mt-6 max-w-xl text-[16px] leading-relaxed text-paper sm:text-[18px]">
-          Premium 1g pre-rolls out of Queens, stocked in licensed shops across New York.
-        </p>
+            <div className="rise rise-3 mt-7 flex flex-wrap items-center gap-3">
+              {/* The route out of the first screen. See the note at the top of
+                  this file — this button is why the locator sitting at the
+                  bottom of the page is survivable. */}
+              <Link
+                href="/#locator"
+                className="chip-cut sheen meta flex min-h-12 items-center gap-2 bg-acid px-5 text-ink sm:px-7 transition-transform hover:-translate-y-px"
+              >
+                FIND A STORE
+                <ArrowIcon size={13} />
+              </Link>
+              <Link
+                href="/#second-run"
+                className="chip-cut group bg-hairline-strong p-px transition-colors hover:bg-acid"
+              >
+                <span className="chip-cut meta flex min-h-[46px] items-center gap-2 bg-ink px-5 text-paper sm:px-7 transition-colors group-hover:text-acid">
+                  SEE THE RANGE
+                  <ArrowIcon size={13} />
+                </span>
+              </Link>
+            </div>
 
-        <div className="rise rise-3 mt-8 flex flex-wrap items-center gap-3">
-          <Link
-            href="/#second-run"
-            className="sheen meta flex min-h-12 items-center gap-2 bg-acid px-6 text-ink transition-transform hover:-translate-y-px"
-          >
-            SEE THE RANGE
-            <ArrowIcon size={13} />
-          </Link>
-          {/* The locator's route out of the first screen. See the note at the top of this
-              file — this button is why moving the search down is survivable. */}
-          <Link
-            href="/#locator"
-            className="meta flex min-h-12 items-center gap-2 border border-paper/40 px-6 text-paper backdrop-blur-sm transition-colors hover:border-acid hover:text-acid"
-          >
-            FIND A STORE
-            <ArrowIcon size={13} />
-          </Link>
+            {/* THE TICKER. A live statement of where the product is, assembled
+                from the retailer data — the market names roll, the shop count
+                counts up, and neither can claim somewhere SLAPPZ is not. */}
+            <div className="rise rise-3 mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-hairline pt-5">
+              <span className="meta text-[11px] text-muted sm:text-[12px]">STOCKED IN</span>
+
+              {rollTrack.length > 0 ? (
+                <span
+                  className="roll relative block text-[15px] font-semibold tracking-[0.12em] text-acid uppercase sm:text-[17px]"
+                  style={
+                    {
+                      '--roll-step': `${100 / rollTrack.length}%`,
+                      '--roll-duration': rollDuration,
+                    } as React.CSSProperties
+                  }
+                >
+                  <span className="roll-track">
+                    {rollTrack.map((market, i) => (
+                      // The duplicate closing the loop is hidden from the
+                      // accessibility tree — it is the same word twice.
+                      <span key={`${market}-${i}`} aria-hidden={i === rollTrack.length - 1}>
+                        {market}
+                      </span>
+                    ))}
+                  </span>
+                </span>
+              ) : (
+                <span className="text-[15px] font-semibold tracking-[0.12em] text-acid uppercase sm:text-[17px]">
+                  New York
+                </span>
+              )}
+
+              <span aria-hidden="true" className="hidden h-4 w-px bg-hairline-strong sm:block" />
+
+              <span className="meta text-[11px] text-muted sm:text-[12px]">
+                <CountUp to={shopCount} className="text-paper" /> LICENSED SHOPS
+              </span>
+            </div>
+          </div>
         </div>
 
-        {/* Stat row. Every number is derived or fixed — the shop count comes from the
-            retailer data and cannot drift, and the other two are properties of the range.
-            § RETAILER RULES: nothing here is a claim the data cannot back. */}
-        <dl className="rise rise-3 mt-10 flex flex-wrap gap-x-10 gap-y-4 border-t border-paper/15 pt-6">
-          {stats.map((stat) => (
-            <div key={stat.label}>
-              <dt className="sr-only">{stat.label}</dt>
-              <dd className="display text-[30px] leading-none text-acid sm:text-[38px]">
-                {typeof stat.value === 'number' ? <CountUp to={stat.value} /> : stat.value}
-              </dd>
-              <p className="meta mt-1.5 text-[11px] text-paper/70">{stat.label}</p>
-            </div>
-          ))}
-        </dl>
+        {/* ------------------------------------------------------- SHELF BAND
+            The four packs, cycling. Full width under both columns, because the
+            shot is a 5:1 strip and any column crushes it. */}
+        <div className="rise rise-3 mt-8">
+          <HeroPack products={products} />
+        </div>
       </div>
     </section>
   );
