@@ -4,8 +4,7 @@ import { Header } from '@/components/site/Header';
 import { Marquee } from '@/components/site/Marquee';
 import { Footer } from '@/components/site/Footer';
 import { LocatorRoot } from '@/components/locator/LocatorRoot';
-import { Section } from '@/components/home/Section';
-import { ProductCard } from '@/components/home/ProductCard';
+import { SecondRun } from '@/components/home/SecondRun';
 import { WhereSlappzHits } from '@/components/home/WhereSlappzHits';
 import { SlappzNearYou } from '@/components/home/SlappzNearYou';
 import { ThisIsSlappz } from '@/components/home/ThisIsSlappz';
@@ -31,11 +30,21 @@ const MAX_RESULT_MILES = 25;
 /**
  * The homepage is ordered by CUSTOMER JOURNEY, not by the navigation.
  *
- *   FIND IT  →  SEE IT  →  SEE WHERE IT'S AVAILABLE  →  SEE WHO CARRIES IT
+ *   FIND IT  →  SEE THE RUN  →  SEE WHO CARRIES IT  →  SEE WHERE IT'S AVAILABLE
  *            →  UNDERSTAND THE BRAND  →  SEE THE CULTURE  →  ASK FOR IT HERE  →  STOCK IT
  *
  * Mirroring the nav order would put ABOUT before the retailers, which is backwards for
  * someone who arrived from Instagram wanting to buy something today. See CLAUDE.md.
+ *
+ * REORDERED 2026-12-30 on SLAPPZ's instruction: the products are the highlight and the
+ * second run is the announcement. THE RANGE moved out of the stacked sections and into
+ * SecondRun, which renders between the hero and the map as the largest block on the page.
+ *
+ * The locator is NOT buried by this, which § NAVIGATION VS HOMEPAGE forbids — the ZIP
+ * search is still in the hero, in the first screen. What changed is what follows it.
+ *
+ * SLAPPZ NEAR YOU now precedes WHERE SLAPPZ HITS: after seeing the range, the next question
+ * is who has it near me, not which markets exist.
  *
  * A `?q=` param is resolved on the server so campaign links render real results in the
  * first response — no client round-trip, no spinner, still indexable.
@@ -96,7 +105,7 @@ export default async function Page({
       <Marquee />
 
       <main>
-        {/* 1 — FIND IT */}
+        {/* 1 — FIND IT, and 2 — SEE THE RUN (idle only; see LocatorRoot's afterHero) */}
         <LocatorRoot
           scene={scene}
           allRetailers={allRetailers}
@@ -105,27 +114,14 @@ export default async function Page({
           initialOrigin={initialOrigin}
           initialClosest={initialClosest}
           initialStatus={initialStatus}
+          afterHero={<SecondRun products={products} />}
         />
 
-        {/* 2 — SEE IT */}
-        <Section
-          kicker="PRODUCTS"
-          title="THE LINEUP"
-          lead="Four flavors, one gram each. Pick yours, then find who has it."
-          cta={{ label: 'VIEW ALL', href: '/products' }}
-        >
-          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-            {products.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        </Section>
-
-        {/* 3 — SEE WHERE IT'S AVAILABLE */}
-        <WhereSlappzHits retailers={allRetailers} />
-
-        {/* 4 — SEE WHO CARRIES IT */}
+        {/* 3 — SEE WHO CARRIES IT */}
         <SlappzNearYou retailers={allRetailers} />
+
+        {/* 4 — SEE WHERE IT'S AVAILABLE */}
+        <WhereSlappzHits retailers={allRetailers} />
 
         {/* 5 — UNDERSTAND THE BRAND */}
         <ThisIsSlappz />

@@ -49,6 +49,7 @@ export function LocatorRoot({
   initialStatus = 'idle',
   initialClosest = null,
   scene = DEFAULT_SCENE,
+  afterHero,
 }: {
   /** Every active retailer, rendered before any search so the page answers the question on arrival. */
   allRetailers: Retailer[];
@@ -63,6 +64,13 @@ export function LocatorRoot({
   initialOrigin?: GeocodeResult | null;
   initialStatus?: Status;
   initialClosest?: RetailerResult | null;
+  /**
+   * Rendered between the hero and the map, on the IDLE state only. The homepage passes the
+   * SecondRun product block here so the range sits above the map without this component
+   * having to be split in two — the search, the SSR'd results and the live region all stay
+   * in one place.
+   */
+  afterHero?: React.ReactNode;
 }) {
   const [query, setQuery] = useState(initialQuery);
   const [status, setStatus] = useState<Status>(initialStatus);
@@ -345,6 +353,21 @@ export function LocatorRoot({
               hero is a leaf or a wisp of smoke, and § BRAND RULE bans both outright — along
               with Rasta palettes and neon-green-on-black dispensary templates. The honest
               signals available to this brand are the words and the product itself. */}
+          {/* Second-run marker. It sits ABOVE the category line rather than replacing it:
+              "SECOND RUN" means nothing to a stranger arriving cold from Instagram, and the
+              category and format still have to land first for the five-second bar in
+              § MOBILE-FIRST. This is the news; the line under it is the context.
+
+              A link, not a badge — it is the one piece of the hero that promises something
+              further down the page, so it has to go there. */}
+          <a
+            href="#second-run"
+            className="meta on-image rise mb-3 inline-flex min-h-11 items-center gap-2.5 bg-acid px-3.5 text-[12px] text-ink transition-transform hover:-translate-y-px sm:text-[13px]"
+          >
+            <span aria-hidden="true" className="inline-block h-2 w-2 bg-ink" />
+            SECOND RUN — OUT NOW
+          </a>
+
           <p className="meta on-image rise mb-3 text-acid">NEW YORK · 1G PRE-ROLLS</p>
 
           <h1 className="rise">
@@ -414,6 +437,11 @@ export function LocatorRoot({
           </ul>
         </div>
       </section>
+
+      {/* The product headline, between the hero and the map — see SecondRun. Idle only:
+          once a search has run, its answer belongs directly under the hero rather than
+          behind a product band. */}
+      {afterHero && status === 'idle' && afterHero}
 
       {/* ------------------------------------------------- RESULTS + MAP SPLIT */}
       <div ref={resultsRef} className="mx-auto max-w-[1400px] scroll-mt-16">
