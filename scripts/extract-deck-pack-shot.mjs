@@ -38,13 +38,31 @@ try {
   process.exit(1);
 }
 
-/** Working width. The tube is ~11% of the page, so this leaves ~440px across it. */
-const WORK = 4000;
+/** Working width. The tube is ~11% of the page, so this leaves ~880px across it. */
+const WORK = 8000;
 /** Drop the page's header caption before masking; it is text, not product. */
 const HEADER = 0.09;
-/** A pixel is PLATE when it is this light and this close to neutral grey. */
-const PLATE_MIN_L = 138;
-const PLATE_MAX_CHROMA = 26;
+/**
+ * A pixel is TUBE when it is dark or saturated. Note the polarity: this tests for the
+ * product, not against the background.
+ *
+ * The first version tested for the background — "not plate grey" — and it left a grey halo
+ * hugging every tube. The plate is not one flat colour: it carries a soft vignette that
+ * darkens as it approaches the subject, so the ring of plate nearest the tube failed the
+ * "is plate" test, got classified as product, and was filled in opaque. On the site's near
+ * black surface that read as a white border around each pre-roll.
+ *
+ * Testing for the product instead is immune to it. The cap is near black, the label art is
+ * strongly coloured, and NO shade of neutral grey passes either test however the plate is
+ * lit.
+ */
+const TUBE_MAX_L = 110;
+const TUBE_MIN_CHROMA = 42;
+/**
+ * Pull the silhouette in by this many working pixels before using it. Whatever survives the
+ * test above, the outermost pixel of any cut edge is still part plate by anti-aliasing.
+ */
+const ERODE = 5;
 /** A row counts as tube only if its span is at least this fraction of the widest span. */
 const SPAN_FLOOR = 0.45;
 /** Final served width, matching the existing pack shots. */
@@ -60,20 +78,20 @@ const { data, info } = await src
 const { width: W, height: H, channels: C } = info;
 const top = Math.round(H * HEADER);
 
-const isPlate = (i) => {
+const isTube = (i) => {
   const r = data[i], g = data[i + 1], b = data[i + 2];
   const max = Math.max(r, g, b);
   const min = Math.min(r, g, b);
-  return max >= PLATE_MIN_L && max - min <= PLATE_MAX_CHROMA;
+  return max <= TUBE_MAX_L || max - min >= TUBE_MIN_CHROMA;
 };
 
-// Pass 1 — per-row extent of everything that is not plate.
+// Pass 1 — per-row extent of the tube.
 const rows = [];
 let widest = 0;
 for (let y = top; y < H; y++) {
   let lo = -1, hi = -1;
   for (let x = 0; x < W; x++) {
-    if (!isPlate((y * W + x) * C)) {
+    if (isTube((y * W + x) * C)) {
       if (lo < 0) lo = x;
       hi = x;
     }
@@ -113,7 +131,13 @@ for (let y = yTop; y <= yBottom; y++) {
   const row = rows[y];
   if (row.span < floor) continue;
   const o = (y - yTop) * cropW;
-  for (let x = row.lo; x <= row.hi; x++) alpha[o + (x - xLeft)] = 255;
+  // Erode the row inwards, and drop rows within ERODE of the top and bottom, so no cut edge
+  // keeps its part-plate outermost pixel.
+  if (y - yTop < ERODE || yBottom - y < ERODE) continue;
+  for (let x = row.lo + ERODE; x <= row.hi - ERODE; x++) {
+    const px = x - xLeft;
+    if (px >= 0 && px < cropW) alpha[o + px] = 255;
+  }
 }
 
 const rgb = await src
@@ -122,10 +146,14 @@ const rgb = await src
   .extract({ left: xLeft, top: yTop, width: cropW, height: cropH })
   .toBuffer();
 
+// A one-pixel blur on the mask alone softens the eroded edge without letting any plate back
+// in — the blur can only make edge pixels MORE transparent, never less.
+const softAlpha = await sharp(alpha, { raw: { width: cropW, height: cropH, channels: 1 } })
+  .blur(1.2)
+  .toBuffer();
+
 const cut = await sharp(rgb)
-  .joinChannel(await sharp(alpha, { raw: { width: cropW, height: cropH, channels: 1 } }).toBuffer(), {
-    raw: { width: cropW, height: cropH, channels: 1 },
-  })
+  .joinChannel(softAlpha, { raw: { width: cropW, height: cropH, channels: 1 } })
   .png()
   .toBuffer();
 

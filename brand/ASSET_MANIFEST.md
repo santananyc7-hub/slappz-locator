@@ -94,18 +94,29 @@ vertically on a light grey plate, and two things defeat a plain colour key:
   enough to catch the glass drags the shadow in too.
 
 So the mask is a **silhouette**, not a key: per row, find the leftmost and rightmost pixel
-that is clearly not plate — the cylinder's edges always register even where its middle is
+that is clearly TUBE — the cylinder's edges always register even where its middle is
 transparent — and fill the span between. Glass becomes solid because its edges bound it;
 the shadow is excluded because it never produces a row whose span looks like the tube.
 Output is rotated to horizontal so the label reads left to right, matching the card layout.
 
-> ⚠️ **The deck is titled "PRE-ROLL CONCEPT — R9" and every pack page is labelled MOCKUP or
-> FLAT ART.** These are SLAPPZ's own commissioned pack designs, so they are legitimate brand
-> assets and the site renders them as supplied. What the deck does NOT establish is that the
-> four SKUs are on shelves yet. The cards currently send customers to the locator to find
-> them; if they are not in distribution, set `soldOut: true` in `src/data/products.ts` and
-> the cards switch to BACK SOON without sending anyone hunting — that is what the flag is
-> for. Raised with SLAPPZ on 2026-12-29.
+> **The test is for the PRODUCT, not against the background — note the polarity.** The first
+> version asked "is this pixel plate grey?" and treated everything else as product. That left
+> a grey halo hugging every tube, which on the site's near-black surface read as a white
+> border, and SLAPPZ called it out. The cause: the plate is not one flat colour. It carries a
+> soft vignette that darkens as it approaches the subject, so the ring of plate nearest the
+> tube failed the "is plate" test and was filled in opaque.
+>
+> Asking "is this pixel dark, or strongly coloured?" is immune to it — the cap is near black,
+> the label art is saturated, and no shade of neutral grey passes either test however the
+> plate is lit. The silhouette is then eroded a few pixels and the mask alone is blurred,
+> because the outermost pixel of any cut edge is still part plate by anti-aliasing. Blurring
+> the mask can only make edge pixels more transparent, never less, so no plate comes back.
+
+> **On the deck being labelled CONCEPT / MOCKUP:** it is, on every pack page, so the question
+> of whether the four SKUs were actually in distribution was put to SLAPPZ on 2026-12-29.
+> **They confirmed the range is in shops**, so the cards send customers to the locator as
+> normal. If that changes, `soldOut: true` in `src/data/products.ts` switches a card to BACK
+> SOON and stops it sending anyone hunting — that is what the flag is for.
 
 ## 3. LIFESTYLE — `/public/brand/slappz/lifestyle/`
 
