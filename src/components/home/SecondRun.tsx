@@ -1,8 +1,10 @@
-import Image from 'next/image';
-import Link from 'next/link';
+import Image from "next/image";
 
-import { ArrowIcon } from '@/components/brand/Icons';
-import type { Product } from '@/lib/types';
+import { Reveal } from "@/components/motion/Reveal";
+import Link from "next/link";
+
+import { ArrowIcon } from "@/components/brand/Icons";
+import type { Product } from "@/lib/types";
 
 /**
  * SECOND RUN — the homepage's product headline.
@@ -34,7 +36,11 @@ import type { Product } from '@/lib/types';
  */
 export function SecondRun({ products }: { products: Product[] }) {
   return (
-    <section id="second-run" aria-labelledby="second-run-title" className="border-t border-hairline">
+    <section
+      id="second-run"
+      aria-labelledby="second-run-title"
+      className="border-t border-hairline"
+    >
       {/* Announcement rail. Dark type on acid fill — the one acid treatment § ACCESSIBILITY
           allows besides acid-on-dark. Never acid text on white. */}
       <div className="bg-acid text-ink">
@@ -51,22 +57,24 @@ export function SecondRun({ products }: { products: Product[] }) {
       </div>
 
       <div className="mx-auto max-w-[1400px] px-4 pt-12 sm:px-6 sm:pt-16">
-        <div className="max-w-3xl">
+        <Reveal variant="lift" className="max-w-3xl">
           <p className="meta text-acid">THE RANGE</p>
-          {/* Larger than any other h2 on the page, because this is now the page's subject. */}
+          {/* Larger than any other h2 on the page, because this is now the page's subject.
+              The second line is dimmed — the reference sites SLAPPZ sent all set a
+              statement in two weights like this, and it reads as one sentence falling
+              away rather than two headings stacked. */}
           <h2
             id="second-run-title"
-            className="display mt-2 text-[46px] leading-[0.88] text-paper sm:text-[76px] lg:text-[92px]"
+            className="display mt-2 text-[46px] leading-[0.88] sm:text-[76px] lg:text-[92px]"
           >
-            THE SECOND RUN
-            <br />
-            IS OUT
+            <span className="block text-paper">THE SECOND RUN</span>
+            <span className="block text-muted">IS OUT</span>
           </h2>
           <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-muted sm:text-[17px]">
             Four strains, one gram each, rolled the same way as the first run. Pick the one
             you want and find the shop closest to you.
           </p>
-        </div>
+        </Reveal>
       </div>
 
       {/* The packs. gap-px over a hairline background draws the dividers, so the grid reads
@@ -79,71 +87,80 @@ export function SecondRun({ products }: { products: Product[] }) {
       <div className="mt-10 border-y border-hairline">
         <div className="grid grid-cols-2 gap-px bg-hairline lg:grid-cols-4">
           {products.map((product, i) => (
-            <article
-              key={product.id}
-              className="grain group relative flex flex-col justify-between bg-surface p-4 transition-colors hover:bg-raised sm:min-h-[360px] sm:p-6"
-            >
-              <div>
-                <div className="flex items-start justify-between gap-3">
-                  <span className="meta text-[11px] text-muted">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  {product.soldOut ? (
-                    <span className="meta border border-magenta px-2 py-1 text-[11px] text-magenta">
-                      SOLD OUT
+            // Staggered in as the row arrives. The Reveal div IS the grid cell, so the
+            // article inside has to fill it — the hairlines between cards are the grid's
+            // own background showing through a 1px gap, and a cell that does not cover
+            // its cell shows a grey block instead of a rule.
+            <Reveal key={product.id} delay={i * 70} className="flex">
+              <article className="lift grain group relative flex w-full flex-col justify-between bg-surface p-4 hover:bg-raised sm:min-h-[360px] sm:p-6">
+                {/* Wipes in from the left on hover or keyboard focus. focus-within matters:
+                    the card's only control is the FIND THIS link, and a keyboard user
+                    should get the same signal a mouse gets. */}
+                <span
+                  aria-hidden="true"
+                  className="lift-rule absolute inset-x-0 top-0 h-[3px] bg-acid"
+                />
+                <div>
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="meta text-[11px] text-muted">
+                      {String(i + 1).padStart(2, "0")}
                     </span>
-                  ) : (
-                    product.strainType && (
-                      <span className="meta border border-hairline-strong px-2 py-1 text-[11px] text-acid">
-                        {product.strainType}
+                    {product.soldOut ? (
+                      <span className="meta border border-magenta px-2 py-1 text-[11px] text-magenta">
+                        SOLD OUT
                       </span>
-                    )
+                    ) : (
+                      product.strainType && (
+                        <span className="meta border border-hairline-strong px-2 py-1 text-[11px] text-acid">
+                          {product.strainType}
+                        </span>
+                      )
+                    )}
+                  </div>
+
+                  {/* 5:2 matches the pack shots' own proportion — see ProductCard. */}
+                  <div className="relative mt-4 aspect-5/2 w-full sm:mt-6">
+                    <Image
+                      src={product.image!}
+                      alt={product.name}
+                      fill
+                      loading="lazy"
+                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                      className={`lift-media object-contain ${
+                        product.soldOut ? "opacity-60 saturate-[0.45]" : ""
+                      }`}
+                    />
+                  </div>
+                </div>
+
+                <div className="mt-5 sm:mt-8">
+                  <h3 className="display text-[19px] leading-none text-paper sm:text-[28px] lg:text-[34px]">
+                    {product.name}
+                  </h3>
+                  <p className="meta mt-2 text-[10px] text-muted sm:text-[11px]">
+                    {product.format} · {product.category?.replace("-", " ")}
+                  </p>
+
+                  {product.soldOut ? (
+                    <p className="meta mt-5 flex min-h-11 w-full items-center justify-center border border-hairline-strong text-muted">
+                      BACK SOON
+                    </p>
+                  ) : (
+                    <Link
+                      href="/#locator"
+                      className="meta mt-5 flex min-h-11 w-full items-center justify-center gap-2 bg-acid text-ink transition-transform hover:-translate-y-px"
+                    >
+                      FIND THIS
+                      <span className="hidden sm:inline-flex">
+                        <ArrowIcon size={13} />
+                      </span>
+                    </Link>
                   )}
                 </div>
-
-                {/* 5:2 matches the pack shots' own proportion — see ProductCard. */}
-                <div className="relative mt-4 aspect-5/2 w-full sm:mt-6">
-                  <Image
-                    src={product.image!}
-                    alt={product.name}
-                    fill
-                    loading="lazy"
-                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                    className={`object-contain transition-transform duration-500 group-hover:scale-[1.05] ${
-                      product.soldOut ? 'opacity-60 saturate-[0.45]' : ''
-                    }`}
-                  />
-                </div>
-              </div>
-
-              <div className="mt-5 sm:mt-8">
-                <h3 className="display text-[19px] leading-none text-paper sm:text-[28px] lg:text-[34px]">
-                  {product.name}
-                </h3>
-                <p className="meta mt-2 text-[10px] text-muted sm:text-[11px]">
-                  {product.format} · {product.category?.replace('-', ' ')}
-                </p>
-
-                {product.soldOut ? (
-                  <p className="meta mt-5 flex min-h-11 w-full items-center justify-center border border-hairline-strong text-muted">
-                    BACK SOON
-                  </p>
-                ) : (
-                  <Link
-                    href="/#locator"
-                    className="meta mt-5 flex min-h-11 w-full items-center justify-center gap-2 bg-acid text-ink transition-transform hover:-translate-y-px"
-                  >
-                    FIND THIS
-                    <span className="hidden sm:inline-flex">
-                      <ArrowIcon size={13} />
-                    </span>
-                  </Link>
-                )}
-              </div>
-            </article>
+              </article>
+            </Reveal>
           ))}
         </div>
-
       </div>
 
       <div className="mx-auto max-w-[1400px] px-4 py-10 sm:px-6 sm:py-12">

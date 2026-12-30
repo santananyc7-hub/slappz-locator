@@ -6,6 +6,7 @@ import { Footer } from '@/components/site/Footer';
 import { LocatorRoot } from '@/components/locator/LocatorRoot';
 import { SecondRun } from '@/components/home/SecondRun';
 import { BrandHero } from '@/components/home/BrandHero';
+import { buildMarkets } from '@/lib/markets';
 import { WhereSlappzHits } from '@/components/home/WhereSlappzHits';
 import { ThisIsSlappz } from '@/components/home/ThisIsSlappz';
 import { InTheWild } from '@/components/home/InTheWild';
@@ -115,7 +116,11 @@ export default async function Page({
 
       <main>
         {/* 1 — THE BRAND */}
-        <BrandHero scene={scene} shopCount={allRetailers.length} />
+        <BrandHero
+          scene={scene}
+          shopCount={allRetailers.length}
+          markets={buildMarkets(allRetailers).map((m) => m.name)}
+        />
 
         {/* 2 — THE RANGE */}
         <SecondRun products={products} />

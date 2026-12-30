@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { ArrowIcon } from '@/components/brand/Icons';
+import { Reveal } from '@/components/motion/Reveal';
 
 /**
  * Shared shell for the homepage's stacked sections.
@@ -8,6 +9,11 @@ import { ArrowIcon } from '@/components/brand/Icons';
  * Homepage section titles carry the brand's PERSONALITY ("WHERE SLAPPZ HITS"); the
  * navigation carries CLARITY ("LOCATIONS"). The `kicker` bridges the two so a customer who
  * arrived via the nav still recognises where they landed.
+ *
+ * The heading block and the body reveal separately as the section arrives, so the title
+ * leads and its content follows a beat later. Putting it here rather than in each section
+ * means every section that uses this shell gets it, and gets the SAME timing — motion that
+ * varies section to section reads as a bug rather than as a system.
  */
 export function Section({
   id,
@@ -34,7 +40,10 @@ export function Section({
       className={`px-4 py-12 sm:px-6 sm:py-16 ${bordered ? 'border-t border-hairline' : ''} ${className}`}
     >
       <div className="mx-auto max-w-[1400px]">
-        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+        <Reveal
+          variant="lift"
+          className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4"
+        >
           <div className="max-w-2xl">
             {kicker && <p className="meta text-acid">{kicker}</p>}
             <h2 className="display mt-2 text-[38px] text-paper sm:text-[58px]">{title}</h2>
@@ -52,9 +61,11 @@ export function Section({
               <ArrowIcon size={13} />
             </Link>
           )}
-        </div>
+        </Reveal>
 
-        <div className="mt-8">{children}</div>
+        <Reveal delay={110} className="mt-8">
+          {children}
+        </Reveal>
       </div>
     </section>
   );

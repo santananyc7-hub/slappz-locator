@@ -527,6 +527,229 @@ body {
 }
 
 /* =========================================================================
+   MOTION SYSTEM
+   Added 2026-12-30. SLAPPZ asked for motion graphics that stop someone
+   scrolling, with a reference set of award-style sites.
+
+   ALL OF IT IS CSS. No animation library, no canvas, no scroll library — the
+   only JavaScript is a ~20-line IntersectionObserver in Reveal.tsx that sets
+   one attribute. CLAUDE.md § PERFORMANCE requires a real argument before a
+   heavy dependency, and none of this needed one: the whole system below is a
+   few hundred bytes gzipped and runs on the compositor.
+
+   Every animation here is killed by the REDUCED MOTION block that follows.
+   ========================================================================= */
+
+/* ---------------------------------------------------------- WORD ROULETTE
+   The hero's signature move: one line of the headline cycles through the
+   markets SLAPPZ is actually stocked in.
+
+   The list is DERIVED FROM RETAILER DATA, not typed — see BrandHero. That
+   matters: § RETAILER RULES forbids claiming a market the data cannot back,
+   and a hardcoded list here would rot the moment a retailer is added.
+
+   The track holds N markets plus a duplicate of the first, so the jump back
+   to 0% lands on an identical word and the loop is seamless. Each item is
+   1/(N+1) of the track, so the step is --roll-step, computed per instance. */
+
+.roll {
+  display: block;
+  overflow: hidden;
+  /* Exactly one line tall, so only the active market is ever visible. The
+     markets run to "WESTERN NEW YORK" — showing neighbours the way the
+     reference does would need three legible lines of 56px display type on a
+     390px phone, which does not fit. */
+  height: 1em;
+}
+
+.roll-track {
+  display: flex;
+  flex-direction: column;
+  animation: slappz-roll var(--roll-duration, 14s) var(--ease-slappz) infinite;
+  will-change: transform;
+}
+
+.roll-track > * {
+  height: 1em;
+  line-height: 1;
+  flex: none;
+}
+
+/* SNAPS, it does not glide. The move is ~180ms out of a ~1.9s beat, so for
+   ~90% of the time exactly one market is on screen, crisp and readable; the
+   change itself is a mechanical flick, like a split-flap board.
+
+   This was tuned, not guessed. At the first attempt the move took 660ms, which
+   left two half-sliced words in the window a quarter of the time — in 66px
+   display type that reads as a rendering bug, not as motion. The window is
+   exactly one line tall (measured: 66px window, 66px items, 7 items, 462px
+   track), so the fix is the timing, not the geometry. */
+@keyframes slappz-roll {
+  0%,
+  13.1% {
+    transform: translate3d(0, 0, 0);
+  }
+  14.28%,
+  27.38% {
+    transform: translate3d(0, calc(var(--roll-step) * -1), 0);
+  }
+  28.57%,
+  41.67% {
+    transform: translate3d(0, calc(var(--roll-step) * -2), 0);
+  }
+  42.85%,
+  55.95% {
+    transform: translate3d(0, calc(var(--roll-step) * -3), 0);
+  }
+  57.14%,
+  70.24% {
+    transform: translate3d(0, calc(var(--roll-step) * -4), 0);
+  }
+  71.42%,
+  84.52% {
+    transform: translate3d(0, calc(var(--roll-step) * -5), 0);
+  }
+  85.71%,
+  100% {
+    transform: translate3d(0, calc(var(--roll-step) * -6), 0);
+  }
+}
+
+/* The acid rule under the rolling word, pulsing in time with the track. */
+.roll-rule {
+  transform-origin: left center;
+  animation: slappz-roll-rule var(--roll-duration, 14s) var(--ease-slappz) infinite;
+}
+
+@keyframes slappz-roll-rule {
+  0%,
+  13.1%,
+  14.28%,
+  27.38%,
+  28.57%,
+  41.67%,
+  42.85%,
+  55.95%,
+  57.14%,
+  70.24%,
+  71.42%,
+  84.52%,
+  85.71%,
+  100% {
+    transform: scaleX(1);
+  }
+  13.7%,
+  27.98%,
+  42.27%,
+  56.55%,
+  70.83%,
+  85.12% {
+    transform: scaleX(0.1);
+  }
+}
+
+/* ------------------------------------------------------------ SCROLL REVEAL
+   Set by Reveal.tsx when the element first enters the viewport. Opacity and
+   transform only, so it composites. */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 700ms var(--ease-slappz),
+    transform 700ms var(--ease-slappz);
+}
+
+[data-reveal='shown'] {
+  opacity: 1;
+  transform: none;
+}
+
+/* A heavier entrance for section headlines: they arrive from further down and
+   a touch slower, so the heading leads and its body follows. */
+[data-reveal-lift] {
+  opacity: 0;
+  transform: translate3d(0, 46px, 0);
+  transition:
+    opacity 860ms var(--ease-slappz),
+    transform 860ms var(--ease-slappz);
+}
+
+[data-reveal-lift='shown'] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ------------------------------------------------------------- CARD LIFT
+   The product cards. The pack shot scales a hair inside its own box, an acid
+   rule wipes across the top, and the card itself rises. */
+
+.lift {
+  transition:
+    transform 420ms var(--ease-slappz),
+    background-color 420ms var(--ease-slappz);
+}
+
+.lift:hover {
+  transform: translate3d(0, -6px, 0);
+}
+
+.lift-media {
+  transition: transform 620ms var(--ease-slappz);
+}
+
+.lift:hover .lift-media {
+  transform: scale(1.06);
+}
+
+.lift-rule {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms var(--ease-slappz);
+}
+
+.lift:hover .lift-rule,
+.lift:focus-within .lift-rule {
+  transform: scaleX(1);
+}
+
+/* ------------------------------------------------------------ SHEEN SWEEP
+   A single band of light crossing the primary buttons. One pseudo-element,
+   no extra DOM. */
+
+.sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 70%
+  );
+  transform: translate3d(-120%, 0, 0);
+  animation: slappz-sheen 4.5s var(--ease-slappz) infinite;
+}
+
+@keyframes slappz-sheen {
+  0%,
+  62% {
+    transform: translate3d(-120%, 0, 0);
+  }
+  88%,
+  100% {
+    transform: translate3d(120%, 0, 0);
+  }
+}
+
+/* =========================================================================
    REDUCED MOTION
    Collapse to opacity-only or nothing. Non-negotiable.
    ========================================================================= */
@@ -550,5 +773,33 @@ body {
     animation: none;
     opacity: 1;
     transform: none;
+  }
+
+  /* The motion system, collapsed. The roulette holds on the FIRST market
+     rather than disappearing — the sentence has to still read. */
+  .roll-track,
+  .roll-rule,
+  .sheen::after {
+    animation: none;
+    transform: none;
+  }
+
+  .sheen::after {
+    display: none;
+  }
+
+  [data-reveal],
+  [data-reveal-lift] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .lift:hover,
+  .lift:hover .lift-media {
+    transform: none;
+  }
+
+  .lift-rule {
+    transform: scaleX(1);
   }
 }
