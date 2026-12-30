@@ -144,16 +144,26 @@ layer is drawn over it from live conditions. `src/lib/scene.ts` is the whole of 
 - **It fails to night, silently.** Every error path returns the clear-night scene the site
   shipped with. A hero showing the wrong weather is a cosmetic miss; a hero showing nothing
   is a broken homepage. Do not make this throw.
-- **Three frames**, night / golden / day, the same shot regenerated at each time so only
-  the light changes. The setting is under a steel bridge in winter — bare trees, dry
-  cobbles, the skyline across the water, and SLAPPZ's SSR as the only strong colour.
-  `golden` holds the EVENING frame, which SLAPPZ chose as the look.
-- **The video loop belongs to ONE phase** — currently evening. It is generated FROM that
-  phase's still, so playing it over another phase would cross-fade one time of day into
-  another. Change the phase and the loop has to be regenerated with it.
+- **Three frames**, night / golden / day, the same street and truck regenerated at each time
+  so only the light changes. **The video loop is night-only** — it was generated from the
+  night still, and playing it over a day frame would cross-fade one time of day into
+  another.
+- **A train passes overhead on the night frame, and the loop is that train moving.** SLAPPZ
+  asked for it. The still and the loop are one pair: the loop starts on the night frame, so
+  regenerating either without the other breaks the hand-off from poster to video. The train
+  runs away from camera along the street and clears frame by the end — it does NOT cross
+  open water, which SLAPPZ rejected.
+- **The setting is the elevated line, and it is settled.** A winter bridge version was built
+  out in full — three phases, both orientations, a loop, a passing train — and SLAPPZ
+  rejected it: the elevated-line frames read as the more accurate New York. Do not propose
+  moving the hero somewhere else without being asked.
 - **The SSR is a hardtop, not a convertible.** Generators default to drawing it open, and
-  SLAPPZ caught it. Any regenerated frame must state the roof is closed — solid roof panel,
-  full windshield frame, windows up — and the result has to be checked before it ships.
+  SLAPPZ caught it on a regenerated frame. Any new frame must state the roof is closed —
+  solid roof panel, full windshield frame, windows up — and be checked before it ships.
+- **Re-measure the hero type against any new frame.** The scrim is tuned to the frames
+  behind it, and a frame swap can break the type's contrast while nothing about the type
+  changed. There is a worked example of exactly that in the scrim comment in
+  `LocatorRoot.tsx`.
 - **Weather is CSS**, a few hundred bytes, no canvas and no library, all of it under
   `motion-safe:` so reduced-motion keeps the colour and loses the movement.
 

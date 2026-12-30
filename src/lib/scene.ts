@@ -144,14 +144,9 @@ export async function getScene(): Promise<Scene> {
 /**
  * The hero frame for a phase, landscape and portrait.
  *
- * The setting is under a steel New York bridge in winter — bare trees, dry cobbles, the
- * skyline and the river past the columns, and SLAPPZ's SSR as the only strong colour in the
- * frame. It replaced a neon-lit street under an elevated line, which SLAPPZ rejected.
- *
- * All three phases are the SAME shot regenerated at different times, so the camera, the
- * truck and the road never jump between them — only the light does. The `golden` slot holds
- * the EVENING frame, which is the one SLAPPZ chose as the look: in a New York winter the sun
- * is down by half four, so evening covers a large part of the browsing day.
+ * Night is the frame the site shipped with. Day and golden are the same scene regenerated at
+ * those times, so the camera, the truck and the street do not jump between phases — only the
+ * light does.
  *
  * The ambient video loop exists for NIGHT ONLY, because it was generated from the night
  * still. Playing it over a day frame would cross-fade one time of day into another, which is
@@ -160,15 +155,15 @@ export async function getScene(): Promise<Scene> {
  */
 export const SCENE_FRAMES: Record<ScenePhase, { wide: string; tall: string }> = {
   night: {
-    wide: '/brand/slappz/campaign/hero-bridge-night.webp',
-    tall: '/brand/slappz/campaign/hero-bridge-night-tall.webp',
+    wide: '/brand/slappz/campaign/hero-ssr-el-night.webp',
+    tall: '/brand/slappz/campaign/hero-ssr-el-night-tall.webp',
   },
   golden: {
-    wide: '/brand/slappz/campaign/hero-bridge-evening.webp',
-    tall: '/brand/slappz/campaign/hero-bridge-evening-tall.webp',
+    wide: '/brand/slappz/campaign/hero-ssr-el-golden.webp',
+    tall: '/brand/slappz/campaign/hero-ssr-el-golden-tall.webp',
   },
   day: {
-    wide: '/brand/slappz/campaign/hero-bridge-day.webp',
-    tall: '/brand/slappz/campaign/hero-bridge-day-tall.webp',
+    wide: '/brand/slappz/campaign/hero-ssr-el-day.webp',
+    tall: '/brand/slappz/campaign/hero-ssr-el-day-tall.webp',
   },
 };
