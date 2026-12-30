@@ -49,7 +49,7 @@ export function LocatorRoot({
   initialStatus = 'idle',
   initialClosest = null,
   scene = DEFAULT_SCENE,
-  afterHero,
+  variant = 'hero',
 }: {
   /** Every active retailer, rendered before any search so the page answers the question on arrival. */
   allRetailers: Retailer[];
@@ -70,7 +70,19 @@ export function LocatorRoot({
    * having to be split in two — the search, the SSR'd results and the live region all stay
    * in one place.
    */
-  afterHero?: React.ReactNode;
+  /**
+   * 'hero'    — the full-bleed photographic hero with the search in it. The original, and
+   *             what the page used while the locator opened it.
+   * 'section' — search, map and results WITHOUT the photographic hero, so the locator can
+   *             sit lower on the page under its own heading. Every piece of behaviour is
+   *             shared: the SSR'd results, geolocation, the live region and the analytics
+   *             all live below this split and are untouched by it.
+   *
+   * SLAPPZ asked on 2026-12-30 for a brand page with the store locator at the bottom. That
+   * is what this exists for. See the note in app/page.tsx about CLAUDE.md § NAVIGATION VS
+   * HOMEPAGE before moving it again.
+   */
+  variant?: 'hero' | 'section';
 }) {
   const [query, setQuery] = useState(initialQuery);
   const [status, setStatus] = useState<Status>(initialStatus);
@@ -242,6 +254,7 @@ export function LocatorRoot({
   return (
     <div id="locator">
       {/* ---------------------------------------------------------------- HERO */}
+      {variant === 'hero' && (
       <section
         id="locator-hero"
         className="grain isolate overflow-hidden border-b border-hairline px-4 pt-9 pb-8 sm:px-6 sm:pt-14 sm:pb-11 lg:pt-12 lg:pb-10"
@@ -437,11 +450,51 @@ export function LocatorRoot({
           </ul>
         </div>
       </section>
+      )}
 
-      {/* The product headline, between the hero and the map — see SecondRun. Idle only:
-          once a search has run, its answer belongs directly under the hero rather than
-          behind a product band. */}
-      {afterHero && status === 'idle' && afterHero}
+      {/* The section variant's own header. The photographic hero carries the brand at the
+          top of the page now, so this slot only has to say what this block is and put the
+          search in reach — no scrim, no scene, no competing headline. */}
+      {variant === 'section' && (
+        <div className="border-b border-hairline px-4 py-12 sm:px-6 sm:py-16">
+          <div className="mx-auto max-w-[1400px]">
+            <p className="meta text-acid">STORE LOCATOR</p>
+            <h2 className="display mt-2 text-[38px] text-paper sm:text-[58px]">
+              FIND IT NEAR YOU
+            </h2>
+            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted sm:text-[16px]">
+              Search your ZIP and get the licensed shops carrying it, closest first.
+            </p>
+
+            <div className="mt-7 max-w-3xl">
+              <SearchPanel
+                query={query}
+                onQueryChange={setQuery}
+                onSearch={search}
+                onUseLocation={useMyLocation}
+                busy={status === 'searching'}
+                locating={locating}
+                geoError={geoError}
+              />
+            </div>
+
+            {origin && status === 'ok' && (
+              <p className="meta mt-4 text-muted" role="status">
+                SHOWING SPOTS NEAR <span className="text-acid">{origin.label}</span>
+              </p>
+            )}
+
+            <ul className="mt-6 flex flex-wrap items-start gap-x-5 gap-y-2">
+              {trustPoints.map((point) => (
+                <li key={point} className="meta flex items-start gap-1.5 text-muted">
+                  <CheckIcon size={13} className="mt-0.5 shrink-0 text-acid" />
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
 
       {/* ------------------------------------------------- RESULTS + MAP SPLIT */}
       <div ref={resultsRef} className="mx-auto max-w-[1400px] scroll-mt-16">

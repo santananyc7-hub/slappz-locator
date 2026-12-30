@@ -231,10 +231,30 @@ FIND IT → SEE IT → SEE WHERE IT'S AVAILABLE → SEE WHO CARRIES IT
 Putting ABOUT before the retailers would be backwards for someone who arrived from Instagram
 wanting to buy something today.
 
-**Never bury the locator under a traditional marketing homepage.** The locator *is* the
-homepage, and it stays first. Note that the locator's idle state deliberately does **not**
-render the retailer list — section 4 carries it, and showing both would be the same list
-twice on one page.
+**SUPERSEDED 2026-12-30 — read this whole block before moving the locator again.**
+
+The rule was: never bury the locator under a traditional marketing homepage; the locator
+*is* the homepage and stays first. SLAPPZ overrode it, asking three times and escalating
+each time, for a BRAND page with the store locator at the bottom. The homepage now opens
+with `BrandHero` and closes with `<LocatorRoot variant="section">`.
+
+What keeps that survivable, and what to protect:
+
+- **FIND A STORE is one of two buttons in the first screen**, anchored to `#locator`. It is
+  the whole reason moving the search down is acceptable. Do not remove it.
+- **FIND SLAPPZ is the first nav item** at every breakpoint, and the skip link still targets
+  the locator.
+- `LocatorRoot` takes `variant`: `'hero'` is the original full-bleed hero with the search in
+  it, `'section'` is search + map + results under a plain heading. Every piece of behaviour
+  — the SSR'd results, geolocation, the live region, analytics — is shared.
+
+The five-second bar in § MOBILE-FIRST and § NORTH STAR still stand, and this order costs
+against both. **If that bar is ever measured and missed, putting the search back in the hero
+is the first thing to undo** — switch the homepage back to `variant="hero"`.
+
+The locator's idle state deliberately does **not** render the retailer list, and
+`SlappzNearYou` is no longer rendered on the homepage at all: the idle map already plots
+every active retailer, and the two together were the same list twice on one page.
 
 ---
 
