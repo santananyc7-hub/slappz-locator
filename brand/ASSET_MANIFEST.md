@@ -70,94 +70,42 @@ Last updated: 2026-08-31
 
 ## 2. PRODUCT — `/public/brand/slappz/product/`
 
-| Asset | Type | Source | Usage | Production ready | Notes |
-| --- | --- | --- | --- | --- | --- |
-| `SlappzPerm.jpeg` | Strain sheet | **Supplied by SLAPPZ** | Master | 🟢 Yes | 1024 × 1536, 326KB |
-| `Slappzbubba.jpeg` | Strain sheet | **Supplied by SLAPPZ** | Master | 🟢 Yes | 1024 × 1536, 333KB |
-| `SlappzSour.jpeg` | Strain sheet | **Supplied by SLAPPZ** | Master | 🟢 Yes | 1024 × 1536, 309KB |
-| `slappz-perm-marker-1g.webp` | Pack shot, cut out | Cut from `SlappzPerm.jpeg` | Product cards | 🟢 Yes | 881 × 236, 72KB |
-| `slappz-bubba-kush-1g.webp` | Pack shot, cut out | Cut from `Slappzbubba.jpeg` | Product cards | 🟢 Yes | 881 × 215, 72KB |
-| `slappz-sour-diesel-1g.webp` | Pack shot, cut out | Cut from `SlappzSour.jpeg` | Product cards | 🟢 Yes | 881 × 219, 70KB |
+**The range was replaced on 2026-12-29** from SLAPPZ's R9 pre-roll deck
+(`/brand/source/deck/20261007_SLAPPZ_Pre-Roll_Flower_DECK_R9.pdf`, by thisnothat design
+studios, dated 7 October 2026). SLAPPZ asked for the previous three SKUs to come off in the
+same message.
 
-> **These are SLAPPZ's own now.** The cards previously used menu pack shots scraped from a stocking
-> retailer's Dutchie listing — retailer framing, retailer lighting, shot on a white studio sweep. Request #3
-> in § 9 asked SLAPPZ for their own product photography; these sheets are it, and the menu shots are gone.
->
-> **How the pack shots are made.** `node scripts/extract-pack-shot.mjs <sheet.jpeg> <out.webp>`. Re-run it
-> if a sheet is replaced; do not hand-crop.
->
-> **Why it builds a silhouette instead of keying on colour.** Two earlier versions of this failed and the
-> reasons are worth keeping:
->
-> 1. *Feathering the crop edges* rather than removing anything, on the theory that dark smoke would melt
->    into a dark card. It did not — the green glow top-right and the purple down the left came through as
->    visible haze.
-> 2. *Keying on colour.* The smoke is saturated (0.7–1.0) and the tube is neutral (0.00–0.18), which does
->    separate — but the tube's body is also BLACK, and so is much of the background around it, with no
->    luminance edge between them: down a column through the tube's top rim the values ramp smoothly from
->    dark purple through 0,0,0 into dark grey. Any rule dark enough to take that background takes the tube
->    with it. It went see-through and left the label floating.
->
-> What works is marking the parts of the product that are NOT black — neutral greys, the bright label, the
-> pre-roll's beige — taking the top and bottom of those in each column, and filling the span between. The
-> tube's black body ends up inside that span and comes back opaque without ever being recognised on its own.
-> A final pass clears smoke that got swept into the margins of the silhouette.
->
-> **If you retune it, look at the output.** Every parameter in that script was set by looking at a render
-> over both grey and the card's own #0b0b0c, and several plausible settings fail in ways the numbers do not
-> show: too much head room admits the "GOOD FLOWERS GOOD PEOPLE" script, a blanket interior sweep punches
-> holes through the skyline art, and an over-long run requirement clips the tube's top.
-
-**Product data policy:** `src/data/products.ts` contains **only** SKUs evidenced publicly — Permanent Marker
-(hybrid), Bubba Kush (indica) and Sour Diesel (sativa), each documented on SLAPPZ's own strain sheet.
-Deliberately excluded: **price** (retailer-set and varies), **THC percentage** (batch-specific), and
-**effects** (a compliance problem for a brand to assert). Strains are **not** attached to any retailer,
-because per-retailer availability has not been verified. Do not populate `availableProducts` without a source.
-
-> **The sheets carry an EFFECTS panel. It stays on the sheet.** Those are SLAPPZ's own words on SLAPPZ's own
-> artwork, and that is where they are allowed to live. Typed into `products.ts` they would become the
-> *site's* structured assertion about how a cannabis product makes you feel — which is the thing the policy
-> above exists to prevent. Same for the strain-info paragraph.
-
-> **Sour Diesel is sold out** as of 2026-09-25, per SLAPPZ. It is still listed, carrying `soldOut: true`, so
-> the range reads correctly — but its card shows SOLD OUT, desaturates the pack shot, and drops the link to
-> the locator rather than sending someone to search 25 shops for it. Clear the flag when it is back.
-
-> **A 10-pack was removed on 2026-09-24.** It had been added on the strength of a retailer's menu listing.
-> SLAPPZ confirmed they do not sell one, and SLAPPZ is the authoritative source for their own range — a
-> retailer menu is evidence a SKU *might* exist, not that it does. Do not re-add it from a menu.
-
----
-
-## 2b. MERCH — `/public/brand/slappz/merch/`
-
-| Asset | Type | Real print | Status |
+| Asset | Source | Usage | Production ready |
 | --- | --- | --- | --- |
-| `tee.webp` | Generated blank garment, 900², 16KB | SLAPPZ HQ wordmark, chest | ✅ Live |
-| `bucket.webp` | Generated blank garment, 900², 30KB | SLAPPZ HQ mark, front panel | ✅ Live |
-| `cap.webp` | Generated blank garment, 900², 27KB | SLAPPZ HQ mark, front panel | ✅ Live |
-| NYC Tank | — | Full-colour graffiti: pigeons, crown, skyline, BKLYN/QUEENS/MANHATTAN | ⛔ Held back |
-| Acid Wash Hoodie | — | Airbrushed character + hand prints with SLAPPZ script | ⛔ Held back |
+| `slappz-z-bomb-1g.webp` | **Supplied by SLAPPZ** (R9 deck, p3 mockup) | Product card — HYBRID | 🟢 Yes, 881 × 168, alpha |
+| `slappz-champagne-kush-1g.webp` | **Supplied by SLAPPZ** (R9 deck, p5 mockup) | Product card — INDICA | 🟢 Yes, 881 × 168, alpha |
+| `slappz-chocolate-thai-1g.webp` | **Supplied by SLAPPZ** (R9 deck, p7 mockup) | Product card — HYBRID | 🟢 Yes, 881 × 168, alpha |
+| `slappz-sour-power-1g.webp` | **Supplied by SLAPPZ** (R9 deck, p9 mockup) | Product card — SATIVA | 🟢 Yes, 881 × 168, alpha |
+| `SlappzPerm.jpeg`, `Slappzbubba.jpeg`, `SlappzSour.jpeg` | **Supplied by SLAPPZ** (old strain sheets) | **Retired** with the SKUs they belonged to | ⚪ Unplaced — kept, not deleted |
 
-> **How the cards are built — and where the line sits.** The GARMENTS are generated product shots: blank black
-> tee, bucket hat and fitted cap, all front-on under matching light on the same near-black ground so the three
-> read as one set. The PRINT is the real wordmark asset — the same file the header uses — composited on with
-> `mix-blend-mode: screen`, which drops the logo's near-black backing into the fabric and lets the weave and
-> folds show through, so it reads as printed rather than pasted on.
->
-> That split is deliberate. An AI-generated *logo* would be a subtly wrong SLAPPZ mark, which is the one thing
-> this repo must never produce. An AI-generated *blank tee* is just a tee.
->
-> **Held back:** the tank and hoodie carry bespoke commissioned illustrations. There is no honest way to show
-> those without the artwork, and a generated lookalike would misrepresent SLAPPZ's own designs — so they sit in
-> `src/data/merch.ts` with `active: false`. Flip that to `true` once the artwork or photography exists. (The
-> hoodie character also appears to reference a third-party cartoon, which is a second reason not to reproduce it.)
->
-> **Real photography wins:** set `image` on a merch item and the card shows the photo instead of the render, no
-> layout change. Drop files into `/public/brand/slappz/merch/`.
->
-> The section has **no prices and no cart**, on purpose: there is no SLAPPZ webstore. Merch moves at pop-ups
-> and through DMs, so that is what the CTA says.
+### How the shots are cut
+
+`scripts/extract-deck-pack-shot.mjs`, run once per mockup page. The deck renders each tube
+vertically on a light grey plate, and two things defeat a plain colour key:
+
+- **The tube is glass.** Above and below the label the plate shows straight through it at
+  very nearly the plate's own colour, so keying on colour punches the top and bottom out.
+- **The drop shadow is the same hue as the plate**, just darker, so a threshold generous
+  enough to catch the glass drags the shadow in too.
+
+So the mask is a **silhouette**, not a key: per row, find the leftmost and rightmost pixel
+that is clearly not plate — the cylinder's edges always register even where its middle is
+transparent — and fill the span between. Glass becomes solid because its edges bound it;
+the shadow is excluded because it never produces a row whose span looks like the tube.
+Output is rotated to horizontal so the label reads left to right, matching the card layout.
+
+> ⚠️ **The deck is titled "PRE-ROLL CONCEPT — R9" and every pack page is labelled MOCKUP or
+> FLAT ART.** These are SLAPPZ's own commissioned pack designs, so they are legitimate brand
+> assets and the site renders them as supplied. What the deck does NOT establish is that the
+> four SKUs are on shelves yet. The cards currently send customers to the locator to find
+> them; if they are not in distribution, set `soldOut: true` in `src/data/products.ts` and
+> the cards switch to BACK SOON without sending anyone hunting — that is what the flag is
+> for. Raised with SLAPPZ on 2026-12-29.
 
 ## 3. LIFESTYLE — `/public/brand/slappz/lifestyle/`
 

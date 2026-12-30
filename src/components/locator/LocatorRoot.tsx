@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
+import { HeroVideo } from './HeroVideo';
 import { SlappzWordmark } from '@/components/brand/SlappzWordmark';
 import { CheckIcon } from '@/components/brand/Icons';
 import { NearestCard } from './NearestCard';
@@ -271,6 +272,11 @@ export function LocatorRoot({
               className="absolute inset-0 h-full w-full object-cover object-center"
             />
           </picture>
+
+          {/* Ambient loop over the still — desktop only, never on reduced motion, and it
+              mounts after hydration so it cannot delay LCP. See HeroVideo. The poster is
+              the still already painted underneath, so a stall shows no seam. */}
+          <HeroVideo poster="/brand/slappz/campaign/hero-ssr-el-night.webp" />
 
           {/* Scrim. Much lighter than the one the cab photograph needed, because this frame
               brings its own darkness — the left third is black in the source and the whole

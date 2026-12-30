@@ -1,0 +1,143 @@
+/**
+ * Cuts the pre-roll tube out of the R9 concept deck's mockup pages.
+ *
+ *   node scripts/extract-deck-pack-shot.mjs <page.png> <out.webp>
+ *
+ * The deck renders each tube as a vertical studio shot on a light grey plate with a soft
+ * gradient and a drop shadow. Two things make a plain colour key fail:
+ *
+ *   1. THE TUBE IS GLASS. Above and below the label the plate shows straight THROUGH it, at
+ *      very nearly the plate's own colour. Key on colour alone and the pack shot comes out
+ *      with its top and bottom punched out.
+ *   2. The drop shadow is the same hue as the plate, just darker, so a generous threshold
+ *      that catches the glass also drags the shadow in with it.
+ *
+ * So the mask is not a colour key: it is a SILHOUETTE. For each row we find the leftmost and
+ * rightmost pixel that is clearly not plate — the cylinder's edges always register, even
+ * where its middle is transparent — and fill the whole span between them. A glass section
+ * becomes solid because its edges bound it, and the shadow is excluded because it never
+ * produces a row whose span looks like the tube's.
+ *
+ * Output is rotated to horizontal to match the pack shots already on the product cards
+ * (~881 x 230, alpha, label reading left to right).
+ */
+
+import path from 'node:path';
+
+const [, , input, output] = process.argv;
+if (!input || !output) {
+  console.error('Usage: node scripts/extract-deck-pack-shot.mjs <page.png> <out.webp>');
+  process.exit(1);
+}
+
+let sharp;
+try {
+  ({ default: sharp } = await import('sharp'));
+} catch {
+  console.error('sharp is unavailable — run `npm install` first.');
+  process.exit(1);
+}
+
+/** Working width. The tube is ~11% of the page, so this leaves ~440px across it. */
+const WORK = 4000;
+/** Drop the page's header caption before masking; it is text, not product. */
+const HEADER = 0.09;
+/** A pixel is PLATE when it is this light and this close to neutral grey. */
+const PLATE_MIN_L = 138;
+const PLATE_MAX_CHROMA = 26;
+/** A row counts as tube only if its span is at least this fraction of the widest span. */
+const SPAN_FLOOR = 0.45;
+/** Final served width, matching the existing pack shots. */
+const OUT_WIDTH = 881;
+
+const src = sharp(path.resolve(input)).resize({ width: WORK });
+const { data, info } = await src
+  .clone()
+  .removeAlpha()
+  .raw()
+  .toBuffer({ resolveWithObject: true });
+
+const { width: W, height: H, channels: C } = info;
+const top = Math.round(H * HEADER);
+
+const isPlate = (i) => {
+  const r = data[i], g = data[i + 1], b = data[i + 2];
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  return max >= PLATE_MIN_L && max - min <= PLATE_MAX_CHROMA;
+};
+
+// Pass 1 — per-row extent of everything that is not plate.
+const rows = [];
+let widest = 0;
+for (let y = top; y < H; y++) {
+  let lo = -1, hi = -1;
+  for (let x = 0; x < W; x++) {
+    if (!isPlate((y * W + x) * C)) {
+      if (lo < 0) lo = x;
+      hi = x;
+    }
+  }
+  const span = lo < 0 ? 0 : hi - lo + 1;
+  rows[y] = { lo, hi, span };
+  if (span > widest) widest = span;
+}
+
+// Pass 2 — keep only rows whose span looks like the cylinder, not stray shadow.
+const floor = widest * SPAN_FLOOR;
+let yTop = -1, yBottom = -1;
+for (let y = top; y < H; y++) {
+  if (rows[y].span >= floor) {
+    if (yTop < 0) yTop = y;
+    yBottom = y;
+  }
+}
+if (yTop < 0) {
+  console.error('No tube found — check PLATE_MIN_L / PLATE_MAX_CHROMA against this page.');
+  process.exit(1);
+}
+
+let xLeft = W, xRight = 0;
+for (let y = yTop; y <= yBottom; y++) {
+  if (rows[y].span < floor) continue;
+  if (rows[y].lo < xLeft) xLeft = rows[y].lo;
+  if (rows[y].hi > xRight) xRight = rows[y].hi;
+}
+
+const cropW = xRight - xLeft + 1;
+const cropH = yBottom - yTop + 1;
+
+// Build the silhouette alpha over the crop: every row solid between its own edges.
+const alpha = Buffer.alloc(cropW * cropH, 0);
+for (let y = yTop; y <= yBottom; y++) {
+  const row = rows[y];
+  if (row.span < floor) continue;
+  const o = (y - yTop) * cropW;
+  for (let x = row.lo; x <= row.hi; x++) alpha[o + (x - xLeft)] = 255;
+}
+
+const rgb = await src
+  .clone()
+  .removeAlpha()
+  .extract({ left: xLeft, top: yTop, width: cropW, height: cropH })
+  .toBuffer();
+
+const cut = await sharp(rgb)
+  .joinChannel(await sharp(alpha, { raw: { width: cropW, height: cropH, channels: 1 } }).toBuffer(), {
+    raw: { width: cropW, height: cropH, channels: 1 },
+  })
+  .png()
+  .toBuffer();
+
+const info2 = await sharp(cut)
+  // -90 lays the tube down with its label reading left to right, as the cards expect.
+  .rotate(-90)
+  .trim({ threshold: 1 })
+  .resize({ width: OUT_WIDTH })
+  .webp({ quality: 88, effort: 6, alphaQuality: 100 })
+  .toFile(path.resolve(output));
+
+console.log(
+  `${path.basename(output)} — ${info2.width}x${info2.height}, ${Math.round(info2.size / 1024)}KB ` +
+    `(cut ${cropW}x${cropH} from ${W}x${H})`,
+);

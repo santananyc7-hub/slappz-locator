@@ -4,8 +4,10 @@ import type { Product } from '@/lib/types';
  * SLAPPZ PRODUCTS
  * ===============
  *
- * Only SKUs with public evidence. All three are documented on SLAPPZ's own strain sheets,
- * which is also where the pack shots are cut from — see /brand/ASSET_MANIFEST.md § 2.
+ * The range SLAPPZ supplied on 2026-12-29 in their R9 pre-roll deck, which also carries the
+ * pack art the shots are cut from — see /brand/ASSET_MANIFEST.md § 2. The previous three
+ * SKUs (Perm Marker, Bubba Kush, Sour Diesel) were removed on SLAPPZ's instruction in the
+ * same message; do not reinstate them from the old strain sheets.
  *
  * What is deliberately NOT here:
  *   - PRICE. Set by each retailer, varies by shop, and stale pricing on a brand site is
@@ -31,44 +33,47 @@ import type { Product } from '@/lib/types';
  */
 export const products: Product[] = [
   {
-    id: 'prd_perm_marker_1g',
-    slug: 'perm-marker-1g',
-    name: 'Perm Marker',
+    id: 'prd_z_bomb_1g',
+    slug: 'z-bomb-1g',
+    name: 'Z-Bomb',
     category: 'pre-roll',
     format: '1g',
     strainType: 'HYBRID',
-    image: '/brand/slappz/product/slappz-perm-marker-1g.webp',
+    image: '/brand/slappz/product/slappz-z-bomb-1g.webp',
     tagline: 'One full gram, rolled and ready.',
-    // SLAPPZ says this one is out. Same handling as Sour Diesel below — kept listed so the
-    // range still reads correctly, but the card stops sending anyone to the locator for it.
-    // Remove this line when it is back in production.
-    soldOut: true,
     verified: true,
   },
   {
-    id: 'prd_bubba_kush_1g',
-    slug: 'bubba-kush-1g',
-    name: 'Bubba Kush',
+    id: 'prd_champagne_kush_1g',
+    slug: 'champagne-kush-1g',
+    name: 'Champagne Kush',
     category: 'pre-roll',
     format: '1g',
     strainType: 'INDICA',
-    image: '/brand/slappz/product/slappz-bubba-kush-1g.webp',
-    tagline: 'The one off the campaign art. Same gram, heavier lean.',
+    image: '/brand/slappz/product/slappz-champagne-kush-1g.webp',
+    tagline: 'The indica in the range. Same gram, heavier lean.',
     verified: true,
   },
   {
-    id: 'prd_sour_diesel_1g',
-    slug: 'sour-diesel-1g',
-    name: 'Sour Diesel',
+    id: 'prd_chocolate_thai_1g',
+    slug: 'chocolate-thai-1g',
+    name: 'Chocolate Thai',
+    category: 'pre-roll',
+    format: '1g',
+    strainType: 'HYBRID',
+    image: '/brand/slappz/product/slappz-chocolate-thai-1g.webp',
+    tagline: 'A legacy name, rolled the same way as the rest.',
+    verified: true,
+  },
+  {
+    id: 'prd_sour_power_1g',
+    slug: 'sour-power-1g',
+    name: 'Sour Power',
     category: 'pre-roll',
     format: '1g',
     strainType: 'SATIVA',
-    image: '/brand/slappz/product/slappz-sour-diesel-1g.webp',
-    tagline: 'The legacy sativa. Same gram, other end of the range.',
-    // SLAPPZ says this one is out. Kept listed rather than deleted so the range still reads
-    // correctly and so it comes back by flipping one flag — but the card will not send
-    // anyone to the locator hunting for it. Remove this line when it is back in production.
-    soldOut: true,
+    image: '/brand/slappz/product/slappz-sour-power-1g.webp',
+    tagline: 'The sativa end of the range. Same gram.',
     verified: true,
   },
 ];
