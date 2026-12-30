@@ -49,7 +49,6 @@ export function LocatorRoot({
   initialStatus = 'idle',
   initialClosest = null,
   scene = DEFAULT_SCENE,
-  variant = 'hero',
 }: {
   /** Every active retailer, rendered before any search so the page answers the question on arrival. */
   allRetailers: Retailer[];
@@ -64,25 +63,6 @@ export function LocatorRoot({
   initialOrigin?: GeocodeResult | null;
   initialStatus?: Status;
   initialClosest?: RetailerResult | null;
-  /**
-   * Rendered between the hero and the map, on the IDLE state only. The homepage passes the
-   * SecondRun product block here so the range sits above the map without this component
-   * having to be split in two — the search, the SSR'd results and the live region all stay
-   * in one place.
-   */
-  /**
-   * 'hero'    — the full-bleed photographic hero with the search in it. The original, and
-   *             what the page used while the locator opened it.
-   * 'section' — search, map and results WITHOUT the photographic hero, so the locator can
-   *             sit lower on the page under its own heading. Every piece of behaviour is
-   *             shared: the SSR'd results, geolocation, the live region and the analytics
-   *             all live below this split and are untouched by it.
-   *
-   * SLAPPZ asked on 2026-12-30 for a brand page with the store locator at the bottom. That
-   * is what this exists for. See the note in app/page.tsx about CLAUDE.md § NAVIGATION VS
-   * HOMEPAGE before moving it again.
-   */
-  variant?: 'hero' | 'section';
 }) {
   const [query, setQuery] = useState(initialQuery);
   const [status, setStatus] = useState<Status>(initialStatus);
@@ -254,7 +234,6 @@ export function LocatorRoot({
   return (
     <div id="locator">
       {/* ---------------------------------------------------------------- HERO */}
-      {variant === 'hero' && (
       <section
         id="locator-hero"
         className="grain isolate overflow-hidden border-b border-hairline px-4 pt-9 pb-8 sm:px-6 sm:pt-14 sm:pb-11 lg:pt-12 lg:pb-10"
@@ -269,23 +248,10 @@ export function LocatorRoot({
             you are searching, which is why atmosphere works in this slot where a close-up
             product photograph did not.
 
-            THE SCRIM IS TUNED TO FRAMES THAT NO LONGER EXIST, and this variant is not
-            currently rendered — the homepage uses `variant="section"`, with BrandHero's own
-            art window above it. It was tuned when the left third of the frame was pure
-            black, so the headline sat on darkness the image itself provided rather than on a
-            gradient painted over the top. The 2026-12-30 train frames are brighter there.
-            Measured mean contrast against the left third, unscrimmed:
-
-                frame            white     acid
-                old SSR night    15.6:1    10.1:1
-                train night      11.7:1     7.6:1
-                train golden     10.5:1     6.8:1
-                train day         5.2:1     3.4:1   <- large text only
-
-            Night and golden still clear AA comfortably. DAY DOES NOT for anything but large
-            display type. If this variant is ever brought back, darken the scrim for the day
-            frame before shipping it. This is the worked example CLAUDE.md § LIVE HERO points
-            at: nothing about the type changed, and the type still broke. */}
+            The left third of the frame is already pure black in the source, which is why the
+            scrim below can be far lighter than the one the cab photograph needed: the
+            headline sits on darkness the image itself provides rather than on a gradient
+            painted over the top of it. */}
         <div className="absolute inset-0 -z-10">
           {/* ART DIRECTION, not just a resize. The hero box runs from 0.62 on a phone to 3.9
               on a wide monitor. A single landscape frame cover-cropped into a portrait box
@@ -315,9 +281,7 @@ export function LocatorRoot({
           {/* Ambient loop over the still — desktop only, never on reduced motion, and it
               mounts after hydration so it cannot delay LCP. See HeroVideo. The poster is
               the still already painted underneath, so a stall shows no seam. */}
-          {/* One loop per phase since 2026-12-30 — see SCENE_FRAMES. Pass the loop that
-              belongs to the frame above it; they are not interchangeable. */}
-          <HeroVideo poster={SCENE_FRAMES[scene.phase].wide} src={SCENE_FRAMES[scene.phase].loop} />
+          {scene.phase === 'night' && <HeroVideo poster={SCENE_FRAMES.night.wide} />}
 
           {/* Live weather, over the frame and under the scrim, so the scrim keeps the type
               legible whatever the sky is doing. */}
@@ -381,21 +345,6 @@ export function LocatorRoot({
               hero is a leaf or a wisp of smoke, and § BRAND RULE bans both outright — along
               with Rasta palettes and neon-green-on-black dispensary templates. The honest
               signals available to this brand are the words and the product itself. */}
-          {/* Second-run marker. It sits ABOVE the category line rather than replacing it:
-              "SECOND RUN" means nothing to a stranger arriving cold from Instagram, and the
-              category and format still have to land first for the five-second bar in
-              § MOBILE-FIRST. This is the news; the line under it is the context.
-
-              A link, not a badge — it is the one piece of the hero that promises something
-              further down the page, so it has to go there. */}
-          <a
-            href="#second-run"
-            className="meta on-image rise mb-3 inline-flex min-h-11 items-center gap-2.5 bg-acid px-3.5 text-[12px] text-ink transition-transform hover:-translate-y-px sm:text-[13px]"
-          >
-            <span aria-hidden="true" className="inline-block h-2 w-2 bg-ink" />
-            SECOND RUN — OUT NOW
-          </a>
-
           <p className="meta on-image rise mb-3 text-acid">NEW YORK · 1G PRE-ROLLS</p>
 
           <h1 className="rise">
@@ -465,51 +414,6 @@ export function LocatorRoot({
           </ul>
         </div>
       </section>
-      )}
-
-      {/* The section variant's own header. The photographic hero carries the brand at the
-          top of the page now, so this slot only has to say what this block is and put the
-          search in reach — no scrim, no scene, no competing headline. */}
-      {variant === 'section' && (
-        <div className="border-b border-hairline px-4 py-12 sm:px-6 sm:py-16">
-          <div className="mx-auto max-w-[1400px]">
-            <p className="meta text-acid">STORE LOCATOR</p>
-            <h2 className="display mt-2 text-[38px] text-paper sm:text-[58px]">
-              FIND IT NEAR YOU
-            </h2>
-            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted sm:text-[16px]">
-              Search your ZIP and get the licensed shops carrying it, closest first.
-            </p>
-
-            <div className="mt-7 max-w-3xl">
-              <SearchPanel
-                query={query}
-                onQueryChange={setQuery}
-                onSearch={search}
-                onUseLocation={useMyLocation}
-                busy={status === 'searching'}
-                locating={locating}
-                geoError={geoError}
-              />
-            </div>
-
-            {origin && status === 'ok' && (
-              <p className="meta mt-4 text-muted" role="status">
-                SHOWING SPOTS NEAR <span className="text-acid">{origin.label}</span>
-              </p>
-            )}
-
-            <ul className="mt-6 flex flex-wrap items-start gap-x-5 gap-y-2">
-              {trustPoints.map((point) => (
-                <li key={point} className="meta flex items-start gap-1.5 text-muted">
-                  <CheckIcon size={13} className="mt-0.5 shrink-0 text-acid" />
-                  {point}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      )}
 
       {/* ------------------------------------------------- RESULTS + MAP SPLIT */}
       <div ref={resultsRef} className="mx-auto max-w-[1400px] scroll-mt-16">

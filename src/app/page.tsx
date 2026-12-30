@@ -4,10 +4,10 @@ import { Header } from '@/components/site/Header';
 import { Marquee } from '@/components/site/Marquee';
 import { Footer } from '@/components/site/Footer';
 import { LocatorRoot } from '@/components/locator/LocatorRoot';
-import { SecondRun } from '@/components/home/SecondRun';
-import { BrandHero } from '@/components/home/BrandHero';
-import { buildMarkets } from '@/lib/markets';
+import { Section } from '@/components/home/Section';
+import { ProductCard } from '@/components/home/ProductCard';
 import { WhereSlappzHits } from '@/components/home/WhereSlappzHits';
+import { SlappzNearYou } from '@/components/home/SlappzNearYou';
 import { ThisIsSlappz } from '@/components/home/ThisIsSlappz';
 import { InTheWild } from '@/components/home/InTheWild';
 import { PullUpNext } from '@/components/home/PullUpNext';
@@ -31,30 +31,11 @@ const MAX_RESULT_MILES = 25;
 /**
  * The homepage is ordered by CUSTOMER JOURNEY, not by the navigation.
  *
- *   FIND IT  →  SEE THE RUN  →  SEE WHO CARRIES IT  →  SEE WHERE IT'S AVAILABLE
+ *   FIND IT  →  SEE IT  →  SEE WHERE IT'S AVAILABLE  →  SEE WHO CARRIES IT
  *            →  UNDERSTAND THE BRAND  →  SEE THE CULTURE  →  ASK FOR IT HERE  →  STOCK IT
  *
  * Mirroring the nav order would put ABOUT before the retailers, which is backwards for
  * someone who arrived from Instagram wanting to buy something today. See CLAUDE.md.
- *
- * REBUILT 2026-12-30 as a BRAND PAGE, on SLAPPZ's instruction, with the store locator at
- * the bottom. The order is now:
- *
- *   BRAND  →  THE RANGE  →  THE STORY  →  THE CULTURE  →  THE MARKETS
- *          →  ASK FOR IT HERE  →  FAQ  →  STORE LOCATOR  →  STOCK IT
- *
- * READ THIS BEFORE MOVING IT BACK. CLAUDE.md § NAVIGATION VS HOMEPAGE says the locator IS
- * the homepage and stays first, and § NORTH STAR wants an Instagram visitor to know where
- * to buy within seconds. This order costs against both, deliberately: SLAPPZ asked for a
- * brand page three times, escalating each time, and it is their site.
- *
- * The cost is mitigated rather than waved away — FIND A STORE is one of two buttons in the
- * first screen and anchors to #locator, FIND SLAPPZ is the first nav item at every
- * breakpoint, and the skip link still targets the locator. It is lower, not unreachable.
- * If the five-second bar is measured and missed, put the search back in the hero first.
- *
- * The locator renders with variant="section": same search, same SSR'd results, same map,
- * same live region, no photographic hero of its own (BrandHero carries the scene now).
  *
  * A `?q=` param is resolved on the server so campaign links render real results in the
  * first response — no client round-trip, no spinner, still indexable.
@@ -115,25 +96,42 @@ export default async function Page({
       <Marquee />
 
       <main>
-        {/* 1 — THE BRAND */}
-        <BrandHero
+        {/* 1 — FIND IT */}
+        <LocatorRoot
           scene={scene}
-          shopCount={allRetailers.length}
-          markets={buildMarkets(allRetailers).map((m) => m.name)}
-          products={products}
+          allRetailers={allRetailers}
+          initialQuery={query}
+          initialResults={initialResults}
+          initialOrigin={initialOrigin}
+          initialClosest={initialClosest}
+          initialStatus={initialStatus}
         />
 
-        {/* 2 — THE RANGE */}
-        <SecondRun products={products} />
+        {/* 2 — SEE IT */}
+        <Section
+          kicker="PRODUCTS"
+          title="THE LINEUP"
+          lead="Four flavors, one gram each. Pick yours, then find who has it."
+          cta={{ label: 'VIEW ALL', href: '/products' }}
+        >
+          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            {products.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </Section>
 
-        {/* 3 — THE STORY */}
+        {/* 3 — SEE WHERE IT'S AVAILABLE */}
+        <WhereSlappzHits retailers={allRetailers} />
+
+        {/* 4 — SEE WHO CARRIES IT */}
+        <SlappzNearYou retailers={allRetailers} />
+
+        {/* 5 — UNDERSTAND THE BRAND */}
         <ThisIsSlappz />
 
-        {/* 4 — THE CULTURE */}
+        {/* 6 — SEE THE CULTURE */}
         <InTheWild />
-
-        {/* 5 — THE MARKETS */}
-        <WhereSlappzHits retailers={allRetailers} />
 
         {/* 6b — WEAR IT. PULLED ON SLAPPZ'S INSTRUCTION, 2026-09-25, until there is real
             inventory to sell. The section rendered garments that are not currently stocked,
@@ -150,26 +148,8 @@ export default async function Page({
           <PullUpNext />
         </div>
 
-        {/* 7 — ANSWER THE OBJECTIONS */}
+        {/* 8 — ANSWER THE OBJECTIONS */}
         <Faq />
-
-        {/* 8 — STORE LOCATOR. The bottom of the page on SLAPPZ's instruction; see the note
-            at the top of this file. Everything the locator did at the top it still does
-            here — only its photographic hero is gone, because BrandHero carries the scene.
-
-            SlappzNearYou is NOT rendered alongside it: the locator's idle state already
-            puts every active retailer on the map, and the two together were the same list
-            twice on one page. */}
-        <LocatorRoot
-          variant="section"
-          scene={scene}
-          allRetailers={allRetailers}
-          initialQuery={query}
-          initialResults={initialResults}
-          initialOrigin={initialOrigin}
-          initialClosest={initialClosest}
-          initialStatus={initialStatus}
-        />
 
         {/* 9 — STOCK IT */}
         <CarrySlappz />

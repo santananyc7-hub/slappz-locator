@@ -102,12 +102,11 @@ SLAPPZ supplied 28 original photographs on 2026-09-25. The culture strip, the Ab
 wholesale proof strip all run on those. The HERO is the exception and is generated atmosphere — a real
 photograph was tried there and did not work, for a reason worth remembering:
 
-> **The hero slot needs a WIDE frame whose subject can survive a crop.** Its aspect runs
-> from roughly 2.9 on a phone to 1.7 on a wide monitor, and the h1 renders the real SLAPPZ
-> logo immediately beside it. A close-up cannot survive that. The cab shot that was tried
-> filled the widest crop with a giant photographed wordmark sitting right next to the real
-> one, which reads as a duplication bug. Judge any future hero candidate on that, not on
-> whether the photograph is good.
+> **The hero slot needs a WIDE frame with dark, empty space on one side.** Its aspect runs from 0.67 on a
+> phone to 3.9 on a wide monitor while its height barely moves, and the h1 renders the real SLAPPZ logo
+> over the left of it. A close-up cannot survive that. The cab shot that was tried filled the widest crop
+> with a giant photographed wordmark sitting right next to the real one, which reads as a duplication bug.
+> Judge any future hero candidate on that, not on whether the photograph is good.
 
 Three rules govern anything placed from that set. They exist because a photograph on a retail site reads
 as evidence, and evidence that overstates is worse than no evidence:
@@ -131,101 +130,54 @@ rather than dropping a loose file into `/public`.
 
 ## LIVE HERO
 
-The hero is New York **right now**: the frame follows the city's time of day, a loop plays
-over it, and a weather layer is drawn on top from live conditions. `src/lib/scene.ts` is the
-whole of it.
+The hero is New York **right now**: the frame follows the city's time of day, and a weather
+layer is drawn over it from live conditions. `src/lib/scene.ts` is the whole of it.
 
 - **Source:** Open-Meteo. `$0 FREE SERVICE` — no key, no account, no billing, which is why it
   was chosen over the alternatives (§ Stack: no API keys).
 - **Resolved on the SERVER**, cached 15 minutes. The hero is the LCP element; choosing it in
   the browser would mean either holding it back for a fetch or painting the wrong frame and
-  swapping it. Server-side, the right frame is in the first HTML and costs no JS.
+  swapping it. Server-side, the right `<picture>` is in the first HTML and costs no JS.
 - **New York's clock, not the visitor's.** Someone opening this in London at 2am is looking
   at a photograph of Queens, and Queens is in the afternoon. One cached answer serves
   everyone.
 - **It fails to night, silently.** Every error path returns the clear-night scene the site
   shipped with. A hero showing the wrong weather is a cosmetic miss; a hero showing nothing
   is a broken homepage. Do not make this throw.
+- **Three frames**, night / golden / day, the same street and truck regenerated at each time
+  so only the light changes. **The video loop is night-only** — it was generated from the
+  night still, and playing it over a day frame would cross-fade one time of day into
+  another.
+- **A train passes overhead on the night frame, and the loop is that train moving.** SLAPPZ
+  asked for it. The still and the loop are one pair: the loop starts on the night frame, so
+  regenerating either without the other breaks the hand-off from poster to video. The train
+  runs away from camera along the street and clears frame by the end — it does NOT cross
+  open water, which SLAPPZ rejected.
+- **The setting is the elevated line, and it is settled.** A winter bridge version was built
+  out in full — three phases, both orientations, a loop, a passing train — and SLAPPZ
+  rejected it: the elevated-line frames read as the more accurate New York. Do not propose
+  moving the hero somewhere else without being asked.
+- **The SSR stays in frame, and that is now settled too.** On 2026-12-30 the hero was
+  replaced with a graffiti-painted subway train crossing the el over an empty wet street,
+  with no SSR in it and a loop on every phase — the reasoning being that the R9 tube's art
+  panel is a graffitied subway car, so the hero would be the world printed on the pack.
+  SLAPPZ looked at it and asked for the live hero back. Those frames and loops are still on
+  disk (`hero-el-train-*`) and nothing references them. If a hero change is asked for again,
+  the thing SLAPPZ has twice chosen is **this frame**: the truck under the elevated line
+  with a train passing overhead.
+- **The SSR is a hardtop, not a convertible.** Generators default to drawing it open, and
+  SLAPPZ caught it on a regenerated frame. Any new frame must state the roof is closed —
+  solid roof panel, full windshield frame, windows up — and be checked before it ships.
+- **Re-measure the hero type against any new frame.** The scrim is tuned to the frames
+  behind it, and a frame swap can break the type's contrast while nothing about the type
+  changed. There is a worked example of exactly that in the scrim comment in
+  `LocatorRoot.tsx`.
 - **Weather is CSS**, a few hundred bytes, no canvas and no library, all of it under
   `motion-safe:` so reduced-motion keeps the colour and loses the movement.
-
-### The scene — replaced 2026-12-30
-
-**A graffiti-painted subway train crossing the elevated line over an empty wet street.** It
-replaced a yellow SSR parked under that line, on SLAPPZ's instruction, after they called the
-hero plain twice. The old `hero-ssr-el-*` frames and `hero-ssr-loop.mp4` are still on disk
-and nothing references them.
-
-The reason it is a graffitied train and not something else: **it is the world printed on the
-pack**. The R9 tube's art panel is a graffiti-covered subway car, and the hero is now a
-photograph of that same world, so the product and the page are one piece of design. The rest
-of the hero's language comes off the same tube — see § PACKAGING LANGUAGE.
-
-Rules that survived the swap, and one that did not:
-
-- **Three phases, night / golden / day, and the other two are RELIGHTS OF THE NIGHT FRAME.**
-  Same camera, same train, same street; only the light changes. Regenerating one phase on its
-  own will not match its neighbours, and the phase can turn over under someone who left a tab
-  open.
-- **The loop is no longer night-only.** Every phase has one now, each generated from that
-  phase's own still. They are NOT interchangeable — playing the night loop over the day frame
-  cross-fades one time of day into another. Regenerate a frame and you regenerate its loop.
-- **The loop is cross-faded, not mirrored.** The old SSR clip was a palindrome, which is fine
-  for a car pulling away and wrong for a train, which would change direction halfway through.
-  `scratchpad/loopify.sh` wraps the tail back into the head so the train keeps rolling one
-  way. A consequence worth knowing: the loop's first frame is NOT the still, so the poster
-  hands over under the fade rather than matching exactly.
-- **The setting is the elevated line, and that part is still settled.** A winter bridge
-  version was built out in full — three phases, both orientations, a loop, a passing train —
-  and SLAPPZ rejected it. A train over open water was rejected too. The el stays.
-- **Generated, and labelled as such.** The hero is the one place on this site that is not
-  SLAPPZ's own photography. It carries no logo, no packaging, no real retailer and no
-  identifiable person, which is the rule in § NEVER — the graffiti in frame is deliberately
-  illegible wildstyle for exactly that reason. Nothing about it may be presented as a real
-  place SLAPPZ was.
-- **Re-measure the hero type against any new frame.** The scrim is tuned to the frames behind
-  it, and a frame swap can break the type's contrast while nothing about the type changed.
-  There is a worked example of exactly that in the scrim comment in `LocatorRoot.tsx`.
 
 `?scene=day&sky=rain` forces a combination **in development only** — it is guarded on
 NODE_ENV, because a hero that can be told to show the wrong city can be screenshotted
 showing the wrong city.
-
----
-
-## PACKAGING LANGUAGE
-
-The homepage hero is built out of the R9 pre-roll tube's own artwork rather than out of
-generic web furniture. This is the answer to § DESIGN REVIEW TEST question 1: swap the logo
-out and none of it works for anyone else, because it is printed on something SLAPPZ sells.
-
-Four elements, all of them on the pack and all of them now on the page:
-
-| On the tube | On the page |
-| --- | --- |
-| Circuit traces on the black panel | `PackTraces.tsx` — an SVG board with light running the paths |
-| Torn collage edge round the art | `torn-bottom` / `torn-left`, the cut between the scene and the black panel |
-| Chrome strain plate | `.chrome` — a bevel gradient on the strain name, glinting once per beat |
-| Category chip and 1G badge | The hero's button shape (`chip-cut`) and the shelf band's chip |
-
-Rules:
-
-- **It is CSS and markup, not assets.** No animation library, no canvas, no scroll library.
-  The whole motion system is a few hundred bytes gzipped and runs on the compositor
-  (§ PERFORMANCE). Adding a library to extend it needs a real argument first.
-- **The shelf band is capped at 980px.** The pack shots are 881px wide; run edge to edge on a
-  desktop they upscale past 1.5× and the label goes to mush. That cap is a resolution limit,
-  not a taste one.
-- **Four SKUs is baked into the keyframe timing.** Each cell holds a quarter of the cycle. If
-  the range stops being four, regenerate the percentages in `globals.css § PACK CYCLE`;
-  `HeroPack` slices to four so it degrades rather than breaking.
-- **Everything in the band is DATA.** Names, strain types, chip colours and shots come from
-  `src/data/products.ts`. Nothing is typed into the component, so the band cannot show a SKU
-  the range does not have.
-- **Reduced motion has to leave a complete hero.** Every cell is `opacity: 0` and made visible
-  by its animation, so a blanket `animation: none` would empty the hero. The first SKU is
-  pinned on instead. Check this on any change — it is the failure mode that looks fine in
-  development and ships a blank band.
 
 ---
 
@@ -287,32 +239,22 @@ FIND IT → SEE IT → SEE WHERE IT'S AVAILABLE → SEE WHO CARRIES IT
 Putting ABOUT before the retailers would be backwards for someone who arrived from Instagram
 wanting to buy something today.
 
-**SUPERSEDED 2026-12-30 — read this whole block before moving the locator again.**
+**Never bury the locator under a traditional marketing homepage.** The locator *is* the
+homepage, and it stays first. Note that the locator's idle state deliberately does **not**
+render the retailer list — section 4 carries it, and showing both would be the same list
+twice on one page.
 
-The rule was: never bury the locator under a traditional marketing homepage; the locator
-*is* the homepage and stays first. SLAPPZ overrode it, asking three times and escalating
-each time, for a BRAND page with the store locator at the bottom. The homepage now opens
-with `BrandHero` and closes with `<LocatorRoot variant="section">`.
-
-What keeps that survivable, and what to protect:
-
-- **FIND A STORE is the PRIMARY button in the first screen**, anchored to `#locator`. It is
-  the whole reason moving the search down is acceptable. It was the quieter outlined button
-  until 2026-12-30; making it the loud one pays back part of what the move costs, for free.
-  Do not remove it and do not demote it again.
-- **FIND SLAPPZ is the first nav item** at every breakpoint, and the skip link still targets
-  the locator.
-- `LocatorRoot` takes `variant`: `'hero'` is the original full-bleed hero with the search in
-  it, `'section'` is search + map + results under a plain heading. Every piece of behaviour
-  — the SSR'd results, geolocation, the live region, analytics — is shared.
-
-The five-second bar in § MOBILE-FIRST and § NORTH STAR still stand, and this order costs
-against both. **If that bar is ever measured and missed, putting the search back in the hero
-is the first thing to undo** — switch the homepage back to `variant="hero"`.
-
-The locator's idle state deliberately does **not** render the retailer list, and
-`SlappzNearYou` is no longer rendered on the homepage at all: the idle map already plots
-every active retailer, and the two together were the same list twice on one page.
+> **This rule was overridden and then restored — 2026-12-30.** SLAPPZ asked repeatedly for a
+> brand page with the locator at the bottom, and it was built: a `BrandHero` opening screen
+> with a market roulette, a `SecondRun` drop section leading with the range, a CSS motion
+> layer, and hero furniture rebuilt out of the R9 tube's artwork (circuit traces, torn
+> collage edge, chrome strain plate). Then they looked at it and asked to go back to the
+> layout that was live, keeping the new range and the live hero. All of it was reverted to
+> `933f94c`.
+>
+> Worth knowing before building it again: the brand-page direction is not untried ground and
+> it did not survive contact. If it is asked for a second time, say that it was built and
+> rejected, and get agreement on what should be different this time before starting.
 
 ---
 

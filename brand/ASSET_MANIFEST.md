@@ -169,60 +169,28 @@ and add to `PICKS` rather than dropping a loose file into `/public`.
 ### Not used
 
 The supplied set also contains promotional graphics rather than photographs (a rolling-tray
-promo carrying IGNYTE branding, a logo-over-boat composite) and two clean logo lockups. The
-graphics are busy and carry other parties' marks, so they are not placed. The logo lockups
-are superseded by `/public/brand/slappz/logos/` — see § 1.
-
-**The illustrated yellow SSR was in this list and came out of it on 2026-12-30.** It was
-passed over for being busy, which is true of a photo tile and the wrong test for a social
-card: a link preview is seen once, small, in a feed, and busy is an asset there. It is now
-the whole right half of the share card — see § 4, `ssr-skyline.jpg`.
+promo carrying IGNYTE branding, an illustrated yellow SSR, a logo-over-boat composite) and
+two clean logo lockups. The graphics are busy and carry other parties' marks, so they are not
+placed. The logo lockups are superseded by `/public/brand/slappz/logos/` — see § 1.
 
 ## 4. CAMPAIGN — `/public/brand/slappz/campaign/`
 
 | Asset | Source | Usage | Production ready |
 | --- | --- | --- | --- |
-| `hero-el-train-night.webp` / `-tall` | **AI-generated** (Higgsfield, Seedream 5.5) | Homepage hero, NIGHT + age-gate backdrop | 🟡 In use — generated, see note |
-| `hero-el-train-golden.webp` / `-tall` | **AI-generated** (Higgsfield, Seedream 5.5) | Homepage hero, GOLDEN HOUR | 🟡 In use — generated |
-| `hero-el-train-day.webp` / `-tall` | **AI-generated** (Higgsfield, Seedream 5.5) | Homepage hero, DAY | 🟡 In use — generated |
-| `hero-el-train-night-loop.mp4` | **AI-generated** (Higgsfield, Seedance 2.6) | Hero ambient loop, desktop, NIGHT | 🟡 In use — 4.3s, 299KB |
-| `hero-el-train-golden-loop.mp4` | **AI-generated** (Higgsfield, Seedance 2.6) | Hero ambient loop, desktop, GOLDEN | 🟡 In use — 4.3s, 208KB |
-| `hero-el-train-day-loop.mp4` | **AI-generated** (Higgsfield, Seedance 2.6) | Hero ambient loop, desktop, DAY | 🟡 In use — 4.3s, 241KB |
-| `ssr-skyline.jpg` | **Supplied by SLAPPZ** | Social share card (`opengraph-image.tsx`) | 🟢 Yes, 720 × 720, 150KB |
-| `hero-ssr-el-*.webp`, `hero-ssr-loop.mp4` | **AI-generated** (Higgsfield, GPT Image 2.5) | **Retired 2026-12-30.** The SSR under the el, superseded by the train | ⚪ Unplaced — kept, not deleted |
+| `hero-ssr-el-night.webp` | **AI-generated** (Higgsfield, GPT Image 2.5) | Homepage hero ≥640px, NIGHT + age-gate backdrop | 🟡 In use — generated, see note |
+| `hero-ssr-el-golden.webp` / `-tall` | **AI-generated** (Higgsfield, GPT Image 2.5) | Homepage hero, GOLDEN HOUR | 🟡 In use — generated |
+| `hero-ssr-el-day.webp` / `-tall` | **AI-generated** (Higgsfield, GPT Image 2.5) | Homepage hero, DAY | 🟡 In use — generated |
+| `hero-ssr-loop.mp4` | **AI-generated** (Higgsfield, Seedance 2.6) | Hero ambient loop, desktop + night only | 🟡 In use — 4s, 278KB |
+| `hero-ssr-el-night-tall.webp` | **AI-generated** (Higgsfield, GPT Image 2.5) | Homepage hero <640px | 🟡 In use — generated, see note |
 | `hero-queens-night.webp` | **AI-generated** (Recraft V4.1) | **Retired.** Superseded by the above | ⚪ Unplaced — kept, not deleted |
 | `hero-loop.mp4` | **AI-generated** (Seedance 2.0) | **Retired.** Was generated from `hero-queens-night` | ⚪ Unplaced — kept, not deleted |
+| `hero-el-train-{night,golden,day}.webp` / `-tall` / `-loop.mp4` | **AI-generated** (Higgsfield, Seedream 5.5 stills / Seedance 2.6 loops) | **Reverted 2026-12-30.** Were the hero for part of one day — a graffitied subway train crossing the el, no SSR — before SLAPPZ asked for the live hero back | ⚪ Unplaced — kept, not deleted |
+| `ssr-skyline.jpg` | **Supplied by SLAPPZ** (cropped from the lifestyle set) | **Reverted 2026-12-30.** Was the art on the social share card for part of one day | ⚪ Unplaced — kept, not deleted |
 | Blacklight shark/jellyfish artwork | 📎 IG reference | Reference only | 📎 Reference only |
 | Yellow-cab B2B graphic | 📎 IG reference | Future `/retailers` trade page | 🔴 Needed |
 | 2-year anniversary graphic | 📎 IG reference | Reference only | 📎 Reference only |
 
-> **THE HERO SCENE WAS REPLACED ON 2026-12-30.** It is now a graffiti-painted subway train
-> crossing an elevated line over an empty wet street — generated imagery, not a photograph of
-> anywhere real, and not a place SLAPPZ has been. Night came first (Higgsfield, Seedream 5.5,
-> 16:9, job `28dc11f4-12f8-46f4-a631-9470a66dc798`); golden (`f6abeac5-d574-486b-bff3-aa67da519669`)
-> and day (`446d1d6d-0840-47fb-b9c2-73cf373b8da7`) are RELIGHTS of that frame with the night
-> still passed back as an image reference, so the camera, the train and the street hold
-> across phases and only the light moves. Masters are 2720 × 1530; served copies are 2400 ×
-> 1357 webp, plus a 2:3 crop for the locator's own hero variant.
->
-> **Why a graffitied train.** The R9 tube's art panel is a graffiti-covered subway car. The
-> hero is now a photograph of that same world, so the page and the product are one piece of
-> design rather than a product sitting on an unrelated backdrop. See CLAUDE.md
-> § PACKAGING LANGUAGE.
->
-> **Each phase has its own loop** (Higgsfield, Seedance 2.6, 5s, generated from that phase's
-> own still), replacing the single night-only SSR clip. They are not interchangeable: the
-> night loop over the day frame cross-fades one time of day into another. Each is cut to a
-> seamless 4.25s by `scripts/loopify.sh`, which blends the tail back over the head — a
-> palindrome would have reversed the train's direction halfway through.
->
-> **It clears the bar generated imagery has to clear here** (CLAUDE.md § NEVER): no logo, no
-> packaging, no real retailer, no identifiable person, and the graffiti is deliberately
-> illegible wildstyle so the frame carries no lettering that could read as a brand. Nothing
-> about it may be presented as a real place SLAPPZ was.
-
-> **RETIRED, kept for the reasoning.** `hero-ssr-el-night.webp` was generated imagery, not a
-> photograph of anywhere real. An
+> **`hero-ssr-el-night.webp` is generated imagery, not a photograph of anywhere real.** An
 > outer-borough street under an elevated line at night: wet asphalt throwing acid-green and
 > violet reflections, a train crossing the top with motion blur, and **SLAPPZ's yellow
 > Chevrolet SSR** parked at the kerb, three-quarter rear. Generated on Higgsfield (GPT Image
@@ -410,37 +378,3 @@ or merch drops rather than stockists, and remain out of the app.
 > Lifestyle photography is **closed** — SLAPPZ supplied 28 originals on 2026-09-25. The
 > culture strip, the About page and the new wholesale proof strip all run on real
 > photographs; the generated stand-ins are retired. See § 3.
-
----
-
-## 10. SOCIAL SHARE CARD
-
-`src/app/opengraph-image.tsx` renders the 1200 × 630 card behind `og:image` and
-`twitter:image` — the one image that represents this site in every DM, story and link
-preview. Next.js serves it for both tags, so there is no separate `twitter-image`.
-
-**It carries SLAPPZ's own SSR artwork**, whole and uncropped in the right half: the yellow
-Chevrolet SSR against the purple skyline, pigeons, wet reflections. Theirs, supplied
-2026-09-25, not generated. Original is
-`/brand/source/lifestyle/WhatsApp Image 2026-09-25 at 6.45.48 PM (1).jpeg`; the served copy
-is `ssr-skyline.jpg`, 720 × 720.
-
-Three things about it that are load-bearing:
-
-- **JPEG, not WebP.** Satori, which `next/og` renders with, does not decode WebP. A WebP here
-  would ship a half-empty card with no build error.
-- **No wordmark in the type, deliberately.** The card this replaced set "SLAPPZ" in a
-  sans-serif with a violet extrude, from before the master logo arrived. It has since, and a
-  font substitution for a custom letterform reads as counterfeit (CLAUDE.md § NEVER). The
-  artwork's own lettering is the real thing, so the left panel never renders the mark. **Do
-  not add a logo beside it** — two wordmarks in one frame is the duplication that
-  disqualified the cab photograph from the hero.
-- **The layout is the homepage hero's**, black panel left and art right, so the link preview
-  and the page a tap later read as one piece of design.
-
-> **The SSR does not belong in the hero, and this is where it goes instead.** It was in the
-> hero until 2026-12-30 and that is the frame SLAPPZ called plain. The hero is generated, so
-> a generated SSR cannot wear the real livery (§ NEVER) — leaving an unbranded yellow truck,
-> which carries none of the recognition the livery does. A parked car also sits at the bottom
-> of a frame the phone crops away. On the share card the artwork is SLAPPZ's own, so the
-> livery is legitimate and the whole composition survives at full size.
