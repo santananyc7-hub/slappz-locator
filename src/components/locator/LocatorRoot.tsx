@@ -299,21 +299,30 @@ export function LocatorRoot({
               left-to-right gradient is useless, but a flat wash is too blunt: it either dims
               the truck or lets the wet-asphalt highlights swallow the lead.
 
-              Measured, white-on-peak-background inside each text block:
+              Measured, text-on-peak-background inside each block, across ALL THREE phases:
 
+                stops 0 / 0.14 are DARK (0.80 / 0.62) — that band is sky and bridge steel,
+                  and it carries the acid category line
                 stop 0.30 stays LIGHT (0.46) — that band is the truck, and it is the subject
                 stop 0.52 goes DARK (0.76)  — that band is the lead and the search panel
 
-              FIND lands in the light band at 4.03:1, which is fine: it is 70px at weight 800,
-              so the large-text threshold of 3:1 applies. The lead is 17px and needs 4.5:1,
-              and sits at 4.86:1. The previous even wash had them at 4.99 and 4.16 — the
-              headline over-served and the lead actually failing, which is what SLAPPZ was
-              seeing when the lettering looked like it was blending in. */}
+              The top two stops exist because the bridge frames are NOT uniformly dark the
+              way the previous hero was. Its day sky and its lit night lamps both sit right
+              under the category line, which is acid green and therefore bright — and
+              CLAUDE.md § ACCESSIBILITY only ever allows acid as text on dark. At the old
+              0.58 opening stop that line measured 3.93:1 on day and 3.12:1 on night against
+              a 4.5:1 requirement. It now clears on the worst phase at 5.73:1.
+
+              Worst case per block, over evening / day / night: category 5.73:1 (needs 4.5),
+              FIND 3.91:1 (needs 3 — it is 70px at weight 800), lead 5.36:1 (needs 4.5).
+
+              Re-measure this whenever the hero frames change. A frame swap can quietly
+              break the type even though nothing about the type changed. */}
           <div
             className="absolute inset-0 lg:hidden"
             style={{
               background:
-                'linear-gradient(to bottom, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.46) 30%, rgba(0,0,0,0.76) 52%, rgba(0,0,0,0.86) 78%, #000 100%)',
+                'linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.62) 14%, rgba(0,0,0,0.46) 30%, rgba(0,0,0,0.76) 52%, rgba(0,0,0,0.86) 78%, #000 100%)',
             }}
           />
           <div

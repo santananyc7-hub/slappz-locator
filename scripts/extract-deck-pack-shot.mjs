@@ -160,6 +160,36 @@ if (yTop < 0) {
   process.exit(1);
 }
 
+/**
+ * Pass 2b — close the gaps. The tube is one solid object, so NO row between its two ends
+ * may be empty.
+ *
+ * Without this, rows where the label goes bright and unsaturated fail `isTube` across their
+ * whole width, get skipped, and leave transparent SLITS straight through the middle of the
+ * finished pack shot — visible as thin dark lines across the tube on the card. A row that
+ * failed the test is a row the test could not read, not a hole in the product, so it
+ * inherits the extent of the nearest row above and below that could be read.
+ */
+{
+  let lastGood = -1;
+  for (let y = yTop; y <= yBottom; y++) {
+    if (rows[y].span >= floor) {
+      if (lastGood >= 0 && y - lastGood > 1) {
+        const a = rows[lastGood], b = rows[y];
+        for (let g = lastGood + 1; g < y; g++) {
+          const t = (g - lastGood) / (y - lastGood);
+          rows[g] = {
+            lo: Math.round(a.lo + (b.lo - a.lo) * t),
+            hi: Math.round(a.hi + (b.hi - a.hi) * t),
+            span: floor,
+          };
+        }
+      }
+      lastGood = y;
+    }
+  }
+}
+
 let xLeft = W, xRight = 0;
 for (let y = yTop; y <= yBottom; y++) {
   if (rows[y].span < floor) continue;
