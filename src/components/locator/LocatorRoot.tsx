@@ -3,10 +3,7 @@
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { HeroVideo } from './HeroVideo';
-import { HeroNeon } from './HeroNeon';
-import { HeroParallax } from './HeroParallax';
-import { HeroWeather } from './HeroWeather';
+import { HeroScene } from './HeroScene';
 import { SlappzWordmark } from '@/components/brand/SlappzWordmark';
 import { CheckIcon } from '@/components/brand/Icons';
 import { NearestCard } from './NearestCard';
@@ -15,7 +12,7 @@ import { SearchPanel } from './SearchPanel';
 import { StickyCta } from './StickyCta';
 import { ZeroResults } from './ZeroResults';
 import { track } from '@/lib/analytics';
-import { DEFAULT_SCENE, SCENE_FRAMES, type Scene } from '@/lib/scene';
+import { DEFAULT_SCENE, type Scene } from '@/lib/scene';
 import type { Coordinates, GeocodeResult, Retailer, RetailerResult } from '@/lib/types';
 
 /**
@@ -273,51 +270,12 @@ export function LocatorRoot({
             headline sits on darkness the image itself provides rather than on a gradient
             painted over the top of it. */}
         {variant === 'hero' && (
-        <div className="absolute inset-0 -z-10">
-          {/* ART DIRECTION, not just a resize. The hero box runs from 0.62 on a phone to 3.9
-              on a wide monitor. A single landscape frame cover-cropped into a portrait box
-              can only ever slide SIDEWAYS — the vertical framing is fixed once the height
-              fits — so the truck sat stranded behind the search box on a phone and no
-              object-position could lift it out. The phone gets its own portrait cut, framed
-              so the truck lands in the empty space beside the wordmark: measured at x
-              165-326 in a 390px viewport, where the wordmark ends at 167.
-
-              Plain <picture> rather than two next/image elements, because two <Image>s
-              toggled with `hidden`/`block` both download — and this is the LCP element on
-              the page that has to clear a five-second bar over cell data. A <picture>
-              fetches exactly one. That costs next/image's automatic srcset, which is a fair
-              trade when there are only two hand-cut sources to begin with. */}
-          {/* Pointer parallax wraps the ART ONLY — frame, loop, neon. Deliberately NOT the
-              scrim or the type: drifting the scrim would slide the measured contrast ramp
-              off the words it was tuned for, and drifting the type would move the search
-              box under the cursor. See HeroParallax. On touch it attaches nothing. */}
-          <HeroParallax>
-            <picture>
-              <source media="(min-width: 640px)" srcSet={SCENE_FRAMES[scene.phase].wide} />
-              <img
-                src={SCENE_FRAMES[scene.phase].tall}
-                alt=""
-                aria-hidden="true"
-                fetchPriority="high"
-                decoding="async"
-                className="absolute inset-0 h-full w-full object-cover object-center"
-              />
-            </picture>
-
-            {/* Ambient loop over the still — desktop only, never on reduced motion, and it
-                mounts after hydration so it cannot delay LCP. See HeroVideo. The poster is
-                the still already painted underneath, so a stall shows no seam. */}
-            {scene.phase === 'night' && <HeroVideo poster={SCENE_FRAMES.night.wide} />}
-
-            {/* The signage buzzing. Pure CSS, every phase, phones included — it is the only
-                motion the mobile hero has, since the loop is desktop-only. Sits over the
-                loop so the night frame flickers too. See HeroNeon. */}
-            <HeroNeon />
-          </HeroParallax>
-
-          {/* Live weather, over the frame and under the scrim, so the scrim keeps the type
-              legible whatever the sky is doing. */}
-          <HeroWeather weather={scene.weather} />
+          <>
+          {/* The live scene — frame, train loop, neon flicker, weather, parallax. It
+              lives in HeroScene so the RUN 02 cover can run the same scene; see that file
+              for why it was pulled out of here. */}
+          <HeroScene scene={scene} />
+          <div className="absolute inset-0 -z-10">
 
           {/* Scrim. Much lighter than the one the cab photograph needed, because this frame
               brings its own darkness — the left third is black in the source and the whole
@@ -355,6 +313,7 @@ export function LocatorRoot({
             }}
           />
         </div>
+          </>
         )}
 
         <div className="mx-auto max-w-[1400px]">

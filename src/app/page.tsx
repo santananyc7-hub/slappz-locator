@@ -114,7 +114,7 @@ export default async function Page({
             brief's reading order: recognise the brand, see what Run 02 is, explore it.
             Locations stays one tap away via the cover's FIND A STORE and the nav, and the
             locator itself sits below with every behaviour intact. */}
-        <Cover edition={currentEdition} packs={editionPacks} />
+        <Cover edition={currentEdition} packs={editionPacks} scene={scene} />
 
         <Evolution edition={currentEdition} packs={editionPacks} />
 

@@ -676,3 +676,96 @@ body {
   background: var(--color-edition);
   color: var(--color-pulp-ink);
 }
+
+/* ==========================================================================
+   PACK ORBIT — the RUN 02 tubes circling in CSS 3D. See PackOrbit.tsx.
+
+   Three animations share one duration so they cannot drift apart:
+
+     slappz-orbit          the ring turns
+     slappz-orbit-counter  each tube turns back by the same angle, so it keeps
+                           facing the camera instead of swinging edge-on
+     slappz-orbit-depth    each tube dims as it passes behind
+
+   The depth delay is negative and derived from the tube's index: tube i is at
+   the front at t = i*T/n, so starting its cycle (i - n)*T/n in the past puts
+   its brightest keyframe exactly there.
+
+   Everything that moves is inside prefers-reduced-motion: no-preference. With
+   motion off the ring is still a composed pose — `--dim` supplies the falloff
+   the animation would otherwise provide.
+   ========================================================================== */
+.pack-orbit {
+  --orbit-r: 84px;
+  --orbit-t: 20s;
+  perspective: 600px;
+  perspective-origin: 50% 45%;
+}
+@media (min-width: 1024px) {
+  .pack-orbit {
+    --orbit-r: 104px;
+  }
+}
+.pack-orbit-ring {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.pack-orbit-item {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transform: rotateY(var(--a)) translateZ(var(--orbit-r));
+}
+.pack-orbit-face {
+  height: 100%;
+  transform: rotateY(calc(var(--a) * -1));
+}
+.pack-orbit-face img {
+  filter: brightness(var(--dim));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pack-orbit-ring {
+    animation: slappz-orbit var(--orbit-t) linear infinite;
+  }
+  .pack-orbit-face {
+    animation: slappz-orbit-counter var(--orbit-t) linear infinite;
+  }
+  .pack-orbit-face img {
+    /* easeInOutSine between the keyframes traces the same cosine as `--dim`. */
+    animation: slappz-orbit-depth var(--orbit-t) cubic-bezier(0.37, 0, 0.63, 1) infinite;
+    animation-delay: calc((var(--i) - var(--n)) * var(--orbit-t) / var(--n));
+  }
+  /* Hold still under the cursor — lets someone actually look at a pack. */
+  .pack-orbit:hover .pack-orbit-ring,
+  .pack-orbit:hover .pack-orbit-face,
+  .pack-orbit:hover .pack-orbit-face img {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes slappz-orbit {
+  to {
+    transform: rotateY(-360deg);
+  }
+}
+@keyframes slappz-orbit-counter {
+  from {
+    transform: rotateY(calc(var(--a) * -1));
+  }
+  to {
+    transform: rotateY(calc(var(--a) * -1 + 360deg));
+  }
+}
+@keyframes slappz-orbit-depth {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(0.42);
+  }
+}

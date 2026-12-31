@@ -1,7 +1,10 @@
-import Image from 'next/image';
 import Link from 'next/link';
 
 import { SlappzWordmark } from '@/components/brand/SlappzWordmark';
+import { HeroScene } from '@/components/locator/HeroScene';
+import type { Scene } from '@/lib/scene';
+
+import { PackOrbit } from './PackOrbit';
 import type { Edition, Product } from '@/lib/types';
 
 /**
@@ -21,17 +24,16 @@ import type { Edition, Product } from '@/lib/types';
  * It IS a real pack — cut from the deck at native resolution and keyed off its backdrop by
  * scripts/build-run02-packs.mjs, never redrawn. A brushed-steel shot is on the shot list.
  *
- * THE COMPOSITION — THREE ZONES
- * -----------------------------
- * Type left, pack centre, cover lines right. The middle and right columns both exist because
- * of a measured problem rather than a preference:
+ * THE COMPOSITION
+ * ---------------
+ * Type on the left, the pack standing just off it, and the right of the frame left to the
+ * live scene — the SSR under the elevated line (see HeroScene). The frame's own left third
+ * is black, which is where the type sits.
  *
- *   - A two-column cover left ~60% of a 1440 viewport as empty black, because the numeral
- *     only fills ~354px however large it is set (it is capped by viewport HEIGHT, see below).
- *     Cover lines are what a magazine actually puts in that space, and they give the four
- *     flavours presence on the first screen without needing a second image.
- *   - The pack gets its own column so it can sit tight against the numeral without landing
- *     on the standfirst, which is what happened when it was pulled across with a margin.
+ * A column of cover lines naming the four flavours used to occupy the right. It was added
+ * to fill what was then ~60% empty black, and it came out when the live scene went back in:
+ * over the scene it printed straight across the truck. Do not put text in the right half
+ * of this cover — that half is the subject. The Collection names all four one screen down.
  *
  * SIZED TO THE FOLD. Both type sizes clamp against `vh` as well as `vw`. Sized on width
  * alone the numeral reached 384px at 1440x900 and pushed "Explore Run 02" — the one element
@@ -47,27 +49,70 @@ import type { Edition, Product } from '@/lib/types';
  * NO SEARCH, NO MAP, by instruction. FIND A STORE is here and FIND SLAPPZ is still first in
  * the nav, so Locations stays one tap away (CLAUDE.md § NORTH STAR).
  */
-export function Cover({ edition, packs }: { edition: Edition; packs: Product[] }) {
-  const hero = packs[0];
-
+export function Cover({
+  edition,
+  packs,
+  scene,
+}: {
+  edition: Edition;
+  packs: Product[];
+  /** New York right now — the live scene the cover is printed over. See HeroScene. */
+  scene: Scene;
+}) {
   return (
     <section
       aria-labelledby="cover-title"
-      className="relative overflow-hidden border-b border-hairline bg-ink"
+      // `isolate` is load-bearing: HeroScene sits at -z-10, and without a stacking
+      // context here it would drop BEHIND this section's own black and never be seen.
+      className="grain relative isolate overflow-hidden border-b border-hairline bg-ink"
     >
+      {/* THE LIVE SCENE. The cover is printed over New York as it is right now — the SSR
+          under the elevated line, a train passing overhead at night, the signage buzzing,
+          today's weather. This is the hero SLAPPZ has chosen twice (CLAUDE.md § LIVE HERO),
+          and a magazine cover is a photograph with type on it, so the two were never in
+          conflict. They only looked it because the redesign had switched the scene off. */}
+      <HeroScene scene={scene} />
+
+      {/* SCRIM. Taken from the locator hero's desktop ramp, which was tuned against this
+          exact frame for type in the left third — where the cover's type also sits. The
+          left third of the source is already black, so this deepens rather than paints.
+          Mobile stacks the pack over the type, so it needs a different shape: light across
+          the top where the truck is, dark from the middle down where the words are. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 lg:hidden"
+        style={{
+          background:
+            'linear-gradient(to bottom, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.42) 10%, rgba(0,0,0,0.42) 36%, rgba(0,0,0,0.84) 50%, rgba(0,0,0,0.92) 100%)',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 hidden lg:block"
+        style={{
+          background:
+            'linear-gradient(to right, #000 0%, rgba(0,0,0,0.86) 24%, rgba(0,0,0,0.34) 50%, rgba(0,0,0,0.14) 100%), linear-gradient(to bottom, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.06) 40%, #000 100%)',
+        }}
+      />
       {/* MASTHEAD RULE. Letterspaced mono, the one place the monospaced voice appears above
           the fold. It reads as issue metadata rather than navigation, which is the point. */}
-      <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 border-b border-hairline px-5 py-3 sm:px-8">
-        <span className="hidden font-mono text-[10px] uppercase tracking-[0.28em] text-muted sm:inline sm:text-[11px]">
-          SLAPPZ HQ · Queens, New York
-        </span>
-        <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-edition sm:text-[11px]">
-          {edition.collection ?? edition.title}
-          <span className="text-muted"> · {edition.number}</span>
-        </span>
+      {/* A SOLID bar, not type over the photograph. Measured: on the day frame the muted
+          folio number fell to 3.27:1 against the sky (needs 4.5), and live weather — fog,
+          snow — only lifts the background further. 11px type cannot ride on a frame that
+          changes with the clock, so the masthead carries its own ground. */}
+      <div className="border-b border-hairline bg-ink">
+        <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-5 py-3 sm:px-8">
+          <span className="hidden font-mono text-[10px] uppercase tracking-[0.28em] text-muted sm:inline sm:text-[11px]">
+            SLAPPZ HQ · Queens, New York
+          </span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-edition sm:text-[11px]">
+            {edition.collection ?? edition.title}
+            <span className="text-muted"> · {edition.number}</span>
+          </span>
+        </div>
       </div>
 
-      <div className="mx-auto grid max-w-[1600px] grid-cols-1 items-center gap-x-6 gap-y-8 px-5 pb-12 pt-8 sm:px-8 lg:grid-cols-[minmax(0,540px)_auto_minmax(0,1fr)] lg:gap-y-0 lg:pb-16 lg:pt-10">
+      <div className="mx-auto grid max-w-[1600px] grid-cols-1 items-center gap-x-6 gap-y-8 px-5 pb-12 pt-8 sm:px-8 lg:grid-cols-[minmax(0,540px)_auto] lg:justify-start lg:gap-y-0 lg:pb-16 lg:pt-10">
         {/* ---------------------------------------------------------------- TYPE */}
         <div className="relative z-10 order-2 lg:order-1">
           <h1 id="cover-title" className="sr-only">
@@ -91,7 +136,7 @@ export function Cover({ edition, packs }: { edition: Edition; packs: Product[] }
           </div>
 
           {edition.standfirst && (
-            <p className="mt-5 max-w-[40ch] text-balance text-[clamp(1rem,1.5vw,1.25rem)] leading-snug text-paper/90 lg:mt-6">
+            <p className="mt-5 max-w-[40ch] lg:max-w-[30ch] text-balance text-[clamp(1rem,1.5vw,1.25rem)] leading-snug text-paper/90 lg:mt-6">
               {edition.standfirst}
             </p>
           )}
@@ -117,57 +162,11 @@ export function Cover({ edition, packs }: { edition: Edition; packs: Product[] }
 
         {/* --------------------------------------------------------------- PACK */}
         <div className="relative order-1 lg:order-2 lg:-ml-10">
-          {hero && (
-            /* SIZED BY HEIGHT, NOT WIDTH. The tube is 350x1320 — a 0.27 aspect. Constrained
-               by width at any size that reads as "large" it becomes a thousand pixels tall
-               and pushes the entire cover off screen. Height-first with `w-auto` is the only
-               sizing that behaves for an object this slender. */
-            <div className="relative mx-auto flex h-[clamp(220px,34vh,340px)] justify-center lg:h-[clamp(380px,58vh,560px)]">
-              <Image
-                src={`/brand/slappz/product/run02/${hero.slug}-pack.webp`}
-                alt={`SLAPPZ ${hero.name}, ${hero.format} pre-roll`}
-                width={350}
-                height={1320}
-                priority
-                sizes="(min-width: 1024px) 200px, 110px"
-                className="h-full w-auto"
-              />
-              {/* The pool of light the deck render does not have, thrown under the tube as
-                  the brief's hard side light implies. Pure CSS, no asset. */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-x-[-80%] bottom-[-2%] -z-10 h-[6%] rounded-[50%] blur-xl"
-                style={{
-                  background:
-                    'radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,0.14), transparent 70%)',
-                }}
-              />
-            </div>
-          )}
+          {/* All four tubes, orbiting in real CSS 3D. See PackOrbit for why this is built
+              from the real renders rather than generated. */}
+          <PackOrbit packs={packs} />
         </div>
 
-        {/* -------------------------------------------------------- COVER LINES */}
-        {/* What a magazine prints down the side of a cover. Here they are the edition's four
-            flavours, so the first screen names everything in the run without a second
-            photograph. Hidden below lg: on a phone the cover is the masthead, the pack and
-            the action, and a list of four would push the CTA off the fold. */}
-        <ul className="order-3 hidden self-center border-l border-hairline pl-6 lg:block">
-          {packs.map((p, i) => (
-            <li key={p.slug} className="border-b border-hairline py-3 last:border-b-0">
-              <Link href="#collection" className="group block">
-                <span className="font-mono text-[10px] tabular-nums text-edition">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <span className="display mt-1 block text-[clamp(1rem,1.5vw,1.5rem)] text-paper transition-colors group-hover:text-edition">
-                  {p.name}
-                </span>
-                <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted">
-                  {p.strainType} · {p.format}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
