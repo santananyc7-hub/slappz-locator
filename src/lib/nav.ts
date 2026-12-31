@@ -26,6 +26,5 @@ export const NAV: NavItem[] = [
   { label: 'COLLECTION', href: '/#collection' },
   { label: 'LOCATIONS', href: '/where-to-buy-slappz' },
   { label: 'ABOUT', href: '/about' },
-  { label: 'ARCHIVE', href: '/#archive' },
   { label: 'CARRY SLAPPZ', href: '/wholesale', emphasis: true },
 ];

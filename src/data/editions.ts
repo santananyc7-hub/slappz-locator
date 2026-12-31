@@ -6,30 +6,27 @@ import type { Edition } from '@/lib/types';
  *
  * Each production run is an edition. This file is the whole index, and it exists so a RUN 03
  * can be added by appending one object here — no component, layout or route changes. The
- * cover, the collection and the archive all read from it.
+ * cover and the collection read from it.
  *
- * WHY THE ARCHIVE DOES NOT LIST RUN 01's PRODUCTS
- * -----------------------------------------------
- * It would be easy to populate `run-01` from the three retired strain sheets still sitting in
- * /public/brand/slappz/product (SlappzPerm, Slappzbubba, SlappzSour). Do not.
+ * THERE IS NO RUN 01 RECORD, AND THAT IS DELIBERATE
+ * -------------------------------------------------
+ * One existed, with an empty product list, feeding an archive section. SLAPPZ asked on
+ * 2026-12-30 for Run 01 to come off the site, so the record and the section went with it.
  *
- * SLAPPZ removed Perm Marker, Bubba Kush and Sour Diesel from the range on 2026-12-29 and
- * said so explicitly — see the header of `products.ts`, which records the instruction and the
- * line "do not reinstate them from the old strain sheets". An archive spread that lists them
- * puts delisted SKUs back on a public page, and the brief's own asset rule forbids implying
- * an old pack is current.
+ * Do not re-add it from the three retired strain sheets still sitting in
+ * /public/brand/slappz/product (SlappzPerm, Slappzbubba, SlappzSour). Those are Perm Marker,
+ * Bubba Kush and Sour Diesel, which SLAPPZ delisted on 2026-12-29 — see the header of
+ * `products.ts` and its line "do not reinstate them from the old strain sheets". Publishing
+ * them implies an old pack is current, which the asset rules forbid.
  *
- * So `run-01` is a real edition record with an EMPTY product list. The archive renders it as
- * a dated entry rather than a grid of packs, which is accurate: the edition happened, and
- * what shipped in it is not ours to publish yet. Fill `productSlugs` only when SLAPPZ
- * confirms which SKUs may be shown as history — that is an approval, not a data-entry job.
+ * `status` and `pastEditions` are kept: they are how a RUN 03 demotes Run 02 without a
+ * component change. An archive section returns when there is an edition SLAPPZ wants shown.
  *
  * COPY RULE
  * ---------
  * `standfirst` is approved copy or it is absent. Nothing in here may assert a formula,
  * potency, process change or release date that is not evidenced. "Second run" is SLAPPZ's own
- * framing, given on 2026-12-30; the Run 01 date is deliberately NOT stated because nobody has
- * confirmed one.
+ * framing, given on 2026-12-30.
  */
 export const editions: Edition[] = [
   {
@@ -51,17 +48,6 @@ export const editions: Edition[] = [
       // artwork is illustrated, not a photograph of a real platform (ASSET_MANIFEST § 4).
       caption: 'Run 02 campaign artwork',
     },
-  },
-  {
-    id: 'run-01',
-    number: '01',
-    title: 'Run 01',
-    status: 'archive',
-    // No standfirst and no date. Both would be invented — see the copy rule above.
-    productSlugs: [],
-    note:
-      'Run 01 SKUs (Perm Marker, Bubba Kush, Sour Diesel) were delisted by SLAPPZ on ' +
-      '2026-12-29. Needs SLAPPZ approval before any of them appear as archive history.',
   },
 ];
 

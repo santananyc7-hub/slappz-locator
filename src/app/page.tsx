@@ -7,7 +7,6 @@ import { LocatorRoot } from '@/components/locator/LocatorRoot';
 import { Cover } from '@/components/run02/Cover';
 import { Evolution } from '@/components/run02/Evolution';
 import { Collection } from '@/components/run02/Collection';
-import { Archive } from '@/components/run02/Archive';
 import { WhereSlappzHits } from '@/components/home/WhereSlappzHits';
 import { SlappzNearYou } from '@/components/home/SlappzNearYou';
 import { ThisIsSlappz } from '@/components/home/ThisIsSlappz';
@@ -19,7 +18,7 @@ import { geocode } from '@/lib/geocode';
 import { devSceneOverride, getScene } from '@/lib/scene';
 import { listActive, nearest } from '@/lib/repository/retailers';
 import { productBySlug } from '@/data/products';
-import { editions, currentEdition } from '@/data/editions';
+import { currentEdition } from '@/data/editions';
 import { JsonLd } from '@/components/site/JsonLd';
 import { brandLd, organizationLd, faqLd, storeListLd } from '@/lib/seo';
 import type { GeocodeResult, RetailerResult } from '@/lib/types';
@@ -123,9 +122,6 @@ export default async function Page({
 
         {/* NEW YORK — real photographs, nothing generated. */}
         <InTheWild />
-
-        {/* THE ARCHIVE — reads straight from editions.ts; RUN 03 is one object there. */}
-        <Archive editions={editions} productBySlug={productBySlug} />
 
         {/* LOCATIONS. Same component as the old hero and therefore the same behaviour —
             SSR'd results, opt-in geolocation, distance sort, directions, live region,
