@@ -117,23 +117,27 @@ export function Evolution({
                 packaging; this says what happened. */}
             {/* THIRD VERSION, 2026-12-31. SLAPPZ sent the second one back the same day: it
                 read naturally and said nothing, and they asked for copy that shows growth.
-                So this is a before and an after. Where it started (one run, a car — /about
-                already says "what we had was time and a car"), and where it is now, with the
-                now set out as figures because a number that got bigger is the plainest way
-                to show growth.
+                So this is a before and an after. Where it started (a single run, carried
+                into shops by hand), and where it is now, with the now set out as figures
+                because a number that got bigger is the plainest way to show growth.
+
+                The car is not in the words. The first draft opened on "one run and a car" and
+                closed on "same name on the truck", beside a photograph of the truck with a
+                caption naming it, and SLAPPZ said it was mentioned too much. The picture and
+                its caption carry it; the copy is about the brand.
 
                 Nothing here is typed that can be counted, and nothing is claimed that is not
                 on record: the debut is "Summer 2026" in src/data/record.ts, and the shops,
                 markets and strains are counted. It does not say how many shops the first
                 run reached, because nobody has established that. */}
             <p className="mt-7 max-w-[42ch] text-lg leading-relaxed text-black/75">
-              In the summer of 2026 it was one run and a car. We walked it into shops
+              In the summer of 2026 it was a single run, and we walked it into shops
               ourselves, one counter at a time.
             </p>
             <p className="mt-5 max-w-[42ch] text-lg leading-relaxed text-black/75">
               It didn&apos;t stay small. Shop by shop it spread out of Queens,{' '}
               {upstate ? 'across the city and upstate' : 'across the city'}, and now the lineup
-              is growing too. Same name on the truck.
+              is growing too.
             </p>
 
             <p className="mt-9 font-mono text-[11px] uppercase tracking-[0.24em] text-black/60">
