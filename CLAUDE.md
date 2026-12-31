@@ -165,11 +165,11 @@ layer is drawn over it from live conditions. `src/lib/scene.ts` is the whole of 
   disk (`hero-el-train-*`) and nothing references them. If a hero change is asked for again,
   the thing SLAPPZ has twice chosen is **this frame**: the truck under the elevated line
   with a train passing overhead.
-- **On `run-02` the camera moved, and nothing else did.** SLAPPZ asked for the Run 02 cover
+- **For Run 02 the camera moved, and nothing else did.** SLAPPZ asked for the Run 02 cover
   to be rebuilt on a brand-new scene (2026-12-30). The subject they have twice chosen was
   kept — yellow SSR, elevated line, train passing — and reshot from knee height on wet
-  asphalt: `hero-ssr-low-*`, six stills and a loop. `main` still serves `hero-ssr-el-*`,
-  which stay on disk as the revert target.
+  asphalt: `hero-ssr-low-*`, six stills and a loop. The frames it replaced, `hero-ssr-el-*`,
+  stay on disk as the revert target; the site that ran on them is commit `daac2d4`.
 - **The train has to sit where the scrim is light — upper RIGHT.** The first low-angle frame
   put it upper left, behind the headline, under 90% black: a train nobody could see, with a
   loop animating it. That is invisible in an image viewer and obvious on the page, so a
@@ -283,9 +283,9 @@ twice on one page.
 
 ---
 
-## RUN 02 HOMEPAGE (branch `run-02`)
+## RUN 02 HOMEPAGE (live since 2026-12-31)
 
-The homepage on this branch is led by the edition: cover → evolution spread → collection →
+Built on branch `run-02` and merged to `main` when SLAPPZ said to push it. The homepage is led by the edition: cover → evolution spread → collection →
 locator → the rest. Four things about it are easy to break without noticing:
 
 - **`release` in `src/data/editions.ts` drives every availability phrase.** It is
@@ -334,7 +334,7 @@ locator → the rest. Four things about it are easy to break without noticing:
 
 ---
 
-## FIELDS — everything below the cover (branch `run-02`, 2026-12-31)
+## FIELDS — everything below the cover (2026-12-31)
 
 SLAPPZ said the rest of the site still looked the same after the cover was rebuilt, and asked
 for a complete revamp. Every section and every inner page used to be one thing: black ground,
