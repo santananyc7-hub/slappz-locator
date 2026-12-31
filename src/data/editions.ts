@@ -36,6 +36,10 @@ export const editions: Edition[] = [
     id: 'run-02',
     number: '02',
     title: 'Run 02',
+    // SLAPPZ's own wording, read off the Z-Bomb key art on @slappz_hq, which foots the
+    // frame 'THE SLAPPZ HQ 2027 COLLECTION'. Confirmed by SLAPPZ as running alongside
+    // 'Run 02' rather than replacing it.
+    collection: 'The 2027 Collection',
     status: 'current',
     standfirst:
       'Four flavors, one full gram each, rolled in Queens and stocked in licensed New York shops.',

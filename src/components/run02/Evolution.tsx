@@ -97,7 +97,7 @@ export function Evolution({
             {edition.number}
           </span>
           <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-black/60">
-            {edition.title} · The second run
+            {edition.collection ?? edition.title} · {edition.title}
           </span>
         </div>
 

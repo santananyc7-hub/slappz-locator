@@ -115,7 +115,7 @@ export function Collection({
             The Collection
           </h2>
           <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-edition">
-            {edition.title} · {String(packs.length).padStart(2, '0')} flavors
+            {edition.collection ?? edition.title} · {String(packs.length).padStart(2, '0')} flavors
           </span>
         </header>
 

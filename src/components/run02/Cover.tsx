@@ -58,11 +58,12 @@ export function Cover({ edition, packs }: { edition: Edition; packs: Product[] }
       {/* MASTHEAD RULE. Letterspaced mono, the one place the monospaced voice appears above
           the fold. It reads as issue metadata rather than navigation, which is the point. */}
       <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 border-b border-hairline px-5 py-3 sm:px-8">
-        <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-muted sm:text-[11px]">
+        <span className="hidden font-mono text-[10px] uppercase tracking-[0.28em] text-muted sm:inline sm:text-[11px]">
           SLAPPZ HQ · Queens, New York
         </span>
         <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-edition sm:text-[11px]">
-          Edition {edition.number}
+          {edition.collection ?? edition.title}
+          <span className="text-muted"> · {edition.number}</span>
         </span>
       </div>
 

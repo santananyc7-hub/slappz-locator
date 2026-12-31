@@ -154,7 +154,19 @@ export type Edition = {
   id: string;
   /** Zero-padded, as it is set on the page: '01', '02'. */
   number: string;
+  /** The sequence name: 'Run 02'. The folio voice — archive, counters, edition tag. */
   title: string;
+  /**
+   * SLAPPZ's own public name for the drop, as it appears on their key art:
+   * 'THE SLAPPZ HQ 2027 COLLECTION'. The cover voice.
+   *
+   * Two names, deliberately, because SLAPPZ uses two. The sequence name is how a run is
+   * identified against the others; the collection name is how it is sold. A magazine does
+   * the same thing — the name is on the cover, the issue number is in the folio — so the
+   * site puts the collection name on the mastheads and keeps the run number for ordering.
+   * Optional: no collection name has been approved for Run 01, and one must not be invented.
+   */
+  collection?: string;
   status: 'current' | 'archive';
   /** Approved copy only. Absent when nothing has been approved. */
   standfirst?: string;
