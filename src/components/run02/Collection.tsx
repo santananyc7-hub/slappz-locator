@@ -161,22 +161,22 @@ export function Collection({
 
             <h3 className="display text-[clamp(2.25rem,6vw,4.5rem)] text-paper">{current.name}</h3>
 
-            <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4 border-y border-hairline py-5">
-              <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted">Format</dt>
-                <dd className="mt-1 text-lg font-semibold text-paper">{current.format}</dd>
+            {/* THE STRAIN PLATE — lifted from SLAPPZ's own Z-Bomb key art on @slappz_hq,
+                where the strain name sits over a violet-to-magenta bar and a lemon plate
+                reading "HYBRID PREROLL". It is the brand's existing lockup for exactly this
+                pair of facts, so the site uses it rather than inventing a third treatment.
+                The lemon is the same token the pack's own strain tab was sampled to. */}
+            {current.strainType && (
+              <div className="mt-4 inline-flex flex-col items-start">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-full min-w-[8rem] bg-linear-to-r from-violet to-magenta"
+                />
+                <span className="bg-edition px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-ink">
+                  {current.strainType} · {current.format} Pre-roll
+                </span>
               </div>
-              {current.strainType && (
-                <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted">Strain</dt>
-                  <dd className="mt-1 text-lg font-semibold text-paper">{current.strainType}</dd>
-                </div>
-              )}
-              <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted">Edition</dt>
-                <dd className="mt-1 text-lg font-semibold text-paper">{edition.title}</dd>
-              </div>
-            </dl>
+            )}
 
             {current.tagline && (
               <p className="mt-5 max-w-[44ch] text-lg leading-relaxed text-paper/85">{current.tagline}</p>
