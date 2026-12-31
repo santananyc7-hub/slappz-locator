@@ -62,6 +62,7 @@ export function Cover({
   return (
     <section
       aria-labelledby="cover-title"
+      data-cover
       // `isolate` is load-bearing: HeroScene sits at -z-10, and without a stacking
       // context here it would drop BEHIND this section's own black and never be seen.
       className="grain relative isolate overflow-hidden border-b border-hairline bg-ink"
@@ -102,10 +103,10 @@ export function Cover({
           changes with the clock, so the masthead carries its own ground. */}
       <div className="border-b border-hairline bg-ink">
         <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-5 py-3 sm:px-8">
-          <span className="hidden font-mono text-[10px] uppercase tracking-[0.28em] text-muted sm:inline sm:text-[11px]">
+          <span className="hidden font-mono text-[11px] uppercase tracking-[0.28em] text-muted sm:inline">
             SLAPPZ HQ · Queens, New York
           </span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-edition sm:text-[11px]">
+          <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-edition">
             {edition.collection ?? edition.title}
             <span className="text-muted"> · {edition.number}</span>
           </span>
@@ -135,29 +136,53 @@ export function Cover({
             </span>
           </div>
 
+          {edition.release === 'coming-soon' && (
+            <p className="mt-5 inline-block border border-edition px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-edition lg:mt-6">
+              Coming soon
+            </p>
+          )}
+
           {edition.standfirst && (
-            <p className="mt-5 max-w-[40ch] lg:max-w-[30ch] text-balance text-[clamp(1rem,1.5vw,1.25rem)] leading-snug text-paper/90 lg:mt-6">
+            <p className="mt-3 max-w-[40ch] text-balance text-[clamp(1rem,1.5vw,1.25rem)] leading-snug text-paper/90 lg:max-w-[30ch]">
               {edition.standfirst}
             </p>
           )}
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 lg:mt-7">
-            <Link
-              href="#collection"
-              className="chip-cut inline-flex items-center gap-2 bg-acid px-7 py-4 text-sm font-extrabold uppercase tracking-[0.1em] text-ink transition-transform duration-200 ease-slappz hover:-translate-y-0.5 focus-visible:-translate-y-0.5"
+          {/* THE FIVE-SECOND BAR. An audit on 2026-12-30 found the locator 5.2 screens down
+              on a phone, reachable from here only through a 120x20 text link. Someone who
+              tapped the Instagram bio link wants a shop, so the cover asks the question
+              itself. It is a plain GET form: the server already resolves /?q= into results
+              (page.tsx), so this works before hydration and without JavaScript, and lands
+              on #locator with the answer rendered. No geolocation is requested here. */}
+          <form action="/#locator" method="get" role="search" className="mt-6 flex max-w-[26rem] lg:mt-7">
+            <label htmlFor="cover-zip" className="sr-only">
+              ZIP code or neighborhood
+            </label>
+            <input
+              id="cover-zip"
+              name="q"
+              type="search"
+              required
+              autoComplete="postal-code"
+              enterKeyHint="search"
+              placeholder="ZIP or neighborhood"
+              className="h-14 min-w-0 flex-1 border border-r-0 border-hairline-strong bg-ink/80 px-4 text-base text-paper placeholder:text-muted focus:border-acid focus:outline-none"
+            />
+            <button
+              type="submit"
+              className="h-14 shrink-0 bg-acid px-5 text-sm font-extrabold uppercase tracking-[0.1em] text-ink transition-colors hover:bg-paper"
             >
-              Explore {edition.title}
-              <span aria-hidden="true">→</span>
-            </Link>
-            {/* Locations stays one tap from the cover, as the brief requires, but visually
-                subordinate so "Explore Run 02" keeps the priority it was given. */}
-            <Link
-              href="#locator"
-              className="text-sm font-semibold uppercase tracking-[0.1em] text-paper underline decoration-edition decoration-2 underline-offset-[6px] transition-colors hover:text-edition"
-            >
-              Find a store
-            </Link>
-          </div>
+              Find a shop
+            </button>
+          </form>
+
+          <Link
+            href="#collection"
+            className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold uppercase tracking-[0.1em] text-paper underline decoration-edition decoration-2 underline-offset-[6px] transition-colors hover:text-edition"
+          >
+            See the new lineup
+            <span aria-hidden="true">↓</span>
+          </Link>
         </div>
 
         {/* --------------------------------------------------------------- PACK */}

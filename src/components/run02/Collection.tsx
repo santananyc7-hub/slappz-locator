@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from 'react';
 
 import type { Edition, Product } from '@/lib/types';
 
@@ -92,6 +92,7 @@ export function Collection({
      range but well inside a deliberate flick. Horizontal intent only, so a vertical scroll
      that wanders sideways never changes the pack. */
   const down = useRef<{ x: number; y: number } | null>(null);
+  const swipedAt = useRef(0);
   const onPointerDown = (e: React.PointerEvent) => {
     if (e.pointerType === 'mouse') return;
     down.current = { x: e.clientX, y: e.clientY };
@@ -102,6 +103,7 @@ export function Collection({
     const dy = e.clientY - down.current.y;
     down.current = null;
     if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy)) return;
+    swipedAt.current = Date.now();
     go(dx < 0 ? active + 1 : active - 1);
   };
 
@@ -112,41 +114,60 @@ export function Collection({
       <div className="mx-auto max-w-[1600px] px-5 py-16 sm:px-8 lg:py-24">
         <header className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-5 lg:mb-14">
           <h2 id={`${baseId}-h`} className="display text-[clamp(2rem,5vw,3.75rem)] text-paper">
-            The Collection
+            The new lineup
           </h2>
           <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-edition">
             {edition.collection ?? edition.title} · {String(packs.length).padStart(2, '0')} flavors
           </span>
         </header>
 
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-16">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,560px)_minmax(0,1fr)] lg:gap-12">
           {/* ------------------------------------------------------------ PACK */}
           {/* Height-first, same reason as the cover: a 0.31-aspect tube constrained by width
               is taller than the viewport. The fixed height also means the four packs occupy
               exactly the same box, which is what lets them cross-fade without a reflow. */}
           <div
-            className="relative mx-auto flex h-[clamp(300px,46vh,420px)] w-full justify-center touch-pan-y lg:h-[clamp(460px,70vh,720px)]"
+            className="pack-flow relative mx-auto h-[clamp(300px,46vh,420px)] w-full touch-pan-y lg:h-[clamp(440px,64vh,640px)]"
             onPointerDown={onPointerDown}
             onPointerUp={onPointerUp}
           >
-            {packs.map((p, i) => (
-              <Image
-                key={p.slug}
-                src={`/brand/slappz/product/run02/${p.slug}-pack.webp`}
-                alt={i === active ? `SLAPPZ ${p.name}, ${p.format} pre-roll` : ''}
-                width={410}
-                height={1340}
-                sizes="(min-width: 1024px) 230px, 140px"
-                aria-hidden={i !== active}
-                className={[
-                  'h-full w-auto transition-opacity duration-500 ease-slappz motion-reduce:transition-none',
-                  // All four are absolutely placed inside a fixed-height flex box, so none of
-                  // them carries the layout and swapping cannot shift anything.
-                  'absolute inset-y-0',
-                  i === active ? 'opacity-100' : 'opacity-0',
-                ].join(' ')}
-              />
-            ))}
+            {/* COVERFLOW. The four tubes stand in one 3D row: the chosen one square to the
+                camera, its neighbours turned away and set back, the far one waiting behind.
+                This replaced a cross-fade that only ever showed one pack, which meant the
+                range was never seen as a range. `--o` is each tube's signed distance from
+                the active one, wrapped to the short way round; all of the geometry hangs
+                off it in globals.css § PACK FLOW. Tapping a side tube selects it — a
+                pointer convenience only, since the tablist below is the real control and
+                these are hidden from assistive tech unless active. */}
+            {packs.map((p, i) => {
+              const n = packs.length;
+              let o = i - active;
+              if (o > n / 2) o -= n;
+              if (o <= -n / 2) o += n;
+              const behind = Math.abs(o) > 1;
+              return (
+                <div
+                  key={p.slug}
+                  className="pack-flow-item"
+                  data-behind={behind || undefined}
+                  style={{ '--o': o, '--ao': Math.abs(o) } as CSSProperties}
+                  onClick={() => {
+                    if (i === active || Date.now() - swipedAt.current < 350) return;
+                    go(i);
+                  }}
+                >
+                  <Image
+                    src={`/brand/slappz/product/run02/${p.slug}-pack.webp`}
+                    alt={i === active ? `SLAPPZ ${p.name}, ${p.format} pre-roll` : ''}
+                    width={350}
+                    height={1320}
+                    sizes="(min-width: 1024px) 190px, 110px"
+                    aria-hidden={i !== active}
+                    className="h-full w-auto"
+                  />
+                </div>
+              );
+            })}
           </div>
 
           {/* ------------------------------------------------------------ DETAIL */}
@@ -189,6 +210,22 @@ export function Collection({
                 <p className="inline-flex items-center gap-2 border border-hairline-strong px-5 py-3 font-mono text-xs uppercase tracking-[0.2em] text-muted">
                   <span aria-hidden="true">●</span> Sold out
                 </p>
+              ) : edition.release === 'coming-soon' ? (
+                // Not yet on a shelf by SLAPPZ's own account (see editions.ts), so this does
+                // not say "Find Z-Bomb". It says the true thing and still sends people to the
+                // shops that carry the brand.
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                  <p className="inline-flex items-center border border-edition px-4 py-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-edition">
+                    Coming soon
+                  </p>
+                  <Link
+                    href="#locator"
+                    className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold uppercase tracking-[0.1em] text-paper underline decoration-acid decoration-2 underline-offset-[6px] transition-colors hover:text-acid"
+                  >
+                    Shops that carry SLAPPZ
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
               ) : (
                 <Link
                   href="#locator"
@@ -223,7 +260,7 @@ export function Collection({
                 role="tablist"
                 aria-label={`${edition.title} flavors`}
                 onKeyDown={onTabKeyDown}
-                className="ml-2 flex flex-wrap gap-x-5 gap-y-2"
+                className="ml-2 flex flex-wrap gap-x-5 gap-y-0"
               >
                 {packs.map((p, i) => (
                   <button
@@ -240,7 +277,7 @@ export function Collection({
                     tabIndex={i === active ? 0 : -1}
                     onClick={() => go(i)}
                     className={[
-                      'font-mono text-xs uppercase tracking-[0.16em] transition-colors',
+                      'inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-[0.16em] transition-colors',
                       i === active
                         ? 'text-edition underline decoration-2 underline-offset-[6px]'
                         : 'text-muted hover:text-paper',

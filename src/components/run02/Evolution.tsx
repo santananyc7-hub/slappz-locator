@@ -1,6 +1,7 @@
 import Image from 'next/image';
+import Link from 'next/link';
 
-import type { Edition, Product } from '@/lib/types';
+import type { Edition, Product, RecordEntry } from '@/lib/types';
 
 /**
  * THE EVOLUTION SPREAD
@@ -77,12 +78,21 @@ export function Evolution({
   edition,
   packs,
   before,
+  shopCount,
+  marketCount,
+  entries,
 }: {
   edition: Edition;
   /** The edition's packs — used to count the strain mix, never rendered here. */
   packs: Product[];
   /** The Run 01 counterpart. Absent until SLAPPZ approves one — see above. */
   before?: { src: string; alt: string; caption: string };
+  /** Active verified retailers and the markets they sit in. Counted by the caller from
+   *  the repository, so the sentence that uses them cannot drift from the locator. */
+  shopCount: number;
+  marketCount: number;
+  /** The dated record of what happened between runs. See `src/data/record.ts`. */
+  entries: RecordEntry[];
 }) {
   const mix = strainMix(packs);
 
@@ -114,14 +124,18 @@ export function Evolution({
             {/* Written to the photograph beside it, and deliberately NOT the cover's
                 standfirst — which is what used to sit here, and read as the same sentence
                 twice within two screens. */}
+            {/* Rewritten 2026-12-30 around two things that can be checked: where the first
+                run got to (counted from the repository, so it matches the locator) and what
+                is in the second (counted from the catalog). The old copy described the
+                packaging; this says what happened. */}
             <p className="mt-7 max-w-[42ch] text-lg leading-relaxed text-black/75">
-              The lettering on the truck hasn&rsquo;t changed since the first run. What goes in
-              the tube behind it has.
+              The first run went out in the summer of 2026. It is now in {shopCount} verified
+              shops across {NUMBER_WORDS[marketCount] ?? marketCount} New York markets.
             </p>
             <p className="mt-5 max-w-[42ch] text-lg leading-relaxed text-black/75">
-              {edition.title} runs to {NUMBER_WORDS[packs.length] ?? packs.length} strains
-              {mix ? ` — ${mix} — ` : ' — '}
-              and every tube in the run carries its own art panel.
+              {edition.title} is what comes next: {NUMBER_WORDS[packs.length] ?? packs.length}{' '}
+              strains{mix ? ` — ${mix} — ` : ', '}each tube with its own art panel. Same
+              lettering on the truck.
             </p>
           </div>
 
@@ -139,13 +153,13 @@ export function Evolution({
                     className="object-cover"
                   />
                 </div>
-                <figcaption className="mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-black/55">
+                <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-black/60">
                   {before.caption}
                 </figcaption>
               </figure>
             )}
             <figure>
-              <div className="relative aspect-[16/10] overflow-hidden bg-black/5">
+              <div className="reveal-wipe relative aspect-[16/10] overflow-hidden bg-black/5">
                 <Image
                   src="/brand/slappz/lifestyle/slappz-ssr-el.webp"
                   alt="The official SLAPPZ SSR, its windshield lettered with the SLAPPZ wordmark, on a street beneath an elevated train line."
@@ -157,12 +171,60 @@ export function Evolution({
               {/* Caption states only what is legible in the frame: the vehicle and the
                   elevated structure above it. No neighbourhood is claimed — CLAUDE.md
                   § PHOTOGRAPHY, captions come off the frame. */}
-              <figcaption className="mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-black/55">
+              <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-black/60">
                 The official SLAPPZ SSR, under the elevated line
               </figcaption>
             </figure>
           </div>
         </div>
+
+        {/* BETWEEN RUNS — the record. A filmstrip you drag, not a marquee that moves on its
+            own: these are dated facts, and text that slides past cannot be read or
+            trusted. Native horizontal scroll with snap points, so it costs no JavaScript,
+            works with a trackpad, a finger and the arrow keys, and is a plain ordered list
+            to a screen reader. */}
+        {entries.length > 0 && (
+          <div className="mt-16 lg:mt-24">
+            <div className="mb-6 flex items-end justify-between gap-4 border-b border-black/15 pb-4">
+              <h3 className="display text-[clamp(1.5rem,3vw,2.25rem)] leading-none text-pulp-ink">
+                Between runs
+              </h3>
+              <span aria-hidden="true" className="font-mono text-[11px] uppercase tracking-[0.24em] text-black/60">
+                {String(entries.length).padStart(2, '0')} entries · drag →
+              </span>
+            </div>
+
+            <ol
+              tabIndex={0}
+              aria-label="What SLAPPZ did between the first run and the 2027 Collection, oldest first"
+              className="filmstrip -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-5 sm:-mx-8 sm:px-8"
+            >
+              {entries.map((e, i) => (
+                <li
+                  key={e.title}
+                  className="reveal-rise w-[15.5rem] shrink-0 snap-start border-t-2 border-pulp-ink pt-4 sm:w-[17rem]"
+                >
+                  <p className="flex items-baseline justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-black/60">
+                    <span>{e.when}</span>
+                    <span aria-hidden="true" className="tabular-nums">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                  </p>
+                  <p className="display mt-3 text-2xl leading-[0.95] text-pulp-ink">{e.title}</p>
+                  <p className="mt-2 text-[15px] leading-snug text-black/75">{e.body}</p>
+                  {e.retailerSlug && (
+                    <Link
+                      href={`/stores/${e.retailerSlug}`}
+                      className="mt-3 inline-flex min-h-11 items-center font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-pulp-ink underline decoration-2 underline-offset-4"
+                    >
+                      The shop →
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
       </div>
     </section>
   );

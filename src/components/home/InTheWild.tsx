@@ -63,7 +63,8 @@ const TILES = [
 export function InTheWild() {
   return (
     <Section
-      kicker="THE CULTURE"
+      // SLAPPZ's own line: it closes their captions and is lettered on their December art.
+      kicker="FUELED BY CULTURE"
       // SLAPPZ asked for WE'RE OUTSIDE to come off, so it is gone. This says the same thing
       // about how the brand actually operates without the slang, and it is already the
       // site's own language — /about's growth section reads "We show up in person, with

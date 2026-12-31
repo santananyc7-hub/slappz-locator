@@ -40,7 +40,8 @@ export const products: Product[] = [
     format: '1g',
     strainType: 'HYBRID',
     image: '/brand/slappz/product/slappz-z-bomb-1g.webp',
-    tagline: 'One full gram, rolled and ready.',
+    // SLAPPZ announced it as 'the first of our 2027 strain spotlights' (p/Dhf37oYxAiq).
+    tagline: 'First out of the 2027 Collection.',
     verified: true,
   },
   {
@@ -51,7 +52,8 @@ export const products: Product[] = [
     format: '1g',
     strainType: 'INDICA',
     image: '/brand/slappz/product/slappz-champagne-kush-1g.webp',
-    tagline: 'The indica in the range. Same gram, heavier lean.',
+    // No effect language: 'heavier lean' was a claim nobody had substantiated.
+    tagline: 'The only indica in the run.',
     verified: true,
   },
   {
@@ -62,7 +64,7 @@ export const products: Product[] = [
     format: '1g',
     strainType: 'HYBRID',
     image: '/brand/slappz/product/slappz-chocolate-thai-1g.webp',
-    tagline: 'A legacy name, rolled the same way as the rest.',
+    tagline: 'A legacy name, brought legal.',
     verified: true,
   },
   {
@@ -73,7 +75,9 @@ export const products: Product[] = [
     format: '1g',
     strainType: 'SATIVA',
     image: '/brand/slappz/product/slappz-sour-power-1g.webp',
-    tagline: 'The sativa end of the range. Same gram.',
+    // SLAPPZ's own line for it (p/Dhk4PzSBD_k, 2026-12-30). It names the strain's lineage;
+    // it does not put the delisted Sour Diesel SKU back on the site.
+    tagline: 'The next chapter of the original Sour Diesel.',
     verified: true,
   },
 ];

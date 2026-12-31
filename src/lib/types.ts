@@ -150,6 +150,21 @@ export type DemandAggregate = {
  * may legitimately be empty — an edition whose SKUs are not cleared for display is still a
  * real edition, and must not be back-filled from retired artwork.
  */
+/**
+ * One dated line in the record of what SLAPPZ has done between runs. Every entry carries
+ * the @slappz_hq post it was read from: an entry with no source does not go in.
+ */
+export type RecordEntry = {
+  /** Month the thing happened, as printed. Month-level on purpose: a post date is not always the event date. */
+  when: string;
+  title: string;
+  body: string;
+  /** Instagram shortcodes of the posts this was read from. Provenance, never rendered. */
+  sources: string[];
+  /** Slug of a verified retailer this entry names, if any. Links to its page. */
+  retailerSlug?: string;
+};
+
 export type Edition = {
   id: string;
   /** Zero-padded, as it is set on the page: '01', '02'. */
@@ -168,6 +183,12 @@ export type Edition = {
    */
   collection?: string;
   status: 'current' | 'archive';
+  /**
+   * Whether the run is on shelves. This drives every availability phrase on the homepage,
+   * so it is evidence-led: set it from what SLAPPZ has said publicly, not from a deck.
+   * `coming-soon` means the site must not say or imply a shop has it today.
+   */
+  release: 'coming-soon' | 'out';
   /** Approved copy only. Absent when nothing has been approved. */
   standfirst?: string;
   /** Slugs into `products`. Empty means "not cleared for display", never "none existed". */

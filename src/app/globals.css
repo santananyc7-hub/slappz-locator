@@ -696,7 +696,7 @@ body {
    the animation would otherwise provide.
    ========================================================================== */
 .pack-orbit {
-  --orbit-r: 84px;
+  --orbit-r: 74px;
   --orbit-t: 20s;
   perspective: 600px;
   perspective-origin: 50% 45%;
@@ -767,5 +767,103 @@ body {
   }
   50% {
     filter: brightness(0.42);
+  }
+}
+
+/* ==========================================================================
+   PACK FLOW — the collection as a coverflow. See Collection.tsx.
+
+   `--o`  signed distance from the active tube (-1, 0, 1, or ±2 = behind)
+   `--ao` its absolute value, because CSS abs() is not safe to rely on yet
+
+   The active tube is square to the camera. Each neighbour slides out by a
+   little more than its own width, drops back, turns away and dims. The tube
+   opposite the active one sits centred and deep with no opacity, so when the
+   row steps it travels round the BACK of the stage instead of flying across
+   the front of it.
+   ========================================================================== */
+.pack-flow {
+  perspective: 1100px;
+  perspective-origin: 50% 42%;
+}
+.pack-flow-item {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  z-index: calc(10 - var(--ao));
+  cursor: pointer;
+  transform: translateX(calc(-50% + var(--o) * 118%)) translateZ(calc(var(--ao) * -150px))
+    rotateY(calc(var(--o) * -34deg));
+  filter: brightness(calc(1 - var(--ao) * 0.42));
+  transition:
+    transform 620ms var(--ease-slappz, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    filter 620ms ease,
+    opacity 360ms ease;
+}
+.pack-flow-item[data-behind] {
+  transform: translateX(-50%) translateZ(-420px);
+  opacity: 0;
+  pointer-events: none;
+}
+.pack-flow-item:not([data-behind]):hover {
+  filter: brightness(calc(1.12 - var(--ao) * 0.42));
+}
+@media (prefers-reduced-motion: reduce) {
+  .pack-flow-item {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   FILMSTRIP — a horizontal track the reader drags. Native scroll, no script.
+   ========================================================================== */
+.filmstrip {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(0 0 0 / 0.35) transparent;
+  scroll-padding-inline: 1.25rem;
+}
+.filmstrip:focus-visible {
+  outline: 2px solid var(--color-pulp-ink);
+  outline-offset: 4px;
+}
+
+/* ==========================================================================
+   REVEALS — sections arrive as they scroll in.
+
+   Scroll-driven and CSS-only. Both guards matter: without `animation-timeline`
+   support (older WebKit, which includes some Instagram in-app browsers) the
+   rules never apply and the content is simply there; with reduced motion they
+   never apply either. Nothing is ever hidden waiting for JavaScript.
+   ========================================================================== */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal-wipe {
+      animation: slappz-wipe linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 70%;
+    }
+    .reveal-rise {
+      animation: slappz-rise linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+@keyframes slappz-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes slappz-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }

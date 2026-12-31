@@ -11,6 +11,8 @@ import { WhereSlappzHits } from '@/components/home/WhereSlappzHits';
 import { SlappzNearYou } from '@/components/home/SlappzNearYou';
 import { ThisIsSlappz } from '@/components/home/ThisIsSlappz';
 import { InTheWild } from '@/components/home/InTheWild';
+import { record } from '@/data/record';
+import { FindBar } from '@/components/run02/FindBar';
 import { PullUpNext } from '@/components/home/PullUpNext';
 import { Faq, FAQS } from '@/components/home/Faq';
 import { CarrySlappz } from '@/components/home/CarrySlappz';
@@ -116,12 +118,15 @@ export default async function Page({
             locator itself sits below with every behaviour intact. */}
         <Cover edition={currentEdition} packs={editionPacks} scene={scene} />
 
-        <Evolution edition={currentEdition} packs={editionPacks} />
+        <Evolution
+          edition={currentEdition}
+          packs={editionPacks}
+          shopCount={allRetailers.length}
+          marketCount={new Set(allRetailers.map((r) => r.borough)).size}
+          entries={record}
+        />
 
         <Collection edition={currentEdition} packs={editionPacks} initialSlug={activePack} />
-
-        {/* NEW YORK — real photographs, nothing generated. */}
-        <InTheWild />
 
         {/* LOCATIONS. Same component as the old hero and therefore the same behaviour —
             SSR'd results, opt-in geolocation, distance sort, directions, live region,
@@ -146,6 +151,12 @@ export default async function Page({
         {/* 5 — UNDERSTAND THE BRAND */}
         <ThisIsSlappz />
 
+        {/* 6 — SEE THE CULTURE. Real photographs, nothing generated. Moved here from above
+            the locator on 2026-12-30: at two phone screens tall it was the single biggest
+            thing standing between an Instagram visitor and a shop. This is also where
+            CLAUDE.md § Homepage order puts it. */}
+        <InTheWild />
+
         {/* 6b — WEAR IT. PULLED ON SLAPPZ'S INSTRUCTION, 2026-09-25, until there is real
             inventory to sell. The section rendered garments that are not currently stocked,
             which is the merch equivalent of listing a retailer we cannot evidence.
@@ -167,6 +178,8 @@ export default async function Page({
         {/* 9 — STOCK IT */}
         <CarrySlappz />
       </main>
+
+      <FindBar />
 
       <Footer />
     </>

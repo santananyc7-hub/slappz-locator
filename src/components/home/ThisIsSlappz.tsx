@@ -56,7 +56,7 @@ export function ThisIsSlappz() {
                 on our locator is somewhere we&apos;ve stood in.
               </p>
               <p>
-                Two years later that is still how it works. If you see us, we&apos;re
+                That is still how it works. If you see us, we&apos;re
                 probably outside somewhere — at a pop-up, at an anniversary, handing out
                 merch and talking to whoever pulls up.
               </p>

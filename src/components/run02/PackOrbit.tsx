@@ -44,7 +44,7 @@ export function PackOrbit({ packs }: { packs: Product[] }) {
     <div
       role="img"
       aria-label={`The SLAPPZ pre-roll tubes in this run: ${list}.`}
-      className="pack-orbit relative mx-auto aspect-[350/1320] h-[clamp(200px,30vh,300px)] lg:h-[clamp(320px,48vh,460px)]"
+      className="pack-orbit relative mx-auto aspect-[350/1320] h-[clamp(170px,24vh,260px)] lg:h-[clamp(320px,48vh,460px)]"
       style={{ '--n': n } as CSSProperties}
     >
       <div className="pack-orbit-ring">

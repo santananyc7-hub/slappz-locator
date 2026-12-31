@@ -38,8 +38,15 @@ export const editions: Edition[] = [
     // 'Run 02' rather than replacing it.
     collection: 'The 2027 Collection',
     status: 'current',
+    // 'coming-soon' on SLAPPZ's own word. Their post of 2026-12-30 (p/Dhk4PzSBD_k)
+    // introduces Sour Power as '1G SATIVA PRE-ROLL — Coming soon', and the post of
+    // 2026-12-28 (p/Dhf37oYxAiq) calls Z-Bomb 'the first of our 2027 strain spotlights'.
+    // Nothing public says any tube from this run is on a shelf yet, so the site does not
+    // say it either. Flip to 'out' when SLAPPZ says so and the copy follows.
+    release: 'coming-soon',
     standfirst:
-      'Four flavors, one full gram each, rolled in Queens and stocked in licensed New York shops.',
+      // First sentence is SLAPPZ's own caption from the Z-Bomb announcement, word for word.
+      'New year. New flavors. A whole new lineup. Four 1g pre-rolls, coming soon to licensed New York shops.',
     productSlugs: ['z-bomb-1g', 'champagne-kush-1g', 'chocolate-thai-1g', 'sour-power-1g'],
     keyVisual: {
       src: '/brand/slappz/campaign/run02-key-visual.webp',

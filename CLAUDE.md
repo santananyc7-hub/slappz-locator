@@ -258,6 +258,32 @@ twice on one page.
 
 ---
 
+## RUN 02 HOMEPAGE (branch `run-02`)
+
+The homepage on this branch is led by the edition: cover → evolution spread → collection →
+locator → the rest. Four things about it are easy to break without noticing:
+
+- **`release` in `src/data/editions.ts` drives every availability phrase.** It is
+  `coming-soon` because SLAPPZ's own post of 2026-12-30 introduces Sour Power as "Coming
+  soon" and nothing public says a Run 02 tube is on a shelf. While it is `coming-soon` the
+  site must not say "stocked", "in stock" or "Find Z-Bomb". Flip it to `out` when SLAPPZ
+  says so; the cover plate and the collection CTA follow.
+- **`src/data/record.ts` is sourced line by line.** Every "Between runs" entry carries the
+  Instagram shortcode it was read from. No source, no entry. Months not days, no people, and
+  a shop is named only if it is already a verified retailer.
+- **The cover has a real ZIP box, and phones get a pinned FIND bar.** An audit found the
+  locator 5.2 phone screens down behind a 120×20 text link. The ZIP box is a plain GET form
+  (`/?q=…#locator`, resolved server-side, works without JS). `FindBar` hides over the cover,
+  the locator and the footer. Do not remove either without replacing the route they provide.
+- **Motion is CSS, and it is built from the real renders.** `PackOrbit` (cover), the
+  coverflow in `Collection`, the filmstrip and the scroll reveals ship no animation library.
+  A generated "3D pack video" is not an option: a generator redraws the logo and label on
+  every frame (§ NEVER). Every animated rule sits under `prefers-reduced-motion`, and the
+  reveals also sit under `@supports (animation-timeline: view())` so nothing is ever hidden
+  waiting on a feature the Instagram browser may not have.
+
+---
+
 ## MOBILE-FIRST RULE
 
 Assume traffic arrives from:
