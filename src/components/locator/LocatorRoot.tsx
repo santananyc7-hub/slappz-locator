@@ -458,7 +458,7 @@ export function LocatorRoot({
       </section>
 
       {/* ------------------------------------------------- RESULTS + MAP SPLIT */}
-      <div ref={resultsRef} className="mx-auto max-w-[1400px] scroll-mt-16">
+      <div ref={resultsRef} className="tone-ink mx-auto max-w-[1400px] scroll-mt-16">
         {/* Screen-reader announcement for every state change */}
         <p className="sr-only" role="status" aria-live="polite">
           {status === 'searching' && 'Searching for SLAPPZ retailers.'}
@@ -470,27 +470,29 @@ export function LocatorRoot({
         </p>
 
         {status === 'unresolved' && (
-          <div className="border-b border-hairline px-4 py-8 sm:px-6">
-            <p className="display text-[32px] text-paper">
-              COULDN&apos;T FIND <span className="text-magenta">{query}</span>
+          <div className="rule-b px-4 py-10 sm:px-6 sm:py-12">
+            <p className="plate">NO MATCH</p>
+            <p className="display mt-4 text-[clamp(2.25rem,9vw,4.25rem)] leading-[0.85] break-words">
+              COULDN&apos;T FIND <span className="alert">{query}</span>
             </p>
-            <p className="mt-2 text-[15px] text-muted">
+            <p className="soft mt-4 text-[16px]">
               Try a 5-digit ZIP, a neighborhood, or a full street address.
             </p>
           </div>
         )}
 
         {status === 'error' && (
-          <div className="border-b border-hairline px-4 py-8 sm:px-6">
-            <p className="display text-[32px] text-paper">SOMETHING BROKE.</p>
-            <p className="mt-2 text-[15px] text-muted">
-              Try that search again in a second.
+          <div className="rule-b px-4 py-10 sm:px-6 sm:py-12">
+            <p className="plate">SEARCH FAILED</p>
+            <p className="display mt-4 text-[clamp(2.25rem,9vw,4.25rem)] leading-[0.85]">
+              SOMETHING <span className="alert">BROKE.</span>
             </p>
+            <p className="soft mt-4 text-[16px]">Try that search again in a second.</p>
           </div>
         )}
 
         {status === 'no-results' ? (
-          <div className="px-4 py-8 sm:px-6">
+          <div className="px-4 py-10 sm:px-6 sm:py-12">
             <ZeroResults origin={origin} closest={closest} />
           </div>
         ) : (
@@ -504,7 +506,7 @@ export function LocatorRoot({
           <div className={results ? 'grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]' : ''}>
             {/* --- 1. The answer --- */}
             {nearest && (
-              <div className="order-1 px-4 pt-8 sm:px-6 lg:pt-10">
+              <div className="order-1 px-4 pt-8 pr-6 sm:px-6 sm:pr-8 lg:pt-10">
                 <NearestCard retailer={nearest} />
               </div>
             )}
@@ -546,36 +548,38 @@ export function LocatorRoot({
                 "SLAPPZ NEAR YOU" section carries the retailer list — showing the full
                 directory here as well would just be the same list twice on one page. */}
             <div
-              className={`order-3 px-4 pb-8 sm:px-6 lg:col-start-1 lg:pb-10 ${
-                results ? 'pt-8' : 'hidden'
-              }`}
+              className={`order-3 pb-8 lg:col-start-1 lg:pb-10 ${results ? 'pt-10' : 'hidden'}`}
             >
-              <div className="mb-4 flex items-baseline justify-between gap-3">
-                <h2 className="display text-[27px] text-paper sm:text-[34px]">MORE NEARBY</h2>
-                <span className="meta tabular text-muted">
+              <div className="mb-5 flex items-end justify-between gap-3 px-4 sm:px-6">
+                <h2 className="display text-[clamp(2.25rem,9vw,3.5rem)] leading-[0.85]">
+                  MORE <span className="extrude">NEARBY</span>
+                </h2>
+                <span className="plate tabular mb-1 shrink-0">
                   {rest.length} {rest.length === 1 ? 'SHOP' : 'SHOPS'}
                 </span>
               </div>
 
               {rest.length === 0 ? (
-                <p className="text-[15px] text-muted">
+                <p className="soft rule-t px-4 pt-5 text-[16px] sm:px-6">
                   That&apos;s the only spot in range right now.
                 </p>
               ) : (
-                <div className="flex flex-col gap-2.5">
-                  {rest.map((retailer, i) => (
-                    <RetailerCard
-                      key={retailer.slug}
-                      retailer={retailer}
-                      rank={results ? i + 2 : i + 1}
-                      selected={selected === retailer.slug}
-                      onSelect={onSelect}
-                    />
+                // An ordered list: the order is the distance, and a screen reader should
+                // hear "2 of 11" the same way a sighted customer sees the nearest on top.
+                <ol className="rule-t">
+                  {rest.map((retailer) => (
+                    <li key={retailer.slug} className="rule-b">
+                      <RetailerCard
+                        retailer={retailer}
+                        selected={selected === retailer.slug}
+                        onSelect={onSelect}
+                      />
+                    </li>
                   ))}
-                </div>
+                </ol>
               )}
 
-              <p className="mt-6 text-[14px] leading-relaxed text-muted">
+              <p className="soft mt-6 px-4 text-[14px] leading-relaxed sm:px-6">
                 Availability is verified periodically, not in real time. Confirm with the shop
                 before you travel.
               </p>
@@ -587,6 +591,7 @@ export function LocatorRoot({
       {/* The sticky bar points at whatever the customer is most likely to act on next:
           an explicitly selected shop, otherwise the nearest one. */}
       <StickyCta
+        findRoute={variant === 'hero'}
         target={
           (selected ? listed.find((r) => r.slug === selected) : null) ?? nearest ?? null
         }

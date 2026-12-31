@@ -1400,3 +1400,22 @@ html[data-preroll-cursor] {
   transform: translateX(-50%);
   transition: transform 160ms var(--ease-slappz);
 }
+
+/* RESULT ROWS — the shops under a search. A ruled list, closest first. Hovering a row marks
+   it with the acid rule; the one that is picked (tapped here or on the map) is a lemon
+   field, which RetailerCard sets by swapping the row's tone. */
+/* Only the rule animates. The field itself swaps in one frame: a tone changes its custom
+   properties instantly, so easing the background would leave dark type on a dark ground
+   for the length of the fade. */
+.result-row {
+  transition: box-shadow 160ms var(--ease-slappz);
+}
+.result-row.tone-lemon {
+  box-shadow: inset 6px 0 0 0 var(--color-violet);
+}
+@media (hover: hover) {
+  .result-row.tone-ink:hover {
+    background: var(--color-surface);
+    box-shadow: inset 4px 0 0 0 var(--color-acid);
+  }
+}

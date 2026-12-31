@@ -307,6 +307,14 @@ locator → the rest. Four things about it are easy to break without noticing:
   `prefers-reduced-motion`, and the reveals also sit under
   `@supports (animation-timeline: view())` so nothing is ever hidden waiting on a feature the
   Instagram browser may not have.
+- **One pinned bar at a time, and none while typing.** SLAPPZ reported the phone bar
+  "detaches and comes to the middle of the page" (2026-12-31). A bottom-pinned bar leaves
+  the bottom when a keyboard opens or an iPhone zooms the page, and an iPhone zooms on any
+  field under 16px. So: every public field is 16px, both bars hide while a field has focus
+  (`useFieldFocus`), both stay off the request form and the footer, a hidden bar is
+  `invisible` as well as slid away, and `FindBar` stands down while the locator's
+  `StickyCta` is up with directions (`lib/pinnedBar`). It was not reproduced on a real
+  phone — if it is reported again, get the phone and the app it was opened in first.
 - **The cover is one lockup: the four tubes stand on the ZIP bar.** Rebuilt 2026-12-30 after
   SLAPPZ rejected the version before it. Three things they said no to, so they do not come
   back by accident: tubes **spinning** in a ring (`PackOrbit`, deleted), tubes placed at the
@@ -361,6 +369,13 @@ field. `FIELDS` in `src/app/globals.css` is the whole system.
   field it stands on.
 - **The site ticker (`Marquee`) was left alone on purpose.** It sits above the cover, so its
   height is part of the cover's fold budget (see the tube-height bullet above).
+- **Search results are a field and a list.** The nearest shop is the one lemon field in the
+  results (`NearestCard`); the rest are ruled rows that lead with the distance, because that
+  is what the list is sorted by (`RetailerCard`). The picked row swaps its tone to lemon.
+  "Not there yet" is a pulp card with a black ticket, the same construction as NAME THE AREA.
+- **`.btn` outranks Tailwind utilities.** The field classes are unlayered on purpose, so
+  `btn sm:hidden` or `btn sm:min-h-16` silently does nothing. Write the override with the
+  important modifier: `sm:hidden!`.
 - **While `release` is `coming-soon`, `/products` says so too.** Each Run 02 row carries a
   COMING SOON plate and links to "shops that carry SLAPPZ", not "find this".
 

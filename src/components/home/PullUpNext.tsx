@@ -161,7 +161,7 @@ export function PullUpNext() {
               <button
                 type="submit"
                 disabled={state === 'sending'}
-                className="btn btn-lg group mt-6 w-full disabled:opacity-60"
+                className="btn btn-lg group mt-6 w-full disabled:opacity-60 max-sm:text-[1.125rem]!"
               >
                 BRING SLAPPZ HERE
                 {state === 'sending' ? (
@@ -221,7 +221,8 @@ function Field({
         inputMode={inputMode}
         autoComplete={autoComplete}
         aria-invalid={invalid ? 'true' : undefined}
-        className="meta mt-2 h-14 w-full border-2 border-hairline-strong bg-surface px-4 text-[15px] text-paper placeholder:text-muted placeholder:normal-case focus:border-acid focus:outline-none"
+        // 16px, not 15: under 16 an iPhone zooms the whole page when the field is tapped.
+        className="meta mt-2 h-14 w-full border-2 border-hairline-strong bg-surface px-4 text-[16px] text-paper placeholder:text-muted placeholder:normal-case focus:border-acid focus:outline-none"
       />
     </div>
   );

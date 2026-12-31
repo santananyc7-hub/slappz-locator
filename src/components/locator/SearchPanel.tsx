@@ -71,7 +71,7 @@ export function SearchPanel({
         <button
           type="submit"
           disabled={busy}
-          className="btn px-8 disabled:opacity-60 sm:min-h-16 sm:text-[20px]"
+          className="btn px-8! disabled:opacity-60 sm:min-h-16! sm:text-[20px]!"
         >
           {busy ? <SpinnerIcon size={18} /> : null}
           FIND SLAPPZ

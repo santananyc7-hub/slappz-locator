@@ -5,6 +5,8 @@ import { useEffect, useState } from 'react';
 import { CrosshairIcon, NavIcon } from '@/components/brand/Icons';
 import { directionsUrl } from '@/lib/geo';
 import { track } from '@/lib/analytics';
+import { directionsBar } from '@/lib/pinnedBar';
+import { useFieldFocus } from '@/lib/useFieldFocus';
 import type { Retailer, RetailerResult } from '@/lib/types';
 
 /**
@@ -16,8 +18,27 @@ import type { Retailer, RetailerResult } from '@/lib/types';
  *
  * Mobile only; on desktop the split layout keeps both permanently in view.
  */
-export function StickyCta({ target }: { target: Retailer | RetailerResult | null }) {
-  const [visible, setVisible] = useState(false);
+export function StickyCta({
+  target,
+  findRoute = true,
+}: {
+  target: Retailer | RetailerResult | null;
+  /** Offer "find SLAPPZ near me" before a shop is chosen. Off on the homepage, where
+      FindBar already does that job for the whole page. */
+  findRoute?: boolean;
+}) {
+  const [past, setPast] = useState(false);
+  const [quiet, setQuiet] = useState(false);
+  // Out of the way while the customer is typing — see useFieldFocus.
+  const typing = useFieldFocus();
+  const visible = past && !quiet && !typing && (Boolean(target) || findRoute);
+
+  // Tell FindBar when this bar is up with a shop in it, so the two never stack.
+  const withShop = visible && Boolean(target);
+  useEffect(() => {
+    directionsBar.set(withShop);
+    return () => directionsBar.set(false);
+  }, [withShop]);
 
   useEffect(() => {
     // Watch the HERO, not the locator wrapper — the wrapper spans the whole page and only
@@ -32,7 +53,7 @@ export function StickyCta({ target }: { target: Retailer | RetailerResult | null
       threshold = hero.getBoundingClientRect().bottom + window.scrollY;
       update();
     };
-    const update = () => setVisible(window.scrollY > threshold);
+    const update = () => setPast(window.scrollY > threshold);
 
     measure();
     window.addEventListener('scroll', update, { passive: true });
@@ -50,10 +71,31 @@ export function StickyCta({ target }: { target: Retailer | RetailerResult | null
     };
   }, []);
 
+  // Two places this bar must not sit, both below the locator on the homepage: the request
+  // form (it would cover the submit button) and the footer (a pinned bar over the last
+  // screen of a page hides the legal lines for good — there is nowhere left to scroll to).
+  useEffect(() => {
+    const zones = [document.getElementById('pull-up'), document.querySelector('footer')].filter(
+      (el): el is HTMLElement => el instanceof HTMLElement,
+    );
+    if (zones.length === 0) return;
+
+    const inView = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) inView.add(e.target);
+        else inView.delete(e.target);
+      }
+      setQuiet(inView.size > 0);
+    });
+    zones.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
   return (
     <div
-      className={`fixed inset-x-0 bottom-0 z-50 border-t border-hairline bg-ink/95 p-3 backdrop-blur-[2px] transition-transform duration-200 lg:hidden ${
-        visible ? 'translate-y-0' : 'translate-y-full'
+      className={`tone-ink fixed inset-x-0 bottom-0 z-50 border-t-2 border-acid p-3 pr-4 transition-[translate,visibility] duration-200 motion-reduce:transition-none lg:hidden ${
+        visible ? 'visible translate-y-0' : 'invisible translate-y-full'
       }`}
       style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
       aria-hidden={!visible}
@@ -65,15 +107,15 @@ export function StickyCta({ target }: { target: Retailer | RetailerResult | null
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => track('directions_click', { retailer: target.slug, placement: 'sticky' })}
-          className="display block-press block-shadow-sm flex h-14 items-center justify-center gap-2 bg-acid text-[18px] text-ink"
+          className="btn w-full"
         >
-          <NavIcon size={17} />
-          GET DIRECTIONS — {target.name}
+          <NavIcon size={17} className="shrink-0" />
+          <span className="min-w-0 truncate">GET DIRECTIONS — {target.name}</span>
         </a>
       ) : (
         <a
           href="#locator"
-          className="display block-press block-shadow-sm flex h-14 items-center justify-center gap-2 bg-acid text-[18px] text-ink"
+          className="btn w-full"
         >
           <CrosshairIcon size={17} />
           FIND SLAPPZ NEAR ME

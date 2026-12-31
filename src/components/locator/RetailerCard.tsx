@@ -13,24 +13,26 @@ function isResult(r: Retailer | RetailerResult): r is RetailerResult {
 }
 
 /**
- * Retailer card.
+ * One shop in the results — a ROW, not a card.
  *
- * Selection lights the card up (left acid rule + lifted border) rather than raising it on a
- * shadow — this brand has hard edges, nothing floats.
+ * The list under a search is a ruled index like the markets list, closest first, and the
+ * thing each row leads with is the distance, because that is what the list is sorted by and
+ * the only thing that differs at a glance. It used to lead with a rank numeral, which told
+ * the customer nothing the order had not already.
+ *
+ * Selection (a tap here, or a pin on the map) turns the row into a lemon field. That is a
+ * tone, not a set of overrides: the type, the buttons and the focus ring all flip with it.
  *
  * SHOP STORE only renders when a verified `menuUrl` exists. CALL only when a phone exists.
- * Product chips only render for products actually confirmed at that store.
  */
 export function RetailerCard({
   retailer,
   selected,
   onSelect,
-  rank,
 }: {
   retailer: Retailer | RetailerResult;
   selected?: boolean;
   onSelect?: (slug: string) => void;
-  rank?: number;
 }) {
   const distance = isResult(retailer) ? formatDistance(retailer.distanceMiles) : null;
   const phone = formatPhone(retailer.phone);
@@ -39,105 +41,97 @@ export function RetailerCard({
   return (
     <article
       onClick={() => onSelect?.(retailer.slug)}
-      className={`group relative border-l-[3px] bg-surface p-4 transition-colors sm:p-5 ${
-        selected
-          ? 'border-l-acid bg-raised ring-1 ring-hairline-strong'
-          : 'border-l-hairline hover:border-l-acid hover:bg-raised'
+      className={`result-row ${selected ? 'tone-lemon' : 'tone-ink'} grid gap-x-4 px-4 py-6 sm:gap-x-6 sm:px-6 ${
+        distance ? 'grid-cols-[4.5rem_minmax(0,1fr)] sm:grid-cols-[6rem_minmax(0,1fr)]' : ''
       } ${onSelect ? 'cursor-pointer' : ''}`}
       aria-current={selected ? 'true' : undefined}
     >
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h3 className="display text-[25px] text-paper sm:text-[29px]">
-            {typeof rank === 'number' && (
-              <span className="mr-2 text-muted tabular">{String(rank).padStart(2, '0')}</span>
-            )}
-            {retailer.name}
-          </h3>
-
-          <p className="meta mt-1.5 text-muted">
-            {[retailer.neighborhood, retailer.borough ?? retailer.address.city]
-              .filter(Boolean)
-              .join(' · ')}
-          </p>
-        </div>
-
-        {distance && (
-          <span className="meta tabular shrink-0 text-acid" aria-label={`${distance} away`}>
-            {distance}
-          </span>
-        )}
-      </div>
-
-      <p className="mt-3 text-[15px] leading-snug text-muted">
-        {retailer.address.street}, {retailer.address.city}, {retailer.address.state}{' '}
-        {retailer.address.zip}
-      </p>
-
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        <span className="meta inline-block bg-acid px-2 py-1 text-[13px] text-ink">
-          SLAPPZ HERE
-        </span>
-        {retailer.featured && (
-          <span className="meta inline-block bg-violet px-2 py-1 text-[13px] text-paper">
-            FLAGSHIP
-          </span>
-        )}
-        {retailer.lastVerified && (
-          <span className="meta text-[13px] text-muted">
-            VERIFIED {retailer.lastVerified.replaceAll('-', '.')}
-          </span>
-        )}
-      </div>
-
-      <div className="mt-4 flex flex-wrap gap-2">
-        <a
-          href={directionsUrl(retailer)}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={(e) => {
-            e.stopPropagation();
-            track('directions_click', { retailer: retailer.slug, placement: 'card' });
-          }}
-          className="meta flex items-center gap-1.5 border border-hairline-strong px-3 py-2.5 text-paper transition-colors hover:border-acid hover:text-acid"
+      {distance && (
+        <p
+          className="display tabular pt-0.5 text-[26px] leading-[0.9] text-(--hi) sm:text-[34px]"
+          aria-label={`${distance} away`}
         >
-          <NavIcon size={13} />
-          DIRECTIONS
-        </a>
+          {distance}
+        </p>
+      )}
 
-        {menuHref && (
+      <div className="min-w-0">
+        <h3 className="display text-[clamp(1.75rem,7vw,2.375rem)] leading-[0.88]">
+          {retailer.name}
+        </h3>
+
+        <p className="meta soft mt-2">
+          {[retailer.neighborhood, retailer.borough ?? retailer.address.city]
+            .filter(Boolean)
+            .join(' · ')}
+        </p>
+
+        <p className="mt-3 text-[15px] leading-snug">
+          {retailer.address.street}, {retailer.address.city}, {retailer.address.state}{' '}
+          {retailer.address.zip}
+        </p>
+
+        {(retailer.featured || retailer.lastVerified) && (
+          <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+            {retailer.featured && <span className="plate">FLAGSHIP</span>}
+            {retailer.lastVerified && (
+              <span className="meta soft">
+                VERIFIED {retailer.lastVerified.replaceAll('-', '.')}
+              </span>
+            )}
+          </p>
+        )}
+
+        <div className="mt-4 flex flex-wrap items-center gap-2.5">
           <a
-            href={menuHref}
+            href={directionsUrl(retailer)}
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => {
               e.stopPropagation();
-              track('menu_click', { retailer: retailer.slug, placement: 'card' });
+              track('directions_click', { retailer: retailer.slug, placement: 'card' });
             }}
-            className="meta flex items-center gap-1.5 border border-hairline-strong px-3 py-2.5 text-paper transition-colors hover:border-acid hover:text-acid"
+            className="btn btn-sm"
           >
-            <BagIcon size={13} />
-            SHOP STORE
+            <NavIcon size={13} />
+            DIRECTIONS
           </a>
-        )}
 
-        {phone && (
-          <a
-            href={`tel:${retailer.phone}`}
+          {menuHref && (
+            <a
+              href={menuHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => {
+                e.stopPropagation();
+                track('menu_click', { retailer: retailer.slug, placement: 'card' });
+              }}
+              className="btn btn-ghost btn-sm"
+            >
+              <BagIcon size={13} />
+              SHOP STORE
+            </a>
+          )}
+
+          {phone && (
+            <a
+              href={`tel:${retailer.phone}`}
+              onClick={(e) => e.stopPropagation()}
+              className="btn btn-ghost btn-sm"
+            >
+              <PhoneIcon size={13} />
+              CALL
+            </a>
+          )}
+
+          <Link
+            href={`/stores/${retailer.slug}`}
             onClick={(e) => e.stopPropagation()}
-            className="meta flex items-center gap-1.5 border border-hairline-strong px-3 py-2.5 text-paper transition-colors hover:border-acid hover:text-acid"
+            className="meta soft flex min-h-11 items-center px-1 underline decoration-2 underline-offset-4"
           >
-            <PhoneIcon size={13} />
-            CALL
-          </a>
-        )}
-
-        <Link href={`/stores/${retailer.slug}`}
-          onClick={(e) => e.stopPropagation()}
-          className="meta flex items-center px-1 py-2.5 text-muted underline underline-offset-4 transition-colors hover:text-acid"
-        >
-          DETAILS
-        </Link>
+            DETAILS
+          </Link>
+        </div>
       </div>
     </article>
   );

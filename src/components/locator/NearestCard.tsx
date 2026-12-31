@@ -1,7 +1,6 @@
 'use client';
 
 import { BagIcon, NavIcon, PhoneIcon } from '@/components/brand/Icons';
-import { SlappzMark } from '@/components/brand/SlappzMark';
 import { directionsUrl, formatDistance, formatPhone } from '@/lib/geo';
 import { track } from '@/lib/analytics';
 import { useAttributedHref } from '@/lib/useAttributedHref';
@@ -12,8 +11,11 @@ import type { RetailerResult } from '@/lib/types';
  *
  * This card is the whole product: a customer arriving from Instagram should be able to read
  * the shop name, how far it is, and tap DIRECTIONS without scrolling or thinking. Everything
- * else on the page is secondary to it, and it is styled accordingly — the only element that
- * gets both the acid border and the violet block-extrude.
+ * else on the page is secondary to it, and it is styled accordingly: the one lemon field in
+ * the results, standing on the violet extrude, with the distance set as large as the name.
+ *
+ * It reads its colours from the field (FIELDS, globals.css). The mark that used to sit in
+ * the corner is gone — the wordmark is already in the header above it.
  */
 export function NearestCard({ retailer }: { retailer: RetailerResult }) {
   const phone = formatPhone(retailer.phone);
@@ -21,43 +23,42 @@ export function NearestCard({ retailer }: { retailer: RetailerResult }) {
 
   return (
     <section
-      className="block-shadow relative border border-acid bg-surface p-5 sm:p-7"
+      className="tone-lemon relative p-5 shadow-[8px_8px_0_0_var(--color-violet)] sm:p-8"
       aria-labelledby="nearest-name"
     >
-      <div className="flex items-start justify-between gap-3">
-        <p className="meta text-acid">NEAREST SLAPPZ</p>
-        <SlappzMark size={26} />
-      </div>
+      <p className="plate">NEAREST SLAPPZ</p>
 
-      <h2 id="nearest-name" className="display mt-3 text-[43px] text-paper sm:text-[60px]">
+      <h2
+        id="nearest-name"
+        className="display mt-4 text-[clamp(2.75rem,11.5vw,4.5rem)] leading-[0.82] text-balance"
+      >
         {retailer.name}
       </h2>
 
-      <p className="meta mt-2 text-muted">
+      <p className="meta soft mt-3">
         {[retailer.neighborhood, retailer.borough ?? retailer.address.city]
           .filter(Boolean)
           .join(' · ')}
       </p>
 
-      <p className="display mt-4 text-[34px] text-acid tabular sm:text-[43px]">
-        {formatDistance(retailer.distanceMiles)}{' '}
-        <span className="text-paper">AWAY</span>
+      <p className="display tabular mt-5 text-[clamp(2.5rem,10vw,3.75rem)] leading-[0.85]">
+        <span className="extrude">{formatDistance(retailer.distanceMiles)}</span> AWAY
       </p>
 
-      <p className="mt-3 text-[15px] leading-snug text-muted">
+      <p className="mt-4 text-[16px] leading-snug">
         {retailer.address.street}, {retailer.address.city}, {retailer.address.state}{' '}
         {retailer.address.zip}
       </p>
 
-      <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <a
           href={directionsUrl(retailer)}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => track('directions_click', { retailer: retailer.slug, placement: 'nearest' })}
-          className="display block-press block-shadow-sm flex h-13 items-center justify-center gap-2 bg-acid px-6 py-3.5 text-[17px] text-ink"
+          className="btn btn-lg"
         >
-          <NavIcon size={16} />
+          <NavIcon size={18} />
           GET DIRECTIONS
         </a>
 
@@ -67,7 +68,7 @@ export function NearestCard({ retailer }: { retailer: RetailerResult }) {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => track('menu_click', { retailer: retailer.slug, placement: 'nearest' })}
-            className="display flex items-center justify-center gap-2 border border-hairline-strong px-6 py-3.5 text-[17px] text-paper transition-colors hover:border-acid hover:text-acid"
+            className="btn btn-ghost sm:min-h-[4.25rem]!"
           >
             <BagIcon size={16} />
             SHOP STORE
@@ -75,17 +76,14 @@ export function NearestCard({ retailer }: { retailer: RetailerResult }) {
         )}
 
         {phone && (
-          <a
-            href={`tel:${retailer.phone}`}
-            className="display flex items-center justify-center gap-2 border border-hairline-strong px-6 py-3.5 text-[17px] text-paper transition-colors hover:border-acid hover:text-acid sm:hidden"
-          >
+          <a href={`tel:${retailer.phone}`} className="btn btn-ghost sm:hidden!">
             <PhoneIcon size={16} />
             CALL
           </a>
         )}
       </div>
 
-      <p className="mt-4 text-[14px] leading-relaxed text-muted">
+      <p className="soft mt-5 text-[14px] leading-relaxed">
         Stock changes. Call ahead or check the store menu to confirm SLAPPZ is on the shelf
         today.
       </p>
