@@ -25,6 +25,28 @@
   --color-muted: #a6a6b0;
   --color-paper: #ffffff;
 
+  /* EDITION PALETTE — RUN 02
+     ------------------------
+     `--color-edition` is SAMPLED FROM THE PACK, not chosen. The strain-type tab running down
+     the Run 02 label plate averages rgb(242,235,103) across its three dominant buckets; that
+     is this value. The brief asks for "one accent sampled from the actual Run 02 packaging"
+     and this is literally it.
+
+     It is NOT a replacement for acid. Acid stays the brand's action colour — buttons, the
+     locator CTA, the logo's own green. Lemon is the EDITORIAL voice: edition numbers, rules,
+     captions, cover lines. Keeping them to separate jobs is what stops the page reading as
+     two greens fighting.
+
+     Same hard rule as acid (CLAUDE.md § ACCESSIBILITY): dark text on a lemon fill, or lemon
+     text on black (17.6:1). Never lemon on white — it is 1.2:1 and effectively invisible.
+
+     `--color-pulp` is the Evolution spread's ground. Warm off-white rather than --color-paper
+     so the inversion reads as a different stock, the way a magazine's interior pages are not
+     the same white as a coated cover. */
+  --color-edition: #f2eb67;
+  --color-pulp: #f4f1e8;
+  --color-pulp-ink: #121212;
+
   /* Type */
   --font-display: var(--font-archivo), 'Arial Black', system-ui, sans-serif;
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
@@ -579,4 +601,78 @@ body {
     opacity: 1;
     transform: none;
   }
+}
+
+/* =========================================================================
+   EDITION — RUN 02
+   Cover, spreads and the signature transition. See src/components/run02/.
+   ========================================================================= */
+
+/* The cover's primary action. A corner cut off the chip, taken from the category chip
+   printed on the pack itself, so the button shape is the brand's rather than a default
+   pill. `@utility` and not a plain class, because it needs to take variants. */
+@utility chip-cut {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.7em), calc(100% - 0.7em) 100%, 0 100%);
+}
+
+/* -------------------------------------------------------------------------
+   THE SIGNATURE TRANSITION
+
+   The brief asks for ONE signature move: as the cover scrolls away, the monumental edition
+   numeral aligns with the small edition number on the next spread.
+
+   It is done with a scroll-driven animation rather than JavaScript — `animation-timeline`
+   needs no listener, no rAF and no hydration, which is the only way a decorative scroll
+   effect belongs on the screen the five-second bar is measured against.
+
+   HOW IT DEGRADES, which matters more than how it runs: where `animation-timeline` is
+   unsupported the declaration is dropped and the keyframes never attach, so the numeral is
+   simply a large numeral that scrolls away normally. Nothing is positioned by the animation
+   — the numeral's resting state is its correct state — so there is no broken intermediate.
+   That is why the `from` keyframe is the identity transform and not an offset.
+
+   `prefers-reduced-motion` turns it off explicitly below, because a scroll-driven transform
+   is still motion even though the user drives it.
+   ------------------------------------------------------------------------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cover-numeral {
+      animation: slappz-numeral-exit linear both;
+      animation-timeline: view();
+      /* Starts when the numeral's top reaches the top of the viewport and finishes as it
+         leaves — i.e. exactly while the cover is being scrolled away. */
+      animation-range: exit-crossing 0% exit-crossing 100%;
+      transform-origin: left top;
+      will-change: transform, opacity;
+    }
+  }
+}
+
+@keyframes slappz-numeral-exit {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    /* Lands at roughly the size and left offset the spread's edition marker occupies, so the
+       eye carries one numeral from the cover into the spread rather than seeing two. */
+    transform: scale(0.14) translateY(14%);
+    opacity: 0.85;
+  }
+}
+
+/* The Evolution spread's ground. A warm stock, not the cover's black — the inversion IS the
+   magazine metaphor, and it is the one place on the site that is not dark. Scoped so the
+   inverted colours cannot leak into anything else. */
+.spread-pulp {
+  background: var(--color-pulp);
+  color: var(--color-pulp-ink);
+}
+
+/* Lemon is unreadable on the pulp stock (1.2:1). On this spread the editorial accent becomes
+   a FILL with dark ink on it, never a text colour — same rule acid already follows on white.
+   CLAUDE.md § ACCESSIBILITY. */
+.spread-pulp .edition-tag {
+  background: var(--color-edition);
+  color: var(--color-pulp-ink);
 }

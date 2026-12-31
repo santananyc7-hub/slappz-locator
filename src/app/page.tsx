@@ -4,8 +4,10 @@ import { Header } from '@/components/site/Header';
 import { Marquee } from '@/components/site/Marquee';
 import { Footer } from '@/components/site/Footer';
 import { LocatorRoot } from '@/components/locator/LocatorRoot';
-import { Section } from '@/components/home/Section';
-import { ProductCard } from '@/components/home/ProductCard';
+import { Cover } from '@/components/run02/Cover';
+import { Evolution } from '@/components/run02/Evolution';
+import { Collection } from '@/components/run02/Collection';
+import { Archive } from '@/components/run02/Archive';
 import { WhereSlappzHits } from '@/components/home/WhereSlappzHits';
 import { SlappzNearYou } from '@/components/home/SlappzNearYou';
 import { ThisIsSlappz } from '@/components/home/ThisIsSlappz';
@@ -16,7 +18,8 @@ import { CarrySlappz } from '@/components/home/CarrySlappz';
 import { geocode } from '@/lib/geocode';
 import { devSceneOverride, getScene } from '@/lib/scene';
 import { listActive, nearest } from '@/lib/repository/retailers';
-import { products } from '@/data/products';
+import { productBySlug } from '@/data/products';
+import { editions, currentEdition } from '@/data/editions';
 import { JsonLd } from '@/components/site/JsonLd';
 import { brandLd, organizationLd, faqLd, storeListLd } from '@/lib/seo';
 import type { GeocodeResult, RetailerResult } from '@/lib/types';
@@ -53,6 +56,16 @@ export default async function Page({
   const scene = devSceneOverride(params) ?? (await getScene());
   const raw = params.q ?? params.zip;
   const query = (Array.isArray(raw) ? raw[0] : raw)?.trim() ?? '';
+
+  // The current edition's packs, resolved through the catalog so the collection can never
+  // show a SKU the range does not have. Order follows editions.ts, not products.ts.
+  const editionPacks = currentEdition.productSlugs
+    .map((s) => productBySlug.get(s))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+  // Deep link into a specific pack. Read on the SERVER so a shared ?pack= link renders that
+  // pack in the first HTML rather than flashing the first one and correcting after hydration.
+  const rawPack = params.pack;
+  const activePack = (Array.isArray(rawPack) ? rawPack[0] : rawPack)?.trim();
 
   const allRetailers = await listActive();
 
@@ -96,8 +109,29 @@ export default async function Page({
       <Marquee />
 
       <main>
-        {/* 1 — FIND IT */}
+        {/* THE ISSUE — cover, spread, feature well.
+
+            The homepage is the cover of the current edition. Section order follows the
+            brief's reading order: recognise the brand, see what Run 02 is, explore it.
+            Locations stays one tap away via the cover's FIND A STORE and the nav, and the
+            locator itself sits below with every behaviour intact. */}
+        <Cover edition={currentEdition} packs={editionPacks} />
+
+        <Evolution edition={currentEdition} packs={editionPacks} />
+
+        <Collection edition={currentEdition} packs={editionPacks} initialSlug={activePack} />
+
+        {/* NEW YORK — real photographs, nothing generated. */}
+        <InTheWild />
+
+        {/* THE ARCHIVE — reads straight from editions.ts; RUN 03 is one object there. */}
+        <Archive editions={editions} productBySlug={productBySlug} />
+
+        {/* LOCATIONS. Same component as the old hero and therefore the same behaviour —
+            SSR'd results, opt-in geolocation, distance sort, directions, live region,
+            analytics. Only the chrome differs; see LocatorRoot's `variant`. */}
         <LocatorRoot
+          variant="section"
           scene={scene}
           allRetailers={allRetailers}
           initialQuery={query}
@@ -107,20 +141,6 @@ export default async function Page({
           initialStatus={initialStatus}
         />
 
-        {/* 2 — SEE IT */}
-        <Section
-          kicker="PRODUCTS"
-          title="THE LINEUP"
-          lead="Four flavors, one gram each. Pick yours, then find who has it."
-          cta={{ label: 'VIEW ALL', href: '/products' }}
-        >
-          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-            {products.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        </Section>
-
         {/* 3 — SEE WHERE IT'S AVAILABLE */}
         <WhereSlappzHits retailers={allRetailers} />
 
@@ -129,9 +149,6 @@ export default async function Page({
 
         {/* 5 — UNDERSTAND THE BRAND */}
         <ThisIsSlappz />
-
-        {/* 6 — SEE THE CULTURE */}
-        <InTheWild />
 
         {/* 6b — WEAR IT. PULLED ON SLAPPZ'S INSTRUCTION, 2026-09-25, until there is real
             inventory to sell. The section rendered garments that are not currently stocked,

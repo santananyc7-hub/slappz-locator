@@ -23,8 +23,9 @@ export const NAV: NavItem[] = [
   // separate route would be a second copy of the most important screen on the site.
   // /find still exists as a redirect for QR codes and packaging — see next.config.ts.
   { label: 'FIND SLAPPZ', href: '/#locator' },
-  { label: 'PRODUCTS', href: '/products' },
+  { label: 'COLLECTION', href: '/#collection' },
   { label: 'LOCATIONS', href: '/where-to-buy-slappz' },
   { label: 'ABOUT', href: '/about' },
+  { label: 'ARCHIVE', href: '/#archive' },
   { label: 'CARRY SLAPPZ', href: '/wholesale', emphasis: true },
 ];

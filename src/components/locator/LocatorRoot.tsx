@@ -51,7 +51,21 @@ export function LocatorRoot({
   initialStatus = 'idle',
   initialClosest = null,
   scene = DEFAULT_SCENE,
+  variant = 'hero',
 }: {
+  /**
+   * How the locator presents itself. BEHAVIOUR IS IDENTICAL in both — same SSR'd results,
+   * same geolocation rules, same live region, same analytics. Only the chrome above the
+   * search box changes, which is the whole point: there is one locator on this site, not
+   * two implementations that can drift apart.
+   *
+   *   'hero'    the full-bleed opening screen: live scene, weather, FIND + the mark as h1.
+   *   'section' a plain heading and the search box, for a page whose first screen is
+   *             something else. The scene and the h1 lockup are skipped — a second
+   *             full-bleed photograph and a second wordmark would compete with the cover
+   *             that already opened the page.
+   */
+  variant?: 'hero' | 'section';
   /** Every active retailer, rendered before any search so the page answers the question on arrival. */
   allRetailers: Retailer[];
   /**
@@ -238,7 +252,11 @@ export function LocatorRoot({
       {/* ---------------------------------------------------------------- HERO */}
       <section
         id="locator-hero"
-        className="grain isolate overflow-hidden border-b border-hairline px-4 pt-9 pb-8 sm:px-6 sm:pt-14 sm:pb-11 lg:pt-12 lg:pb-10"
+        className={
+          variant === 'hero'
+            ? 'grain isolate overflow-hidden border-b border-hairline px-4 pt-9 pb-8 sm:px-6 sm:pt-14 sm:pb-11 lg:pt-12 lg:pb-10'
+            : 'isolate overflow-hidden border-b border-hairline bg-surface px-4 pt-14 pb-8 sm:px-6 lg:pt-16'
+        }
       >
         {/* Generated atmosphere, NOT a photograph of anywhere real — an outer-borough
             street under an elevated line, wet asphalt throwing acid-green and violet light,
@@ -254,6 +272,7 @@ export function LocatorRoot({
             scrim below can be far lighter than the one the cab photograph needed: the
             headline sits on darkness the image itself provides rather than on a gradient
             painted over the top of it. */}
+        {variant === 'hero' && (
         <div className="absolute inset-0 -z-10">
           {/* ART DIRECTION, not just a resize. The hero box runs from 0.62 on a phone to 3.9
               on a wide monitor. A single landscape frame cover-cropped into a portrait box
@@ -336,6 +355,7 @@ export function LocatorRoot({
             }}
           />
         </div>
+        )}
 
         <div className="mx-auto max-w-[1400px]">
           {/* "SLAPPZ" is the REAL logo artwork, not type. Setting the brand name in a web
@@ -358,8 +378,17 @@ export function LocatorRoot({
               hero is a leaf or a wisp of smoke, and § BRAND RULE bans both outright — along
               with Rasta palettes and neon-green-on-black dispensary templates. The honest
               signals available to this brand are the words and the product itself. */}
-          <p className="meta on-image rise mb-3 text-acid">NEW YORK · 1G PRE-ROLLS</p>
+          <p className={`meta rise mb-3 text-acid ${variant === 'hero' ? 'on-image' : ''}`}>
+            NEW YORK · 1G PRE-ROLLS
+          </p>
 
+          {/* In 'section' the page already has an h1 (the cover), so this steps down to h2
+              and drops the mark — the wordmark is in the masthead and on the cover, and a
+              third is repetition rather than branding. The accessible name still carries
+              both words, so the section is announced as "Find SLAPPZ" either way. */}
+          {variant === 'section' ? (
+            <h2 className="display rise text-[clamp(2rem,5vw,3.75rem)] text-paper">Find SLAPPZ</h2>
+          ) : (
           <h1 className="rise">
             {/* Desktop is the LARGEST step, not a step down. This used to read
                 70 / 98 / 88 — the headline shrank going from tablet to desktop while the
@@ -371,6 +400,7 @@ export function LocatorRoot({
             </span>
             <SlappzWordmark size="hero" alt="SLAPPZ" className="mt-2 sm:mt-3" />
           </h1>
+          )}
 
           {/* Sentence case, not `meta`. SLAPPZ_DIGITAL_SYSTEM.md § 4 puts supporting lines
               in letterspaced small caps, and that is right for a SHORT label — "THE BRAND

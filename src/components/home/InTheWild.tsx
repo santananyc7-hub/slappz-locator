@@ -38,13 +38,17 @@ import { track } from '@/lib/analytics';
 const TILES = [
   {
     src: '/brand/slappz/lifestyle/slappz-midtown-night.webp',
-    alt: 'A SLAPPZ 1g Bubba Kush pre-roll tube held up over a packed night-time street, a floodlit tower behind it.',
+    // Strain names are deliberately OUT of these alt strings. The tube in each frame is a
+    // Run 01 SKU that SLAPPZ delisted on 2026-12-29 (see products.ts); naming it on a live
+    // retail page reads as a claim that it is still for sale. The rest of each caption still
+    // states only what is legible in the photograph.
+    alt: 'A SLAPPZ 1g pre-roll tube held up over a packed night-time street, a floodlit tower behind it.',
     place: 'MIDTOWN',
     line: 'Born and raised in New York City',
   },
   {
     src: '/brand/slappz/lifestyle/slappz-penn-station.webp',
-    alt: 'A SLAPPZ 1g Perm Marker pre-roll tube held up in front of the 34 Street–Penn Station A, C, E subway entrance.',
+    alt: 'A SLAPPZ 1g pre-roll tube held up in front of the 34 Street–Penn Station A, C, E subway entrance.',
     place: '34 ST · PENN STATION',
     line: 'Support local',
   },

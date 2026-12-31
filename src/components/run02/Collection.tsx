@@ -1,0 +1,273 @@
+'use client';
+
+import Image from 'next/image';
+import Link from 'next/link';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
+
+import type { Edition, Product } from '@/lib/types';
+
+/**
+ * THE COLLECTION
+ *
+ * One pack at a time, large, with the edition's other packs switchable by name, arrow,
+ * keyboard or swipe. The feature well of the issue.
+ *
+ * ARIA: this is a TABLIST, not a carousel widget. "Switch by name" is literally what tabs
+ * are, and the pattern gives correct semantics and expected keyboard behaviour without
+ * inventing anything — Left/Right/Home/End move between packs, and the panel is labelled by
+ * the active tab. A bespoke carousel role would have to re-announce all of that badly.
+ *
+ * URL: the active pack is written to `?pack=<slug>` with `replaceState`, so a pack is
+ * linkable and the back button is not filled with one entry per arrow press. It is read back
+ * on mount, which makes a shared link land on the right pack. `replaceState` rather than the
+ * Next router because this changes nothing on the server and a router push would re-render
+ * the whole page to move a photograph.
+ *
+ * IMAGERY: the four deck renders put the tube at identical coordinates in every frame, so a
+ * cross-fade between them holds the pack perfectly still and only the label changes. That is
+ * why this is a fade and not a slide — a slide would throw away the one property the source
+ * assets happen to have.
+ *
+ * SPECIFICATIONS are whatever is printed on the pack and nothing else — format and strain
+ * type. No potency, no effects, no terpenes. See products.ts for why that is a compliance
+ * boundary and not an oversight.
+ */
+export function Collection({
+  edition,
+  packs,
+  initialSlug,
+}: {
+  edition: Edition;
+  packs: Product[];
+  /**
+   * `?pack=` as the SERVER saw it. Resolved there rather than read from `window` in an
+   * effect, for two reasons: a shared link renders the right pack in the first HTML instead
+   * of flashing the first one, and setting state from an effect is what
+   * `react-hooks/set-state-in-effect` exists to stop.
+   */
+  initialSlug?: string;
+}) {
+  const [active, setActive] = useState(() => {
+    const i = packs.findIndex((p) => p.slug === initialSlug);
+    return i >= 0 ? i : 0;
+  });
+  const baseId = useId();
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  // Set once the user has actually chosen a pack, so the first paint does not rewrite the URL
+  // of someone who merely scrolled past the section.
+  const touched = useRef(false);
+
+  /* Deep link out. */
+  useEffect(() => {
+    if (!touched.current) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set('pack', packs[active].slug);
+    window.history.replaceState(null, '', url);
+  }, [active, packs]);
+
+  const go = useCallback(
+    (next: number, focus = false) => {
+      touched.current = true;
+      const i = (next + packs.length) % packs.length;
+      setActive(i);
+      if (focus) tabRefs.current[i]?.focus();
+    },
+    [packs.length],
+  );
+
+  const onTabKeyDown = (e: React.KeyboardEvent) => {
+    const map: Record<string, number | undefined> = {
+      ArrowRight: active + 1,
+      ArrowLeft: active - 1,
+      Home: 0,
+      End: packs.length - 1,
+    };
+    const next = map[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    go(next, true);
+  };
+
+  /* Swipe. Pointer events cover touch and pen; a 40px threshold is past the accidental-drag
+     range but well inside a deliberate flick. Horizontal intent only, so a vertical scroll
+     that wanders sideways never changes the pack. */
+  const down = useRef<{ x: number; y: number } | null>(null);
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (e.pointerType === 'mouse') return;
+    down.current = { x: e.clientX, y: e.clientY };
+  };
+  const onPointerUp = (e: React.PointerEvent) => {
+    if (!down.current) return;
+    const dx = e.clientX - down.current.x;
+    const dy = e.clientY - down.current.y;
+    down.current = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy)) return;
+    go(dx < 0 ? active + 1 : active - 1);
+  };
+
+  const current = packs[active];
+
+  return (
+    <section id="collection" aria-labelledby={`${baseId}-h`} className="border-b border-hairline bg-ink">
+      <div className="mx-auto max-w-[1600px] px-5 py-16 sm:px-8 lg:py-24">
+        <header className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-5 lg:mb-14">
+          <h2 id={`${baseId}-h`} className="display text-[clamp(2rem,5vw,3.75rem)] text-paper">
+            The Collection
+          </h2>
+          <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-edition">
+            {edition.title} · {String(packs.length).padStart(2, '0')} flavors
+          </span>
+        </header>
+
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-16">
+          {/* ------------------------------------------------------------ PACK */}
+          {/* Height-first, same reason as the cover: a 0.31-aspect tube constrained by width
+              is taller than the viewport. The fixed height also means the four packs occupy
+              exactly the same box, which is what lets them cross-fade without a reflow. */}
+          <div
+            className="relative mx-auto flex h-[clamp(300px,46vh,420px)] w-full justify-center touch-pan-y lg:h-[clamp(460px,70vh,720px)]"
+            onPointerDown={onPointerDown}
+            onPointerUp={onPointerUp}
+          >
+            {packs.map((p, i) => (
+              <Image
+                key={p.slug}
+                src={`/brand/slappz/product/run02/${p.slug}-pack.webp`}
+                alt={i === active ? `SLAPPZ ${p.name}, ${p.format} pre-roll` : ''}
+                width={410}
+                height={1340}
+                sizes="(min-width: 1024px) 230px, 140px"
+                aria-hidden={i !== active}
+                className={[
+                  'h-full w-auto transition-opacity duration-500 ease-slappz motion-reduce:transition-none',
+                  // All four are absolutely placed inside a fixed-height flex box, so none of
+                  // them carries the layout and swapping cannot shift anything.
+                  'absolute inset-y-0',
+                  i === active ? 'opacity-100' : 'opacity-0',
+                ].join(' ')}
+              />
+            ))}
+          </div>
+
+          {/* ------------------------------------------------------------ DETAIL */}
+          <div>
+            {/* Counter. Tabular figures so 01/04 and 04/04 occupy the same width and the
+                counter does not twitch as you move through the range. */}
+            <p className="mb-5 font-mono text-sm tracking-[0.2em] text-muted tabular-nums">
+              <span className="text-edition">{String(active + 1).padStart(2, '0')}</span>
+              <span className="mx-1.5 text-hairline-strong">/</span>
+              {String(packs.length).padStart(2, '0')}
+            </p>
+
+            <h3 className="display text-[clamp(2.25rem,6vw,4.5rem)] text-paper">{current.name}</h3>
+
+            <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4 border-y border-hairline py-5">
+              <div>
+                <dt className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted">Format</dt>
+                <dd className="mt-1 text-lg font-semibold text-paper">{current.format}</dd>
+              </div>
+              {current.strainType && (
+                <div>
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted">Strain</dt>
+                  <dd className="mt-1 text-lg font-semibold text-paper">{current.strainType}</dd>
+                </div>
+              )}
+              <div>
+                <dt className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted">Edition</dt>
+                <dd className="mt-1 text-lg font-semibold text-paper">{edition.title}</dd>
+              </div>
+            </dl>
+
+            {current.tagline && (
+              <p className="mt-5 max-w-[44ch] text-lg leading-relaxed text-paper/85">{current.tagline}</p>
+            )}
+
+            <div className="mt-8">
+              {current.soldOut ? (
+                // Sold out is a BRAND statement, so it does not send anyone to the locator to
+                // hunt for something SLAPPZ has said is not in distribution.
+                <p className="inline-flex items-center gap-2 border border-hairline-strong px-5 py-3 font-mono text-xs uppercase tracking-[0.2em] text-muted">
+                  <span aria-hidden="true">●</span> Sold out
+                </p>
+              ) : (
+                <Link
+                  href="#locator"
+                  className="chip-cut inline-flex items-center gap-2 bg-acid px-7 py-4 text-sm font-extrabold uppercase tracking-[0.1em] text-ink transition-transform duration-200 ease-slappz hover:-translate-y-0.5 focus-visible:-translate-y-0.5"
+                >
+                  Find {current.name}
+                  <span aria-hidden="true">→</span>
+                </Link>
+              )}
+            </div>
+
+            {/* ------------------------------------------------------- SWITCHER */}
+            <div className="mt-10 flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => go(active - 1)}
+                aria-label="Previous flavor"
+                className="flex h-11 w-11 shrink-0 items-center justify-center border border-hairline-strong text-paper transition-colors hover:border-edition hover:text-edition"
+              >
+                <span aria-hidden="true">←</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => go(active + 1)}
+                aria-label="Next flavor"
+                className="flex h-11 w-11 shrink-0 items-center justify-center border border-hairline-strong text-paper transition-colors hover:border-edition hover:text-edition"
+              >
+                <span aria-hidden="true">→</span>
+              </button>
+
+              <div
+                role="tablist"
+                aria-label={`${edition.title} flavors`}
+                onKeyDown={onTabKeyDown}
+                className="ml-2 flex flex-wrap gap-x-5 gap-y-2"
+              >
+                {packs.map((p, i) => (
+                  <button
+                    key={p.slug}
+                    ref={(el) => {
+                      tabRefs.current[i] = el;
+                    }}
+                    role="tab"
+                    type="button"
+                    id={`${baseId}-tab-${i}`}
+                    aria-selected={i === active}
+                    aria-controls={`${baseId}-panel`}
+                    // Roving tabindex: one stop for the whole list, then arrows inside it.
+                    tabIndex={i === active ? 0 : -1}
+                    onClick={() => go(i)}
+                    className={[
+                      'font-mono text-xs uppercase tracking-[0.16em] transition-colors',
+                      i === active
+                        ? 'text-edition underline decoration-2 underline-offset-[6px]'
+                        : 'text-muted hover:text-paper',
+                    ].join(' ')}
+                  >
+                    {p.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* The panel the tabs control. The pack image and detail above are its content;
+                this wrapper exists so `aria-controls` points at something real and changes
+                are announced once rather than per element. */}
+            <div
+              id={`${baseId}-panel`}
+              role="tabpanel"
+              aria-live="polite"
+              aria-labelledby={`${baseId}-tab-${active}`}
+              className="sr-only"
+            >
+              {current.name}, {current.format}
+              {current.strainType ? `, ${current.strainType}` : ''}. {active + 1} of {packs.length}.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

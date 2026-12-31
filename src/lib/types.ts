@@ -141,3 +141,26 @@ export type DemandAggregate = {
   requests: number;
   lastSeen: string;
 };
+
+/**
+ * A production run, presented as an issue of a magazine.
+ *
+ * The archive is built from these rather than from a product filter, so a new run is one
+ * object in `src/data/editions.ts` and nothing else. See that file for why `productSlugs`
+ * may legitimately be empty — an edition whose SKUs are not cleared for display is still a
+ * real edition, and must not be back-filled from retired artwork.
+ */
+export type Edition = {
+  id: string;
+  /** Zero-padded, as it is set on the page: '01', '02'. */
+  number: string;
+  title: string;
+  status: 'current' | 'archive';
+  /** Approved copy only. Absent when nothing has been approved. */
+  standfirst?: string;
+  /** Slugs into `products`. Empty means "not cleared for display", never "none existed". */
+  productSlugs: string[];
+  /** Internal note for the team. NEVER rendered — see the brief's rule on placeholders. */
+  note?: string;
+  keyVisual?: { src: string; alt: string; caption?: string };
+};
