@@ -126,7 +126,14 @@ export default async function Page({
           entries={record}
         />
 
-        <Collection edition={currentEdition} packs={editionPacks} initialSlug={activePack} />
+        {/* `key`: the cover's tubes link here with ?pack=. That is a soft navigation, so
+            without a key the component would keep its old state and ignore the new slug. */}
+        <Collection
+          key={activePack ?? 'default'}
+          edition={currentEdition}
+          packs={editionPacks}
+          initialSlug={activePack}
+        />
 
         {/* LOCATIONS. Same component as the old hero and therefore the same behaviour —
             SSR'd results, opt-in geolocation, distance sort, directions, live region,

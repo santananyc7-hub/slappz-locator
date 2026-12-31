@@ -1,7 +1,6 @@
 import { SCENE_FRAMES, type Scene } from '@/lib/scene';
 
 import { HeroNeon } from './HeroNeon';
-import { HeroParallax } from './HeroParallax';
 import { HeroVideo } from './HeroVideo';
 import { HeroWeather } from './HeroWeather';
 
@@ -41,10 +40,9 @@ export function HeroScene({ scene }: { scene: Scene }) {
           fetches exactly one. That costs next/image's automatic srcset, which is a fair
           trade when there are only two hand-cut sources to begin with.
 
-          Pointer parallax wraps the ART ONLY — frame, loop, neon. Deliberately NOT the
-          scrim or the type: drifting the scrim would slide the measured contrast ramp off
-          the words it was tuned for. On touch it attaches nothing. */}
-      <HeroParallax>
+          The frame does NOT follow the pointer. It did for a while (HeroParallax);
+          SLAPPZ asked for it to stop on 2026-12-30. Do not add it back. */}
+      <div className="absolute inset-0">
         <picture>
           <source media="(min-width: 640px)" srcSet={SCENE_FRAMES[scene.phase].wide} />
           <img
@@ -68,7 +66,7 @@ export function HeroScene({ scene }: { scene: Scene }) {
             motion the mobile hero has, since the loop is desktop-only. Sits over the loop
             so the night frame flickers too. */}
         <HeroNeon />
-      </HeroParallax>
+      </div>
 
       {/* Live weather, over the frame and under the caller's scrim, so the scrim keeps the
           type legible whatever the sky is doing. */}

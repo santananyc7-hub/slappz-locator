@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Archivo, Inter } from 'next/font/google';
 
 import { AgeGate } from '@/components/site/AgeGate';
+import { SmokeCursor } from '@/components/site/SmokeCursor';
 import { SITE_URL } from '@/lib/site';
 import './globals.css';
 
@@ -107,6 +108,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div id="site-root">{children}</div>
 
         <AgeGate />
+        <SmokeCursor />
       </body>
     </html>
   );

@@ -188,6 +188,34 @@ body {
   }
 }
 
+/* The hover state travels the other way: the block lifts and the extrude lengthens. Pair
+   it with `block-shadow block-press`, so one control has rest, hover and pressed states
+   that all move along the same diagonal. Pointer devices only; a finger gets the press. */
+@utility block-lift {
+  @media (hover: hover) {
+    &:hover:not(:active) {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 0 var(--color-violet);
+    }
+  }
+}
+
+/* The arrow inside a button or link steps forward when its control is hovered or focused.
+   Put `group` on the control. */
+@utility arrow-step {
+  display: inline-block;
+  transition: transform 180ms var(--ease-slappz);
+
+  :where(.group):hover &,
+  :where(.group):focus-visible & {
+    transform: translateX(5px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
 /* =========================================================================
    TEXTURE
    A faint monochrome grain over black, so large dark fields read as printed
@@ -678,95 +706,107 @@ body {
 }
 
 /* ==========================================================================
-   PACK ORBIT — the RUN 02 tubes circling in CSS 3D. See PackOrbit.tsx.
+   THE SHELF — the cover's tubes landing on the search bar. See Cover.tsx.
 
-   Three animations share one duration so they cannot drift apart:
-
-     slappz-orbit          the ring turns
-     slappz-orbit-counter  each tube turns back by the same angle, so it keeps
-                           facing the camera instead of swinging edge-on
-     slappz-orbit-depth    each tube dims as it passes behind
-
-   The depth delay is negative and derived from the tube's index: tube i is at
-   the front at t = i*T/n, so starting its cycle (i - n)*T/n in the past puts
-   its brightest keyframe exactly there.
-
-   Everything that moves is inside prefers-reduced-motion: no-preference. With
-   motion off the ring is still a composed pose — `--dim` supplies the falloff
-   the animation would otherwise provide.
+   Each tube drops in, squashes a touch as it lands, settles, and then never
+   moves again. `--i` staggers them left to right; `--tilt` alternates so they
+   do not fall like a row of identical objects. The hover lift lives on the
+   LINK, not the image, because an animation that fills forwards would
+   otherwise pin the image's transform and swallow the hover.
    ========================================================================== */
-.pack-orbit {
-  --orbit-r: 74px;
-  --orbit-t: 20s;
-  perspective: 600px;
-  perspective-origin: 50% 45%;
+.pack-stand::after {
+  /* Contact shadow: the reason the tubes read as standing on the bar. */
+  content: '';
+  position: absolute;
+  left: -18%;
+  right: -18%;
+  bottom: -5px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgb(0 0 0 / 0.85), transparent 72%);
+  z-index: -1;
 }
-@media (min-width: 1024px) {
-  .pack-orbit {
-    --orbit-r: 104px;
+.pack-land {
+  transform-origin: 50% 100%;
+}
+.pack-stand-link {
+  transition: transform 220ms var(--ease-slappz);
+}
+.pack-tag {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translate(-50%, 6px);
+  white-space: nowrap;
+  padding: 4px 8px;
+  background: var(--color-edition);
+  color: var(--color-ink);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+@media (hover: hover) {
+  .pack-stand-link:hover {
+    transform: translateY(-10px);
+  }
+  .pack-stand-link:hover .pack-tag {
+    opacity: 1;
+    transform: translate(-50%, 0);
   }
 }
-.pack-orbit-ring {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-}
-.pack-orbit-item {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  justify-content: center;
-  transform-style: preserve-3d;
-  transform: rotateY(var(--a)) translateZ(var(--orbit-r));
-}
-.pack-orbit-face {
-  height: 100%;
-  transform: rotateY(calc(var(--a) * -1));
-}
-.pack-orbit-face img {
-  filter: brightness(var(--dim));
+.pack-stand-link:focus-visible .pack-tag {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .pack-orbit-ring {
-    animation: slappz-orbit var(--orbit-t) linear infinite;
+  .pack-land {
+    animation: slappz-land 860ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
+    animation-delay: calc(420ms + var(--i) * 150ms);
   }
-  .pack-orbit-face {
-    animation: slappz-orbit-counter var(--orbit-t) linear infinite;
-  }
-  .pack-orbit-face img {
-    /* easeInOutSine between the keyframes traces the same cosine as `--dim`. */
-    animation: slappz-orbit-depth var(--orbit-t) cubic-bezier(0.37, 0, 0.63, 1) infinite;
-    animation-delay: calc((var(--i) - var(--n)) * var(--orbit-t) / var(--n));
-  }
-  /* Hold still under the cursor — lets someone actually look at a pack. */
-  .pack-orbit:hover .pack-orbit-ring,
-  .pack-orbit:hover .pack-orbit-face,
-  .pack-orbit:hover .pack-orbit-face img {
-    animation-play-state: paused;
+  .cover-line {
+    animation: slappz-line 720ms var(--ease-slappz) both;
+    animation-delay: var(--d, 0ms);
   }
 }
-
-@keyframes slappz-orbit {
-  to {
-    transform: rotateY(-360deg);
+@media (prefers-reduced-motion: reduce) {
+  .pack-stand-link,
+  .pack-tag {
+    transition: none;
   }
 }
-@keyframes slappz-orbit-counter {
-  from {
-    transform: rotateY(calc(var(--a) * -1));
+@keyframes slappz-land {
+  0% {
+    opacity: 0;
+    transform: translateY(-135%) rotate(var(--tilt));
   }
-  to {
-    transform: rotateY(calc(var(--a) * -1 + 360deg));
+  12% {
+    opacity: 1;
   }
-}
-@keyframes slappz-orbit-depth {
-  0%,
+  56% {
+    transform: translateY(0) rotate(0deg) scale(1.06, 0.93);
+  }
+  74% {
+    transform: translateY(-4%) scale(0.985, 1.02);
+  }
   100% {
-    filter: brightness(1);
+    opacity: 1;
+    transform: none;
   }
-  50% {
-    filter: brightness(0.42);
+}
+@keyframes slappz-line {
+  from {
+    transform: translateY(108%);
+  }
+  to {
+    transform: none;
   }
 }
 
@@ -866,4 +906,26 @@ body {
     opacity: 1;
     transform: none;
   }
+}
+
+/* ==========================================================================
+   THE POINTER — see SmokeCursor.tsx for why this exists and what it must not
+   become. The attribute is only ever set for a mouse with motion allowed.
+   Anything that sets its own cursor (links, buttons, inputs, the map) keeps it.
+   ========================================================================== */
+html[data-preroll-cursor] {
+  cursor:
+    url('/brand/slappz/ui/cursor-preroll.svg') 3 3,
+    auto;
+}
+.smoke-puff {
+  position: fixed;
+  z-index: 90;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.18) 55%, transparent 72%);
+  filter: blur(2.5px);
+  will-change: transform, opacity;
 }

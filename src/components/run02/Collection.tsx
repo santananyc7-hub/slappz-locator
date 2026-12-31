@@ -220,10 +220,12 @@ export function Collection({
                   </p>
                   <Link
                     href="#locator"
-                    className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold uppercase tracking-[0.1em] text-paper underline decoration-acid decoration-2 underline-offset-[6px] transition-colors hover:text-acid"
+                    className="group block-shadow block-press block-lift inline-flex min-h-12 items-center gap-2 bg-acid px-6 text-sm font-extrabold uppercase tracking-[0.1em] text-ink"
                   >
                     Shops that carry SLAPPZ
-                    <span aria-hidden="true">→</span>
+                    <span aria-hidden="true" className="arrow-step">
+                      →
+                    </span>
                   </Link>
                 </div>
               ) : (
@@ -238,12 +240,12 @@ export function Collection({
             </div>
 
             {/* ------------------------------------------------------- SWITCHER */}
-            <div className="mt-10 flex items-center gap-3">
+            <div className="mt-10 flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={() => go(active - 1)}
                 aria-label="Previous flavor"
-                className="flex h-11 w-11 shrink-0 items-center justify-center border border-hairline-strong text-paper transition-colors hover:border-edition hover:text-edition"
+                className="flex h-11 w-11 shrink-0 items-center justify-center border border-hairline-strong text-paper transition-[color,border-color,transform] duration-100 hover:border-edition hover:text-edition active:translate-y-0.5 active:bg-edition active:text-ink"
               >
                 <span aria-hidden="true">←</span>
               </button>
@@ -251,7 +253,7 @@ export function Collection({
                 type="button"
                 onClick={() => go(active + 1)}
                 aria-label="Next flavor"
-                className="flex h-11 w-11 shrink-0 items-center justify-center border border-hairline-strong text-paper transition-colors hover:border-edition hover:text-edition"
+                className="flex h-11 w-11 shrink-0 items-center justify-center border border-hairline-strong text-paper transition-[color,border-color,transform] duration-100 hover:border-edition hover:text-edition active:translate-y-0.5 active:bg-edition active:text-ink"
               >
                 <span aria-hidden="true">→</span>
               </button>
@@ -260,7 +262,7 @@ export function Collection({
                 role="tablist"
                 aria-label={`${edition.title} flavors`}
                 onKeyDown={onTabKeyDown}
-                className="ml-2 flex flex-wrap gap-x-5 gap-y-0"
+                className="order-first grid w-full grid-cols-2 sm:order-none sm:ml-2 sm:inline-flex sm:w-auto"
               >
                 {packs.map((p, i) => (
                   <button
@@ -277,10 +279,13 @@ export function Collection({
                     tabIndex={i === active ? 0 : -1}
                     onClick={() => go(i)}
                     className={[
-                      'inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-[0.16em] transition-colors',
+                      // Segmented control: one bordered strip, the chosen segment filled. A
+                      // filled segment is a state you can see at arm's length; the underline
+                      // it replaced was not.
+                      '-ml-px -mt-px inline-flex min-h-11 items-center justify-center border px-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] transition-colors',
                       i === active
-                        ? 'text-edition underline decoration-2 underline-offset-[6px]'
-                        : 'text-muted hover:text-paper',
+                        ? 'relative z-10 border-edition bg-edition text-ink'
+                        : 'border-hairline-strong text-muted hover:text-paper active:bg-surface',
                     ].join(' ')}
                   >
                     {p.name}

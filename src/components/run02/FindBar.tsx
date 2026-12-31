@@ -61,10 +61,12 @@ export function FindBar() {
     >
       <Link
         href="/#locator"
-        className="flex h-12 items-center justify-center gap-2 bg-acid text-sm font-extrabold uppercase tracking-[0.1em] text-ink"
+        className="group flex h-12 items-center justify-center gap-2 bg-acid text-sm font-extrabold uppercase tracking-[0.1em] text-ink transition-colors active:bg-edition"
       >
         Find a shop near you
-        <span aria-hidden="true">→</span>
+        <span aria-hidden="true" className="arrow-step">
+          →
+        </span>
       </Link>
     </div>
   );

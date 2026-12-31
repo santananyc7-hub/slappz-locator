@@ -57,6 +57,13 @@ for (const [src, slug] of MAP) {
 
     let l = 0;
     while (l < W && Math.abs(lum((y * W + l) * C) - ref) < EDGE) l++;
+    // An empty row (above the cap, below the base) has no tube in it at all. Without this,
+    // `l` runs off the end, and the feather below lands on the LAST COLUMN at half alpha:
+    // a hairline down the right edge of every pack, wherever the image is shown.
+    if (l >= W) {
+      for (let x = 0; x < W; x++) data[(y * W + x) * C + 3] = 0;
+      continue;
+    }
     let r = W - 1;
     while (r > l && Math.abs(lum((y * W + r) * C) - ref) < EDGE) r--;
 

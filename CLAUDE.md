@@ -275,12 +275,30 @@ locator → the rest. Four things about it are easy to break without noticing:
   locator 5.2 phone screens down behind a 120×20 text link. The ZIP box is a plain GET form
   (`/?q=…#locator`, resolved server-side, works without JS). `FindBar` hides over the cover,
   the locator and the footer. Do not remove either without replacing the route they provide.
-- **Motion is CSS, and it is built from the real renders.** `PackOrbit` (cover), the
-  coverflow in `Collection`, the filmstrip and the scroll reveals ship no animation library.
-  A generated "3D pack video" is not an option: a generator redraws the logo and label on
-  every frame (§ NEVER). Every animated rule sits under `prefers-reduced-motion`, and the
-  reveals also sit under `@supports (animation-timeline: view())` so nothing is ever hidden
-  waiting on a feature the Instagram browser may not have.
+- **Motion is CSS, and it is built from the real renders.** The cover's tubes landing on the
+  search bar, the coverflow in `Collection`, the filmstrip and the scroll reveals ship no
+  animation library. A generated "3D pack video" is not an option: a generator redraws the
+  logo and label on every frame (§ NEVER). Every animated rule sits under
+  `prefers-reduced-motion`, and the reveals also sit under
+  `@supports (animation-timeline: view())` so nothing is ever hidden waiting on a feature the
+  Instagram browser may not have.
+- **The cover is one lockup: the four tubes stand on the ZIP bar.** Rebuilt 2026-12-30 after
+  SLAPPZ rejected the version before it. Three things they said no to, so they do not come
+  back by accident: tubes **spinning** in a ring (`PackOrbit`, deleted), tubes placed at the
+  **top** of the hero, and the backdrop **following the mouse** (`HeroParallax`, deleted).
+  What they asked for instead: the tubes **arrive with motion** and then hold still. The
+  headline is the public name, THE 2027 COLLECTION; "Run 02" is the folio, not the title.
+- **The tube height on the cover is a `calc()` of the viewport, on purpose.** It is whatever
+  is left after the fixed furniture, so the ZIP bar stays above the fold. Checked at 390x844,
+  390x664, 1440x900 and 1366x657. Change it and re-check all four.
+- **The pointer is a pre-roll trailing smoke, because SLAPPZ asked for it** (`SmokeCursor`).
+  It is the one sanctioned exception to § BRAND RULE's ban on smoke: a pointer, not a
+  backdrop, mouse-only, off under reduced motion, off in `/admin`. It is also the nearest
+  thing on the site to depicting consumption, which New York's cannabis advertising rules
+  restrict — SLAPPZ should have it checked before launch. `ENABLED` in that file turns it off.
+- **Buttons press.** `block-shadow` + `block-press` + `block-lift` give a control rest, hover
+  and pressed states along the wordmark's extrude diagonal; `arrow-step` moves its arrow. The
+  flavor picker is a segmented control. Use these rather than inventing a new button.
 
 ---
 

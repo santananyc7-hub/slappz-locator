@@ -271,7 +271,7 @@ export function LocatorRoot({
             painted over the top of it. */}
         {variant === 'hero' && (
           <>
-          {/* The live scene — frame, train loop, neon flicker, weather, parallax. It
+          {/* The live scene — frame, train loop, neon flicker, weather. It
               lives in HeroScene so the RUN 02 cover can run the same scene; see that file
               for why it was pulled out of here. */}
           <HeroScene scene={scene} />
