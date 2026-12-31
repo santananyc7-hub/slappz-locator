@@ -123,6 +123,7 @@ export default async function Page({
           packs={editionPacks}
           shopCount={allRetailers.length}
           marketCount={new Set(allRetailers.map((r) => r.borough)).size}
+          upstate={allRetailers.some((r) => r.borough === 'Capital Region' || r.borough === 'Western New York')}
           entries={record}
         />
 

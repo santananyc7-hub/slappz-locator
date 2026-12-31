@@ -51,43 +51,17 @@ import type { Edition, Product, RecordEntry } from '@/lib/types';
  * placeholder instructions out of the public UI).
  */
 
-const NUMBER_WORDS = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
-const sentenceCase = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
-
-/**
- * "two hybrids, an indica and a sativa", counted off the catalog rather than written down.
- *
- * Worth the dozen lines: this sentence is a factual claim about what is in the run, and the
- * range has already changed once this month. Hardcoded, it goes stale silently the next time
- * a SKU moves and nobody thinks to edit the prose.
- */
-function strainMix(packs: Product[]): string {
-  const counts = new Map<string, number>();
-  for (const p of packs) {
-    if (!p.strainType) continue;
-    const key = p.strainType.toLowerCase();
-    counts.set(key, (counts.get(key) ?? 0) + 1);
-  }
-  const parts = [...counts].map(([kind, n]) =>
-    n === 1
-      ? `${/^[aeiou]/.test(kind) ? 'an' : 'a'} ${kind}`
-      : `${NUMBER_WORDS[n] ?? n} ${kind}s`,
-  );
-  if (parts.length === 0) return '';
-  if (parts.length === 1) return parts[0];
-  return `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`;
-}
-
 export function Evolution({
   edition,
   packs,
   before,
   shopCount,
   marketCount,
+  upstate,
   entries,
 }: {
   edition: Edition;
-  /** The edition's packs — used to count the strain mix, never rendered here. */
+  /** The edition's packs — counted for the figures, never rendered here. */
   packs: Product[];
   /** The Run 01 counterpart. Absent until SLAPPZ approves one — see above. */
   before?: { src: string; alt: string; caption: string };
@@ -95,10 +69,19 @@ export function Evolution({
    *  the repository, so the sentence that uses them cannot drift from the locator. */
   shopCount: number;
   marketCount: number;
+  /** True while a shop sits in a market north of Westchester. Decides one word of copy. */
+  upstate: boolean;
   /** The dated record of what happened between runs. See `src/data/record.ts`. */
   entries: RecordEntry[];
 }) {
-  const mix = strainMix(packs);
+  // THE FIGURES. Counted by the caller and the catalog, never typed, so this strip cannot
+  // drift from the locator or the collection. The last label follows `release`: while the
+  // run is coming soon it must not read as something already on a shelf.
+  const figures = [
+    { n: shopCount, label: 'Licensed shops' },
+    { n: marketCount, label: 'New York markets' },
+    { n: packs.length, label: edition.release === 'coming-soon' ? 'New strains on the way' : 'New strains' },
+  ];
 
   return (
     <section aria-labelledby="evolution-h" className="spread-pulp border-b border-black/10">
@@ -132,21 +115,42 @@ export function Evolution({
                 run got to (counted from the repository, so it matches the locator) and what
                 is in the second (counted from the catalog). The old copy described the
                 packaging; this says what happened. */}
-            {/* Rewritten again 2026-12-31: SLAPPZ asked for it to sound more natural. The
-                facts are the same ones, still counted rather than typed. What changed is the
-                voice — first person, like /about, short sentences, and none of the site's
-                own vocabulary ("verified shops", "art panel") that nobody says out loud. */}
+            {/* THIRD VERSION, 2026-12-31. SLAPPZ sent the second one back the same day: it
+                read naturally and said nothing, and they asked for copy that shows growth.
+                So this is a before and an after. Where it started (one run, a car — /about
+                already says "what we had was time and a car"), and where it is now, with the
+                now set out as figures because a number that got bigger is the plainest way
+                to show growth.
+
+                Nothing here is typed that can be counted, and nothing is claimed that is not
+                on record: the debut is "Summer 2026" in src/data/record.ts, and the shops,
+                markets and strains are counted. It does not say how many shops the first
+                run reached, because nobody has established that. */}
             <p className="mt-7 max-w-[42ch] text-lg leading-relaxed text-black/75">
-              Our first run came out in the summer of 2026, and we carried it into shops
-              ourselves. Today you&apos;ll find SLAPPZ in {shopCount} licensed shops across{' '}
-              {NUMBER_WORDS[marketCount] ?? marketCount} New York markets.
+              In the summer of 2026 it was one run and a car. We walked it into shops
+              ourselves, one counter at a time.
             </p>
             <p className="mt-5 max-w-[42ch] text-lg leading-relaxed text-black/75">
-              {edition.collection ?? edition.title} is what&apos;s next.{' '}
-              {sentenceCase(String(NUMBER_WORDS[packs.length] ?? packs.length))} new strains
-              {mix ? `: ${mix}.` : '.'} Every tube has its own artwork. Same name on the
-              truck.
+              It didn&apos;t stay small. Shop by shop it spread out of Queens,{' '}
+              {upstate ? 'across the city and upstate' : 'across the city'}, and now the lineup
+              is growing too. Same name on the truck.
             </p>
+
+            <p className="mt-9 font-mono text-[11px] uppercase tracking-[0.24em] text-black/60">
+              Since summer 2026
+            </p>
+            <dl className="mt-3 grid max-w-[42ch] grid-cols-3 gap-x-4 border-t border-black/15 pt-4">
+              {figures.map((f) => (
+                <div key={f.label} className="flex flex-col-reverse justify-end gap-2">
+                  <dt className="font-mono text-[11px] uppercase leading-snug tracking-[0.14em] text-black/60">
+                    {f.label}
+                  </dt>
+                  <dd className="display text-[clamp(2.75rem,5vw,4rem)] leading-[0.85] tabular-nums text-pulp-ink">
+                    {f.n}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
           {/* Details, at matching scale. One figure today, two the moment a Run 01 detail is
