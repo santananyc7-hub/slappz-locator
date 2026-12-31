@@ -292,7 +292,10 @@ locator → the rest. Four things about it are easy to break without noticing:
   `coming-soon` because SLAPPZ's own post of 2026-12-30 introduces Sour Power as "Coming
   soon" and nothing public says a Run 02 tube is on a shelf. While it is `coming-soon` the
   site must not say "stocked", "in stock" or "Find Z-Bomb". Flip it to `out` when SLAPPZ
-  says so; the cover plate and the collection CTA follow.
+  says so; the cover plate and the collection CTA follow. The share card does NOT follow
+  on its own: it is a JPEG (`src/app/opengraph-image.jpg`) photographed from the dev-only
+  `/card` artboard. With the dev server running, re-run `node scripts/build-social-card.mjs`
+  and correct `opengraph-image.alt.txt`, or links will keep unfurling as COMING SOON.
 - **`src/data/record.ts` is sourced line by line.** Every "Between runs" entry carries the
   Instagram shortcode it was read from. No source, no entry. Months not days, no people, and
   a shop is named only if it is already a verified retailer.

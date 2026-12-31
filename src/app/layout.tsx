@@ -3,6 +3,7 @@ import { Archivo, Inter } from 'next/font/google';
 
 import { AgeGate } from '@/components/site/AgeGate';
 import { SmokeCursor } from '@/components/site/SmokeCursor';
+import { currentEdition } from '@/data/editions';
 import { SITE_URL } from '@/lib/site';
 import './globals.css';
 
@@ -27,6 +28,16 @@ const inter = Inter({
   display: 'swap',
 });
 
+// The line under the share card. It leads with the edition and follows `release`, so it
+// says "coming soon" exactly as long as the site does. The card image itself is
+// src/app/opengraph-image.jpg — rebuilt by scripts/build-social-card.mjs, not by a deploy.
+const SHARE_LINE = [
+  `${currentEdition.collection ?? currentEdition.title}: ${currentEdition.productSlugs.length} new 1g pre-rolls${
+    currentEdition.release === 'coming-soon' ? ', coming soon' : ''
+  }.`,
+  'Find the licensed New York shops that carry SLAPPZ, nearest first.',
+].join(' ');
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -50,13 +61,13 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: 'SLAPPZ',
     title: 'FIND SLAPPZ',
-    description: 'Where to buy SLAPPZ right now. Licensed NY dispensaries, nearest first.',
+    description: SHARE_LINE,
     url: SITE_URL,
   },
   twitter: {
     card: 'summary_large_image',
     title: 'FIND SLAPPZ',
-    description: 'Where to buy SLAPPZ right now.',
+    description: SHARE_LINE,
   },
   robots: { index: true, follow: true },
 };
