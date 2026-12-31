@@ -17,7 +17,7 @@ import { HeroWeather } from './HeroWeather';
  *
  *   - the frame follows New York's time of day, resolved on the SERVER and cached
  *   - a train passes overhead on the night frame, and the loop is that train moving
- *   - the signage buzzes, in CSS, on every phase including phones
+ *   - the signage buzzes, in CSS, once the signs are lit: dusk and night, phones included
  *   - live weather is drawn over the frame
  *
  * `phone="band"` (the Run 02 cover) changes what a narrow screen gets. Instead of a portrait
@@ -35,6 +35,8 @@ import { HeroWeather } from './HeroWeather';
 export function HeroScene({ scene, phone = 'tall' }: { scene: Scene; phone?: 'tall' | 'band' }) {
   const band = phone === 'band';
   const frames = SCENE_FRAMES[scene.phase];
+  // The day frame has no lit signage in it. See the note on the neon layer below.
+  const signsLit = scene.phase !== 'day';
 
   return (
     <div className="absolute inset-0 -z-10">
@@ -79,10 +81,16 @@ export function HeroScene({ scene, phone = 'tall' }: { scene: Scene; phone?: 'ta
             of day into another. */}
         {scene.phase === 'night' && <HeroVideo poster={SCENE_FRAMES.night.wide} />}
 
-        {/* The signage buzzing. Pure CSS, every phase, phones included — it is the only
-            motion the mobile hero has, since the loop is desktop-only. Sits over the loop
-            so the night frame flickers too. */}
-        {band ? (
+        {/* The signage buzzing. Pure CSS, phones included — it is the only motion the mobile
+            hero has, since the loop is desktop-only. Sits over the loop so the night frame
+            flickers too.
+
+            NOT BY DAY. It used to run on every phase, and SLAPPZ asked why the daytime hero
+            flickers (2026-12-31). The layer is coloured light added over where the signs
+            are. At dusk and at night there is a lit sign under each glow. In the day frame
+            the signs are off, so it was violet and green patches pulsing on a grey street
+            with nothing to cause them, and the stuttering one read as the page glitching. */}
+        {!signsLit ? null : band ? (
           // The hotspots are placed in percentages of the WIDE frame, so on the phone cut the
           // layer is sized to that frame (16:9 of the width) rather than to the whole cover,
           // and faded out at its foot so a glow is never cut off in a straight line.

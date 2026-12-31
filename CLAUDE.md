@@ -213,6 +213,9 @@ layer is drawn over it from live conditions. `src/lib/scene.ts` is the whole of 
   behind it, and a frame swap can break the type's contrast while nothing about the type
   changed. There is a worked example of exactly that in the scrim comment in
   `LocatorRoot.tsx`.
+- **The neon flicker runs at dusk and at night, not by day.** The day frame has no lit
+  signs in it, so a glow pulsing there has no cause and reads as a glitch. SLAPPZ noticed
+  and asked why the daytime hero flickers. Do not turn it back on "for motion".
 - **Weather is CSS**, a few hundred bytes, no canvas and no library, all of it under
   `motion-safe:` so reduced-motion keeps the colour and loses the movement.
 
