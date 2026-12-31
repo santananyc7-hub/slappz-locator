@@ -126,8 +126,8 @@ real SLAPPZ photography now.
 
 | Asset | Source | Usage | Production ready |
 | --- | --- | --- | --- |
-| `slappz-midtown-night.webp` | **Supplied by SLAPPZ** | Homepage `WE SHOW UP` tile 01 | 🟢 Yes, 1100 × 1375, 71KB |
-| `slappz-penn-station.webp` | **Supplied by SLAPPZ** | Homepage `WE SHOW UP` tile 02 | 🟢 Yes, 1100 × 1375, 183KB |
+| `slappz-midtown-night-run02.webp` | **Supplied by SLAPPZ, RETOUCHED** — the tube in the hand is the Run 02 render (Chocolate Thai), see note | Homepage `WE SHOW UP` tile 01 | 🟡 In use, 1100 × 1375, 88KB — retouched |
+| `slappz-penn-station-run02.webp` | **Supplied by SLAPPZ, RETOUCHED** — the tube in the hand is the Run 02 render (Z-Bomb), see note | Homepage `WE SHOW UP` tile 02 | 🟡 In use, 1100 × 1375, 196KB — retouched |
 | `slappz-cannafamily-cab.webp` | **Supplied by SLAPPZ** | Homepage `WE SHOW UP` tile 03 | 🟢 Yes, 1100 × 1375, 174KB |
 | `slappz-waterfront-table-wide.webp` | **Supplied by SLAPPZ** | `/about`, set as a print. Caption "The table, by the water" — off the frame (it read `OUT OF QUEENS` until 2026-12-31, which the photograph does not show) | 🟢 Yes, 1100 × 880, 155KB |
 | `slappz-shelf-marble.webp` | **Supplied by SLAPPZ** | `/wholesale` — `WE SET IT UP IN YOUR SHOP` | 🟢 Yes, 1100 × 1375, 172KB |
@@ -135,6 +135,31 @@ real SLAPPZ photography now.
 | `slappz-shelf-blueroom.webp` | **Supplied by SLAPPZ** | `/wholesale` — same strip | 🟢 Yes, 1100 × 1375, 176KB |
 | `slappz-stand.webp` | **Supplied by SLAPPZ** | Homepage about block (`ThisIsSlappz`), set as a print. Caption "On the table" — off the frame; alt names no strain | 🟢 Yes, 768 × 1024, 71KB |
 | `wild-handball.webp`, `wild-marina.webp`, `wild-platform.webp` | **AI-generated** | **Retired.** Superseded by the real photographs above | ⚪ Unplaced — kept, not deleted |
+
+> **The two street tiles are retouched photographs (2026-12-31).** Both were taken with a
+> Run 01 tube in the hand. SLAPPZ asked for the current pack in them. What was done, in
+> `scripts/build-street-swaps.mjs`:
+>
+> - The real Run 02 render was set on the photo at its own proportions (5.04 : 1) and the
+>   old tube's length, which makes it a little wider than the plastic tube. SLAPPZ checked
+>   the size: a first attempt that let the image model size the tube came out 15–20% too
+>   slim and was thrown away.
+> - Higgsfield (Seedream 5.5) blended that placement into the light and the fingers.
+>   Its answers are `/brand/source/generated/street-{penn-station,midtown-night}-run02-blend.webp`.
+>   Only a band around the hand was sent; it contains no face.
+> - The label was then laid back over the blend from the render file, so the wordmark and
+>   lettering on the tube are the supplied artwork, not the model's drawing of it.
+> - Only the tube and the fingertips on it went back into the original: 6.1% of the Penn
+>   Station frame and 7.3% of the Midtown one. In the Midtown frame the thumb sits a little
+>   higher than it did, because the new tube is wider.
+>
+> Masters: `/brand/source/lifestyle/retouched/`. The untouched frames are still in
+> `/brand/source/lifestyle/`, and the tiles they used to make
+> (`slappz-midtown-night.webp`, `slappz-penn-station.webp`) were removed from `/public`
+> because they show a delisted SKU. 9 Higgsfield credits were spent, against 30 approved.
+>
+> These two are not evidence that a Run 02 tube was at either place, and must not be
+> captioned as if they were. `release` is still `coming-soon`.
 
 ### Where the originals live
 

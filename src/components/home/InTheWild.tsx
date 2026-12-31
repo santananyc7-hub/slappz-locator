@@ -32,23 +32,29 @@ import { track } from '@/lib/analytics';
  *     fact table. The `place` label above still comes strictly off the frame, and that is
  *     the part doing the evidentiary work.
  *
+ * TWO OF THE THREE ARE RETOUCHED (2026-12-31). The Midtown and Penn Station frames were
+ * taken with a Run 01 tube in the hand, a SKU that is delisted. SLAPPZ asked for the
+ * current pack in them, so the tube in each is now the Run 02 render, set in at its true
+ * proportions and blended (scripts/build-street-swaps.mjs). The street, the hand and the
+ * light are still the photograph; under 8% of either frame was touched. Do not describe
+ * these two as untouched photography anywhere, and do not treat them as evidence that a
+ * Run 02 tube was at either place. `place` and the lines below still hold.
+ *
  * Sources and crops: scripts/prepare-lifestyle-photos.mjs.
  */
 
 const TILES = [
   {
-    src: '/brand/slappz/lifestyle/slappz-midtown-night.webp',
-    // Strain names are deliberately OUT of these alt strings. The tube in each frame is a
-    // Run 01 SKU that SLAPPZ delisted on 2026-12-29 (see products.ts); naming it on a live
-    // retail page reads as a claim that it is still for sale. The rest of each caption still
-    // states only what is legible in the photograph.
-    alt: 'A SLAPPZ 1g pre-roll tube held up over a packed night-time street, a floodlit tower behind it.',
+    src: '/brand/slappz/lifestyle/slappz-midtown-night-run02.webp',
+    // The strain is named now because it is the current pack and it is legible on the tube.
+    // It was left out while these frames showed a delisted Run 01 SKU.
+    alt: 'A SLAPPZ Chocolate Thai 1g pre-roll tube held up over a packed night-time street, a floodlit tower behind it.',
     place: 'MIDTOWN',
     line: 'Born and raised in New York City',
   },
   {
-    src: '/brand/slappz/lifestyle/slappz-penn-station.webp',
-    alt: 'A SLAPPZ 1g pre-roll tube held up in front of the 34 Street–Penn Station A, C, E subway entrance.',
+    src: '/brand/slappz/lifestyle/slappz-penn-station-run02.webp',
+    alt: 'A SLAPPZ Z-Bomb 1g pre-roll tube held up in front of the 34 Street–Penn Station A, C, E subway entrance.',
     place: '34 ST · PENN STATION',
     line: 'Support local',
   },

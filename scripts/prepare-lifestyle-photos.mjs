@@ -51,9 +51,13 @@ const QUALITY = 82;
  */
 const PICKS = [
   {
-    from: 'WhatsApp Image 2026-09-25 at 6.45.46 PM (9).jpeg',
-    to: 'slappz-midtown-night.webp',
-    note: '1g tube held up on a packed street, tower lit blue and orange behind.',
+    // RETOUCHED. The Run 01 tube in the hand was replaced with the Run 02 pack at SLAPPZ's
+    // request (2026-12-31): scripts/build-street-swaps.mjs. The untouched frame is
+    // 'WhatsApp Image 2026-09-25 at 6.45.46 PM (9).jpeg'. New file name on purpose, so no
+    // cache anywhere keeps serving the old tube under the old address.
+    from: 'retouched/slappz-midtown-night-run02.jpg',
+    to: 'slappz-midtown-night-run02.webp',
+    note: 'Run 02 1g tube (Chocolate Thai) held up on a packed street, tower lit blue and orange behind. Tube retouched in.',
     // Street-fair crowd fills the bottom of the frame. Keeping the top 86% holds the tube
     // and the skyline and drops most of the faces — nobody in a crowd shot signed up to be
     // the subject of a tile.
@@ -65,9 +69,10 @@ const PICKS = [
     note: 'SLAPPZ tee and tin on a yellow cab, CannaFamily Dispensary storefront behind.',
   },
   {
-    from: 'WhatsApp Image 2026-09-25 at 6.45.47 PM.jpeg',
-    to: 'slappz-penn-station.webp',
-    note: '1g tube held up at the 34 St–Penn Station A/C/E entrance.',
+    // RETOUCHED, as above. Untouched frame: 'WhatsApp Image 2026-09-25 at 6.45.47 PM.jpeg'.
+    from: 'retouched/slappz-penn-station-run02.jpg',
+    to: 'slappz-penn-station-run02.webp',
+    note: 'Run 02 1g tube (Z-Bomb) held up at the 34 St–Penn Station A/C/E entrance. Tube retouched in.',
   },
   {
     from: 'WhatsApp Image 2026-09-25 at 6.45.46 PM (2).jpeg',

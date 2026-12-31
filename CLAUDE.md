@@ -122,6 +122,22 @@ as evidence, and evidence that overstates is worse than no evidence:
   Whether those are cleared to publish is SLAPPZ's call, not this repo's — it is an open request in
   `/brand/ASSET_MANIFEST.md` § 9.
 
+**Two tiles are retouched, and it is recorded** (2026-12-31). The Midtown and Penn Station
+frames in WE SHOW UP had a delisted Run 01 tube in the hand; SLAPPZ asked for the Run 02 pack
+in them. `scripts/build-street-swaps.mjs` does it, and three things about it matter:
+
+- **The size comes from the render, not from a generator.** SLAPPZ sent the first attempt
+  back: an image model asked to swap the tube drew it 15–20% too slim. The real render is
+  now placed by arithmetic at 5.04 : 1 and the old tube's length — "just a bit wider than
+  the plastic original" — and the model only blends it in. The script warns if a blend
+  comes back with different proportions.
+- **The label on the tube is the supplied artwork.** It is laid back over the model's
+  output from the render file; the model lends shading only. That is what keeps this inside
+  § NEVER's rule on redrawing the logo.
+- **Everything else is the photograph.** Only the tube and the fingertips on it go back
+  into the original frame. These tiles are still not evidence that a Run 02 tube was at
+  either place, and § ASSET_MANIFEST 3 says so.
+
 Pipeline: `scripts/prepare-lifestyle-photos.mjs`. Originals live in `/brand/source/lifestyle/`, never in
 `/public` — they are ~17MB and would otherwise ship to every deploy. Add to the script's `PICKS` array
 rather than dropping a loose file into `/public`.
