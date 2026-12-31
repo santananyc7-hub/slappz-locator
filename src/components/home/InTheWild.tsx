@@ -45,29 +45,42 @@ import { track } from '@/lib/analytics';
 
 const TILES = [
   {
-    src: '/brand/slappz/lifestyle/slappz-midtown-night-run02.webp',
+    src: '/brand/slappz/lifestyle/slappz-midtown-night-run02-square.webp',
+    square: true,
     // The strain is named now because it is the current pack and it is legible on the tube.
     // It was left out while these frames showed a delisted Run 01 SKU.
-    alt: 'A SLAPPZ Chocolate Thai 1g pre-roll tube held up over a packed night-time street, a floodlit tower behind it.',
+    alt: 'A SLAPPZ Chocolate Thai 1g pre-roll tube held up at night, a tower floodlit blue and orange behind it.',
     place: 'MIDTOWN',
     line: 'Born and raised in New York City',
   },
   {
-    src: '/brand/slappz/lifestyle/slappz-penn-station-run02.webp',
+    src: '/brand/slappz/lifestyle/slappz-penn-station-run02-square.webp',
+    square: true,
     alt: 'A SLAPPZ Z-Bomb 1g pre-roll tube held up in front of the 34 Street–Penn Station A, C, E subway entrance.',
     place: '34 ST · PENN STATION',
     line: 'Support local',
   },
   {
     src: '/brand/slappz/lifestyle/slappz-cannafamily-cab.webp',
+    square: false,
     alt: 'A SLAPPZ t-shirt and tin laid out on the hood of a yellow cab outside the CannaFamily Dispensary storefront.',
     place: 'CANNAFAMILY',
     line: 'Live pop-ups and activations',
   },
 ];
 
-// How each print is set down. Rotation and tape angle only — the photographs themselves are
-// not cropped or treated any differently from each other.
+// TWO SHAPES, ONE HEIGHT. The two tube photographs are square: SLAPPZ asked for the crowd
+// out of the Midtown frame and said the pictures were mostly empty space, and a square cut
+// does both — the tube is about a fifth larger than it was in a 4:5 print. The cab frame is
+// full top to bottom (shop sign, cab, tee, tin) and stays 4:5. A square print is given 1.25
+// times the width of the tall one, here and in the phone row, so all three photographs
+// come out the same height and the row has no ragged edge.
+const SHAPE = {
+  square: { aspect: 'aspect-square', w: 'w-[74vw]', sizes: '(min-width: 640px) 36vw, 74vw' },
+  tall: { aspect: 'aspect-4/5', w: 'w-[59.2vw]', sizes: '(min-width: 640px) 29vw, 60vw' },
+};
+
+// How each print is set down: rotation, tape angle and how far it drops.
 const LAY = [
   { r: '-2.5deg', tape: '3deg', drop: 'sm:mt-0' },
   { r: '1.75deg', tape: '-4deg', drop: 'sm:mt-12' },
@@ -104,26 +117,30 @@ export function InTheWild() {
         role="group"
         aria-label="Photographs from SLAPPZ"
         tabIndex={0}
-        className="print-strip -mx-5 flex snap-x snap-mandatory gap-6 overflow-x-auto px-7 pb-8 pt-6 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-8 sm:overflow-visible sm:px-2 lg:gap-12"
+        className="print-strip -mx-5 flex snap-x snap-mandatory gap-6 overflow-x-auto px-7 pb-8 pt-6 sm:mx-0 sm:grid sm:grid-cols-[1.25fr_1.25fr_1fr] sm:items-start sm:gap-8 sm:overflow-visible sm:px-2 lg:gap-12"
       >
-        {TILES.map((tile, i) => (
-          <Print
-            key={tile.src}
-            src={tile.src}
-            alt={tile.alt}
-            rotate={LAY[i].r}
-            tape={LAY[i].tape}
-            sizes="(min-width: 640px) 33vw, 74vw"
-            className={`w-[74vw] shrink-0 snap-center sm:w-auto ${LAY[i].drop}`}
-          >
-            <span className="block font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-violet">
-              {tile.place}
-            </span>
-            <span className="display mt-1.5 block text-[22px] leading-[0.92] sm:text-[clamp(1.25rem,2vw,1.75rem)]">
-              {tile.line}
-            </span>
-          </Print>
-        ))}
+        {TILES.map((tile, i) => {
+          const shape = tile.square ? SHAPE.square : SHAPE.tall;
+          return (
+            <Print
+              key={tile.src}
+              src={tile.src}
+              alt={tile.alt}
+              rotate={LAY[i].r}
+              tape={LAY[i].tape}
+              aspect={shape.aspect}
+              sizes={shape.sizes}
+              className={`${shape.w} shrink-0 snap-center sm:w-auto ${LAY[i].drop}`}
+            >
+              <span className="block font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-violet">
+                {tile.place}
+              </span>
+              <span className="display mt-1.5 block text-[22px] leading-[0.92] sm:text-[clamp(1.25rem,2vw,1.75rem)]">
+                {tile.line}
+              </span>
+            </Print>
+          );
+        })}
       </div>
 
       <a

@@ -42,6 +42,9 @@ const QUALITY = 82;
  *   band    — [top, bottom] as fractions of the source height, applied BEFORE the resize.
  *             Used to steer what survives the crop: dropping a crowd out of the bottom of
  *             one frame, keeping a full table in another.
+ *   crop    — [left, top, right, bottom] as fractions of the source, applied BEFORE the
+ *             resize. For when the frame has to be placed sideways as well: a band alone
+ *             always cuts from the centre.
  */
 
 /**
@@ -56,12 +59,16 @@ const PICKS = [
     // 'WhatsApp Image 2026-09-25 at 6.45.46 PM (9).jpeg'. New file name on purpose, so no
     // cache anywhere keeps serving the old tube under the old address.
     from: 'retouched/slappz-midtown-night-run02.jpg',
-    to: 'slappz-midtown-night-run02.webp',
-    note: 'Run 02 1g tube (Chocolate Thai) held up on a packed street, tower lit blue and orange behind. Tube retouched in.',
-    // Street-fair crowd fills the bottom of the frame. Keeping the top 86% holds the tube
-    // and the skyline and drops most of the faces — nobody in a crowd shot signed up to be
-    // the subject of a tile.
-    band: [0, 0.86],
+    to: 'slappz-midtown-night-run02-square.webp',
+    note: 'Run 02 1g tube (Chocolate Thai) held up at night, tower lit blue and orange behind. Tube retouched in.',
+    // SQUARE, and cut just under the hand (2026-12-31). The street-fair crowd fills the
+    // bottom third of the frame. The first crop kept the top 86% and still left a man in
+    // profile, in focus, bottom left; SLAPPZ asked for him out. Nobody in a crowd shot
+    // signed up to be the subject of a tile, so the cut is now above every head. A 4:5
+    // tile cannot do that and still hold the whole tube, which is why this one is square.
+    // The same cut takes out the empty sky, so the tube is a fifth larger in the frame.
+    aspect: 1,
+    crop: [0.1406, 0.0352, 0.9531, 0.6445],
   },
   {
     from: 'WhatsApp Image 2026-09-25 at 6.45.47 PM (7).jpeg',
@@ -71,8 +78,12 @@ const PICKS = [
   {
     // RETOUCHED, as above. Untouched frame: 'WhatsApp Image 2026-09-25 at 6.45.47 PM.jpeg'.
     from: 'retouched/slappz-penn-station-run02.jpg',
-    to: 'slappz-penn-station-run02.webp',
+    to: 'slappz-penn-station-run02-square.webp',
     note: 'Run 02 1g tube (Z-Bomb) held up at the 34 St–Penn Station A/C/E entrance. Tube retouched in.',
+    // Square to sit beside the Midtown print. What goes is a strip of sky and a quarter of
+    // the frame that was paving; the billboard, the entrance sign and the hand all stay.
+    aspect: 1,
+    crop: [0, 0.1465, 1, 0.8965],
   },
   {
     from: 'WhatsApp Image 2026-09-25 at 6.45.46 PM (2).jpeg',
@@ -134,6 +145,17 @@ for (const pick of PICKS) {
       top: Math.round(height * from),
       width,
       height: Math.round(height * (to - from)),
+    });
+  }
+
+  if (pick.crop) {
+    const { width, height } = await pipeline.metadata();
+    const [l, t, r, b] = pick.crop;
+    pipeline = pipeline.extract({
+      left: Math.round(width * l),
+      top: Math.round(height * t),
+      width: Math.round(width * (r - l)),
+      height: Math.round(height * (b - t)),
     });
   }
 

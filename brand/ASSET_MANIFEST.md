@@ -126,8 +126,8 @@ real SLAPPZ photography now.
 
 | Asset | Source | Usage | Production ready |
 | --- | --- | --- | --- |
-| `slappz-midtown-night-run02.webp` | **Supplied by SLAPPZ, RETOUCHED** — the tube in the hand is the Run 02 render (Chocolate Thai), see note | Homepage `WE SHOW UP` tile 01 | 🟡 In use, 1100 × 1375, 88KB — retouched |
-| `slappz-penn-station-run02.webp` | **Supplied by SLAPPZ, RETOUCHED** — the tube in the hand is the Run 02 render (Z-Bomb), see note | Homepage `WE SHOW UP` tile 02 | 🟡 In use, 1100 × 1375, 196KB — retouched |
+| `slappz-midtown-night-run02-square.webp` | **Supplied by SLAPPZ, RETOUCHED** — the tube in the hand is the Run 02 render (Chocolate Thai), see note | Homepage `WE SHOW UP` tile 01 | 🟡 In use, 1100 × 1100, 73KB — retouched. Square, cut above the crowd: no person is in the frame |
+| `slappz-penn-station-run02-square.webp` | **Supplied by SLAPPZ, RETOUCHED** — the tube in the hand is the Run 02 render (Z-Bomb), see note | Homepage `WE SHOW UP` tile 02 | 🟡 In use, 1100 × 1100, 166KB — retouched. Square; bystanders at the edges are still in frame, see § 9 |
 | `slappz-cannafamily-cab.webp` | **Supplied by SLAPPZ** | Homepage `WE SHOW UP` tile 03 | 🟢 Yes, 1100 × 1375, 174KB |
 | `slappz-waterfront-table-wide.webp` | **Supplied by SLAPPZ** | `/about`, set as a print. Caption "The table, by the water" — off the frame (it read `OUT OF QUEENS` until 2026-12-31, which the photograph does not show) | 🟢 Yes, 1100 × 880, 155KB |
 | `slappz-shelf-marble.webp` | **Supplied by SLAPPZ** | `/wholesale` — `WE SET IT UP IN YOUR SHOP` | 🟢 Yes, 1100 × 1375, 172KB |
@@ -157,6 +157,11 @@ real SLAPPZ photography now.
 > `/brand/source/lifestyle/`, and the tiles they used to make
 > (`slappz-midtown-night.webp`, `slappz-penn-station.webp`) were removed from `/public`
 > because they show a delisted SKU. 9 Higgsfield credits were spent, against 30 approved.
+>
+> **Both were then cut square (2026-12-31).** SLAPPZ asked for a man in the Midtown crowd
+> to come out, and said the pictures were mostly empty space. The Midtown tile now ends
+> just under the hand, above every head; the Penn Station tile lost sky and paving. The
+> tube is about a fifth larger in each. The 4:5 tiles they replace were removed.
 >
 > These two are not evidence that a Run 02 tube was at either place, and must not be
 > captioned as if they were. `release` is still `coming-soon`.

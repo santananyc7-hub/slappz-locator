@@ -118,7 +118,7 @@ as evidence, and evidence that overstates is worse than no evidence:
   which this site does not make. The one exception in use is a storefront whose own sign is legible in
   frame *and* which is already a verified retailer in `src/data/retailers.ts`.
 - **People are not the subject.** The supplied set includes identifiable staff, customers and members of
-  the public. None of those frames are placed, and the one crowd shot in use is cropped to drop faces.
+  the public. None of those frames are placed, and the one crowd shot in use (Midtown) is cut above the crowd altogether. It was first cropped only to "drop most of the faces", which left one man in profile and in focus, and SLAPPZ asked for him out — crop to no faces, not to fewer.
   Whether those are cleared to publish is SLAPPZ's call, not this repo's — it is an open request in
   `/brand/ASSET_MANIFEST.md` § 9.
 
