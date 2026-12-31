@@ -3,58 +3,67 @@ import Link from 'next/link';
 import { ArrowIcon } from '@/components/brand/Icons';
 
 /**
- * Shared shell for the homepage's stacked sections.
+ * A FIELD — the shell every homepage section below the cover stands in.
  *
- * Homepage section titles carry the brand's PERSONALITY ("WHERE SLAPPZ HITS"); the
- * navigation carries CLARITY ("LOCATIONS"). The `kicker` bridges the two so a customer who
- * arrived via the nav still recognises where they landed.
+ * Each section is one flat colour off the Run 02 pack, and `tone` picks it. The pieces
+ * inside — the plate, the heading, buttons, rules — read their colours from the field (see
+ * FIELDS in globals.css), so the same markup is right on black, lemon, violet, acid or the
+ * pulp stock. Do not hard-code `text-paper` / `text-acid` on anything placed in here; use
+ * the field's own classes (`soft`, `pop`, `btn`, `plate`, `rule-t`).
+ *
+ * Homepage titles carry PERSONALITY ("BOROUGH BY BOROUGH"); the navigation carries CLARITY
+ * ("LOCATIONS"). The `kicker` plate bridges the two, so someone who came in through the nav
+ * still recognises where they landed.
  */
+export type Tone = 'ink' | 'pulp' | 'violet' | 'lemon' | 'acid';
+
 export function Section({
   id,
+  tone = 'ink',
   kicker,
   title,
   lead,
   cta,
   children,
   className = '',
-  bordered = true,
 }: {
   id?: string;
+  tone?: Tone;
   kicker?: string;
-  title: string;
+  title: React.ReactNode;
   lead?: string;
   cta?: { label: string; href: string };
   children: React.ReactNode;
   className?: string;
-  bordered?: boolean;
 }) {
   return (
     <section
       id={id}
-      className={`px-4 py-12 sm:px-6 sm:py-16 ${bordered ? 'border-t border-hairline' : ''} ${className}`}
+      className={`tone-${tone} relative overflow-hidden px-5 py-16 sm:px-8 sm:py-24 ${className}`}
     >
       <div className="mx-auto max-w-[1400px]">
-        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
-          <div className="max-w-2xl">
-            {kicker && <p className="meta text-acid">{kicker}</p>}
-            <h2 className="display mt-2 text-[38px] text-paper sm:text-[58px]">{title}</h2>
-            {lead && (
-              <p className="mt-3 text-[15px] leading-relaxed text-muted sm:text-[16px]">{lead}</p>
-            )}
+        <header className="grid gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,23rem)] lg:items-end">
+          <div>
+            {kicker && <p className="plate">{kicker}</p>}
+            <h2 className="display mt-4 text-[clamp(3.25rem,11vw,8.75rem)] leading-[0.8]">
+              {title}
+            </h2>
           </div>
 
-          {cta && (
-            <Link
-              href={cta.href}
-              className="meta flex min-h-11 shrink-0 items-center gap-2 border border-hairline-strong px-4 text-paper transition-colors hover:border-acid hover:text-acid"
-            >
-              {cta.label}
-              <ArrowIcon size={13} />
-            </Link>
+          {(lead || cta) && (
+            <div className="lg:pb-2">
+              {lead && <p className="soft text-[17px] leading-relaxed">{lead}</p>}
+              {cta && (
+                <Link href={cta.href} className="btn btn-ghost btn-sm group mt-5">
+                  {cta.label}
+                  <ArrowIcon size={14} className="arrow-step" />
+                </Link>
+              )}
+            </div>
           )}
-        </div>
+        </header>
 
-        <div className="mt-8">{children}</div>
+        <div className="mt-10 sm:mt-14">{children}</div>
       </div>
     </section>
   );

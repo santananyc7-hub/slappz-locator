@@ -80,97 +80,114 @@ export default async function StorePage({ params }: { params: Promise<{ slug: st
       />
       <Header />
 
-      <main className="mx-auto max-w-[900px] px-4 py-10 sm:px-6 sm:py-16">
-        <Link href="/" className="meta text-muted transition-colors hover:text-acid">
-          ← ALL SLAPPZ SPOTS
-        </Link>
+      <main>
+        <section className="tone-lemon overflow-hidden px-5 pb-12 pt-10 sm:px-8 sm:pb-16 sm:pt-14">
+          <div className="mx-auto max-w-[1400px]">
+            <Link
+              href="/where-to-buy-slappz"
+              className="inline-flex min-h-11 items-center font-mono text-[12px] font-bold uppercase tracking-[0.18em] underline decoration-2 underline-offset-4"
+            >
+              ← All locations
+            </Link>
 
-        <p className="meta mt-8 text-acid">SLAPPZ HERE</p>
-
-        <h1 className="display mt-3 text-[54px] leading-[0.9] text-paper sm:text-[82px]">
-          {retailer.name}
-        </h1>
-
-        <p className="meta mt-3 text-muted">{where}</p>
-
-        <div className="mt-8 grain block-shadow border border-acid bg-surface p-5 sm:p-7">
-          <p className="meta text-muted">ADDRESS</p>
-          <address className="mt-2 text-[17px] leading-relaxed text-paper not-italic">
-            {retailer.address.street}
-            <br />
-            {retailer.address.city}, {retailer.address.state} {retailer.address.zip}
-          </address>
-
-          <StoreActions retailer={retailer} />
-        </div>
-
-        <dl className="mt-8 grid gap-x-8 gap-y-5 border-t border-hairline pt-8 sm:grid-cols-2">
-          {phone && (
-            <div>
-              <dt className="meta text-muted">PHONE</dt>
-              <dd className="mt-1.5 text-[16px] text-paper">
-                <a href={`tel:${retailer.phone}`} className="hover:text-acid">
-                  {phone}
-                </a>
-              </dd>
+            <div className="mt-6">
+              <p className="plate">SLAPPZ HERE</p>
             </div>
-          )}
 
-          {retailer.website && (
-            <div>
-              <dt className="meta text-muted">WEBSITE</dt>
-              <dd className="mt-1.5 text-[16px] break-all text-paper">
-                <a
-                  href={retailer.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-acid"
-                >
-                  {retailer.website.replace(/^https?:\/\//, '')}
-                </a>
-              </dd>
+            <h1 className="display mt-4 text-[clamp(3.5rem,13vw,11rem)] leading-[0.78]">
+              {retailer.name}
+            </h1>
+
+            <p className="mt-6 font-mono text-[13px] font-bold uppercase tracking-[0.18em]">
+              {where}
+            </p>
+          </div>
+        </section>
+
+        <section className="tone-ink px-5 py-14 sm:px-8 sm:py-20">
+          <div className="mx-auto grid max-w-[1400px] gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+            <div className="tone-pulp shop-tag self-start p-6 sm:p-9">
+              <p className="font-mono text-[12px] font-bold uppercase tracking-[0.18em]">Address</p>
+              <address className="display mt-3 text-[clamp(2rem,4.6vw,3.5rem)] leading-[0.9] not-italic">
+                {retailer.address.street}
+                <br />
+                {retailer.address.city}, {retailer.address.state} {retailer.address.zip}
+              </address>
+
+              <StoreActions retailer={retailer} />
             </div>
-          )}
 
-          {retailer.licenseNumber && (
             <div>
-              <dt className="meta text-muted">NY OCM LICENSE</dt>
-              <dd className="mt-1.5 text-[16px] text-paper tabular">{retailer.licenseNumber}</dd>
+              <dl className="rule-t">
+                {phone && (
+                  <div className="rule-b flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-5">
+                    <dt className="meta soft">PHONE</dt>
+                    <dd className="tabular text-[18px]">
+                      <a href={`tel:${retailer.phone}`} className="hover:text-acid">
+                        {phone}
+                      </a>
+                    </dd>
+                  </div>
+                )}
+
+                {retailer.website && (
+                  <div className="rule-b flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-5">
+                    <dt className="meta soft">WEBSITE</dt>
+                    <dd className="text-[18px] break-all">
+                      <a
+                        href={retailer.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-acid"
+                      >
+                        {retailer.website.replace(/^https?:\/\//, '')}
+                      </a>
+                    </dd>
+                  </div>
+                )}
+
+                {retailer.licenseNumber && (
+                  <div className="rule-b flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-5">
+                    <dt className="meta soft">NY OCM LICENSE</dt>
+                    <dd className="tabular text-[18px]">{retailer.licenseNumber}</dd>
+                  </div>
+                )}
+
+                {retailer.lastVerified && (
+                  <div className="rule-b flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-5">
+                    <dt className="meta soft">LAST VERIFIED</dt>
+                    <dd className="tabular text-[18px]">
+                      {retailer.lastVerified.replaceAll('-', '.')}
+                    </dd>
+                  </div>
+                )}
+              </dl>
+
+              {/* Products render only when availability was actually confirmed for this store. */}
+              {verifiedProducts.length > 0 && (
+                <section className="mt-10">
+                  <h2 className="display text-[clamp(2rem,4vw,3rem)] leading-[0.86]">
+                    CONFIRMED HERE
+                  </h2>
+                  <ul className="mt-4 flex flex-wrap gap-2.5">
+                    {verifiedProducts.map((p) => (
+                      <li key={p.slug} className="plate">
+                        {p.name}
+                        {p.format && <span className="ml-2 opacity-70">{p.format}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
+              <p className="soft mt-10 text-[15px] leading-relaxed">
+                SLAPPZ availability at {retailer.name} is verified periodically and does not
+                reflect real-time inventory. Call ahead or check the store menu before you
+                travel. 21+ only.
+              </p>
             </div>
-          )}
-
-          {retailer.lastVerified && (
-            <div>
-              <dt className="meta text-muted">LAST VERIFIED</dt>
-              <dd className="mt-1.5 text-[16px] text-paper tabular">
-                {retailer.lastVerified.replaceAll('-', '.')}
-              </dd>
-            </div>
-          )}
-        </dl>
-
-        {/* Products render only when availability was actually confirmed for this store. */}
-        {verifiedProducts.length > 0 && (
-          <section className="mt-10 border-t border-hairline pt-8">
-            <h2 className="display text-[29px] text-paper">CONFIRMED HERE</h2>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {verifiedProducts.map((p) => (
-                <li
-                  key={p.slug}
-                  className="meta border border-hairline-strong px-3 py-2 text-paper"
-                >
-                  {p.name}
-                  {p.format && <span className="ml-2 text-muted">{p.format}</span>}
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        <p className="mt-10 border-t border-hairline pt-6 text-[15px] leading-relaxed text-muted">
-          SLAPPZ availability at {retailer.name} is verified periodically and does not reflect
-          real-time inventory. Call ahead or check the store menu before you travel. 21+ only.
-        </p>
+          </div>
+        </section>
       </main>
 
       <Footer />

@@ -938,3 +938,465 @@ html[data-preroll-cursor] {
   filter: blur(3px);
   will-change: transform, opacity;
 }
+
+/* ==========================================================================
+   FIELDS — the page below the cover, 2026-12-31.
+
+   Every section used to be the same thing: black ground, acid eyebrow, white
+   heading, a grid of bordered boxes. Nine of those in a row read as a template.
+   Each section is now a FIELD of one colour off the Run 02 pack — black, the
+   pulp stock, violet, the lemon plate, acid — and the pieces inside it read
+   their colours from the field, so one component works on any of them.
+
+   These are plain classes, not @utility, on purpose: they are picked by name
+   (`tone-${tone}`), and unlayered CSS also outranks Tailwind's utilities,
+   which is what lets `.field-copy a` recolour links written for black.
+
+   Contrast, measured: body copy (--fg-soft) is 5.2:1 on violet, 7.7 on pulp,
+   9.1 on lemon, 9.7 on acid. Acid and lemon are never TEXT on a light field.
+   ========================================================================== */
+.tone-ink {
+  --bg: var(--color-ink);
+  --fg: var(--color-paper);
+  --fg-soft: var(--color-muted);
+  --rule: var(--color-hairline-strong);
+  --pop: var(--color-acid);
+  --plate-bg: var(--color-edition);
+  --plate-fg: var(--color-ink);
+  --btn-bg: var(--color-acid);
+  --btn-fg: var(--color-ink);
+  --btn-edge: var(--color-acid);
+  --btn-shadow: var(--color-violet);
+  --hi: var(--color-acid);
+  --shade: var(--color-violet);
+  --alert: var(--color-magenta);
+  --ring: var(--color-acid);
+}
+.tone-pulp {
+  --bg: var(--color-pulp);
+  --fg: var(--color-pulp-ink);
+  --fg-soft: #4b4a45;
+  --rule: var(--color-pulp-ink);
+  --pop: var(--color-violet);
+  --plate-bg: var(--color-pulp-ink);
+  --plate-fg: var(--color-edition);
+  --btn-bg: var(--color-pulp-ink);
+  --btn-fg: var(--color-acid);
+  --btn-edge: var(--color-pulp-ink);
+  --btn-shadow: var(--color-violet);
+  --hi: var(--color-pulp-ink);
+  --shade: var(--color-violet);
+  --alert: #a8004f;
+  --ring: var(--color-pulp-ink);
+}
+.tone-violet {
+  --bg: var(--color-violet);
+  --fg: var(--color-paper);
+  --fg-soft: #e4d8fb;
+  --rule: rgb(255 255 255 / 0.4);
+  --pop: var(--color-edition);
+  --plate-bg: var(--color-edition);
+  --plate-fg: var(--color-ink);
+  --btn-bg: var(--color-acid);
+  --btn-fg: var(--color-ink);
+  --btn-edge: var(--color-ink);
+  --btn-shadow: var(--color-ink);
+  --hi: var(--color-acid);
+  --shade: var(--color-ink);
+  --alert: var(--color-edition);
+  --ring: var(--color-edition);
+}
+.tone-lemon {
+  --bg: var(--color-edition);
+  --fg: var(--color-pulp-ink);
+  --fg-soft: #3d3b20;
+  --rule: var(--color-pulp-ink);
+  --pop: var(--color-violet);
+  --plate-bg: var(--color-pulp-ink);
+  --plate-fg: var(--color-edition);
+  --btn-bg: var(--color-pulp-ink);
+  --btn-fg: var(--color-edition);
+  --btn-edge: var(--color-pulp-ink);
+  --btn-shadow: var(--color-violet);
+  --hi: var(--color-pulp-ink);
+  --shade: var(--color-violet);
+  --alert: #8f0043;
+  --ring: var(--color-pulp-ink);
+}
+.tone-acid {
+  --bg: var(--color-acid);
+  --fg: var(--color-ink);
+  --fg-soft: #1c2a04;
+  --rule: var(--color-ink);
+  --pop: var(--color-violet);
+  --plate-bg: var(--color-ink);
+  --plate-fg: var(--color-acid);
+  --btn-bg: var(--color-ink);
+  --btn-fg: var(--color-acid);
+  --btn-edge: var(--color-ink);
+  --btn-shadow: var(--color-violet);
+  --hi: var(--color-ink);
+  --shade: var(--color-violet);
+  --alert: var(--color-ink);
+  --ring: var(--color-ink);
+}
+.tone-ink,
+.tone-pulp,
+.tone-violet,
+.tone-lemon,
+.tone-acid {
+  background: var(--bg);
+  color: var(--fg);
+}
+/* The site-wide focus ring is acid, which disappears on acid and lemon. Each field names its
+   own ring colour, and it is read through a custom property so a field nested inside
+   another (the black form on the acid field) gets its own, not its parent's. */
+.tone-ink :focus-visible,
+.tone-pulp :focus-visible,
+.tone-violet :focus-visible,
+.tone-lemon :focus-visible,
+.tone-acid :focus-visible {
+  outline-color: var(--ring);
+}
+
+/* PLATE — the strain tab off the pack, used as every section's label. */
+.plate {
+  display: inline-block;
+  padding: 0.42rem 0.7rem;
+  background: var(--plate-bg);
+  color: var(--plate-fg);
+  font-family: var(--font-mono, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* EXTRUDE — the wordmark's violet extrude, applied to a word of display type. Hard offset,
+   never a blur, same as the block shadow. */
+.extrude {
+  color: var(--hi);
+  text-shadow:
+    0.008em 0.008em 0 var(--shade),
+    0.016em 0.016em 0 var(--shade),
+    0.024em 0.024em 0 var(--shade),
+    0.032em 0.032em 0 var(--shade),
+    0.040em 0.040em 0 var(--shade),
+    0.048em 0.048em 0 var(--shade),
+    0.056em 0.056em 0 var(--shade),
+    0.064em 0.064em 0 var(--shade),
+    0.072em 0.072em 0 var(--shade),
+    0.080em 0.080em 0 var(--shade);
+}
+
+/* Colours read from the field. */
+.soft {
+  color: var(--fg-soft);
+}
+.pop {
+  color: var(--pop);
+}
+.alert {
+  color: var(--alert);
+  font-weight: 600;
+}
+.rule-t {
+  border-top: 2px solid var(--rule);
+}
+.rule-b {
+  border-bottom: 2px solid var(--rule);
+}
+.rule-l {
+  border-left: 2px solid var(--rule);
+}
+
+/* BTN — one button for every field. Rest, hover and pressed all travel the wordmark's
+   extrude diagonal, as block-shadow / block-press / block-lift do; this is those three with
+   the colours read from the field instead of fixed. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 3.5rem;
+  padding: 0 1.5rem;
+  border: 2px solid var(--btn-edge);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  box-shadow: 4px 4px 0 0 var(--btn-shadow);
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 92;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  transition:
+    transform 90ms var(--ease-slappz),
+    box-shadow 90ms var(--ease-slappz);
+}
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 0 var(--btn-shadow);
+}
+@media (hover: hover) {
+  .btn:hover:not(:active) {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 0 var(--btn-shadow);
+  }
+}
+.btn-lg {
+  min-height: 4.25rem;
+  padding: 0 2rem;
+  font-size: 1.375rem;
+}
+.btn-sm {
+  min-height: 2.75rem;
+  padding: 0 0.95rem;
+  font-size: 0.875rem;
+  box-shadow: 3px 3px 0 0 var(--btn-shadow);
+}
+/* The quiet one: an outline in the field's own ink that fills on hover. */
+.btn-ghost {
+  background: transparent;
+  color: var(--fg);
+  border-color: var(--fg);
+  box-shadow: none;
+  transition:
+    background-color 160ms var(--ease-slappz),
+    color 160ms var(--ease-slappz);
+}
+.btn-ghost:active {
+  transform: none;
+  box-shadow: none;
+}
+@media (hover: hover) {
+  .btn-ghost:hover:not(:active) {
+    transform: none;
+    box-shadow: none;
+    background: var(--fg);
+    color: var(--bg);
+  }
+}
+
+/* Copy written for a black ground (FAQ answers, legal lines) carries acid links and white
+   <strong>. On a light field those vanish, so the field restates them. */
+.field-copy a,
+.field-copy a.text-acid {
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.field-copy strong,
+.field-copy strong.text-paper {
+  color: var(--fg);
+}
+.tone-ink .field-copy a,
+.tone-ink .field-copy a.text-acid {
+  color: var(--color-acid);
+  font-weight: inherit;
+  text-decoration-thickness: auto;
+}
+
+/* MARKET ROWS — the index of where it has reached. A row fills from the left on hover. */
+.market-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1rem;
+  align-items: end;
+  padding: 1.15rem 0.75rem 1.25rem;
+  border-bottom: 2px solid var(--rule);
+  background: linear-gradient(var(--color-pulp-ink), var(--color-pulp-ink)) no-repeat left / 0% 100%;
+  transition:
+    background-size 340ms var(--ease-slappz),
+    color 200ms var(--ease-slappz);
+}
+/* On a phone the row is a stack: count, name, neighbourhoods. Side by side, WESTCHESTER ran
+   under its own shop count. */
+.market-row .market-name,
+.market-row .market-hoods {
+  grid-column: 1 / -1;
+}
+.market-row .market-count {
+  grid-column: 1 / -1;
+  order: -1;
+  margin-bottom: 0.5rem;
+}
+.market-row .market-arrow {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .market-row {
+    grid-template-columns: 8.5rem minmax(0, 1.7fr) minmax(0, 1fr) 3rem;
+    align-items: center;
+    padding: 1.35rem 1.25rem 1.5rem;
+  }
+  .market-row .market-count {
+    grid-column: auto;
+    margin-bottom: 0;
+  }
+  .market-row .market-name,
+  .market-row .market-hoods {
+    grid-column: auto;
+  }
+  .market-row .market-arrow {
+    display: block;
+    justify-self: end;
+  }
+}
+@media (hover: hover) {
+  .market-row:hover,
+  .market-row:focus-visible {
+    background-size: 100% 100%;
+    color: var(--color-paper);
+  }
+  .market-row:hover .market-name,
+  .market-row:focus-visible .market-name {
+    color: var(--color-acid);
+  }
+  .market-row:hover .market-num,
+  .market-row:focus-visible .market-num {
+    color: var(--color-edition);
+  }
+  .market-row:hover .market-hoods,
+  .market-row:focus-visible .market-hoods {
+    color: rgb(255 255 255 / 0.82);
+  }
+}
+
+/* STAMP — a round seal with its lettering running the rim. It turns, slowly. */
+.stamp-ring {
+  animation: slappz-turn 26s linear infinite;
+  transform-origin: 50% 50%;
+}
+@keyframes slappz-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* SHOP TAGS — the retailer cards on the violet field. */
+.shop-tag {
+  box-shadow: 7px 7px 0 0 var(--color-violet);
+  transition:
+    transform 160ms var(--ease-slappz),
+    box-shadow 160ms var(--ease-slappz);
+}
+@media (hover: hover) {
+  .shop-tag:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 10px 10px 0 0 var(--color-acid);
+  }
+}
+
+/* PRINTS — photographs as prints: a white border, a caption written on it, a strip of
+   tape, set down slightly crooked. They straighten when picked up. */
+.print {
+  position: relative;
+  background: var(--color-paper);
+  color: var(--color-pulp-ink);
+  padding: 0.6rem 0.6rem 0;
+  transform: rotate(var(--r, 0deg));
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.2);
+  transition: transform 260ms var(--ease-slappz);
+}
+.print::before {
+  content: '';
+  position: absolute;
+  top: -0.7rem;
+  left: 50%;
+  width: 5.5rem;
+  height: 1.5rem;
+  background: rgb(242 235 103 / 0.86);
+  transform: translateX(-50%) rotate(var(--tape, -3deg));
+  z-index: 1;
+}
+@media (hover: hover) {
+  .print:hover {
+    transform: rotate(0deg) translateY(-8px) scale(1.015);
+    z-index: 2;
+  }
+}
+.print-strip {
+  scrollbar-width: none;
+}
+.print-strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* TAPE — a ticker band laid across the page at an angle. Two of them cross. */
+.tape {
+  position: absolute;
+  left: -4%;
+  width: 108%;
+  overflow: hidden;
+  transform: rotate(var(--tilt, -2deg));
+}
+.tape .marquee-track {
+  animation-duration: var(--tape-speed, 34s);
+}
+.tape-back .marquee-track {
+  animation-direction: reverse;
+}
+
+/* SHELF TALKERS — the four trade pillars as the cards a shop hangs off a shelf edge. */
+.talker {
+  transform: rotate(var(--r, 0deg));
+  transition: transform 220ms var(--ease-slappz);
+}
+@media (hover: hover) {
+  .talker:hover {
+    transform: rotate(0deg) translateY(-6px);
+  }
+}
+
+/* FAQ — the marker is a box that fills when the answer is open. */
+.faq-item > summary {
+  list-style: none;
+}
+.faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item[open] .faq-mark {
+  background: var(--fg);
+  color: var(--bg);
+}
+.faq-item[open] .faq-mark::after {
+  transform: translateX(-50%) scaleY(0);
+}
+.faq-mark {
+  position: relative;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 2px solid var(--fg);
+  color: var(--fg);
+  transition:
+    background-color 160ms var(--ease-slappz),
+    color 160ms var(--ease-slappz);
+}
+.faq-mark::before,
+.faq-mark::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+}
+.faq-mark::before {
+  top: 50%;
+  left: 50%;
+  width: 0.9rem;
+  height: 2px;
+  transform: translate(-50%, -50%);
+}
+.faq-mark::after {
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 0.9rem;
+  margin-top: -0.45rem;
+  transform: translateX(-50%);
+  transition: transform 160ms var(--ease-slappz);
+}

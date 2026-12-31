@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import { Print } from '@/components/site/Print';
 import Link from 'next/link';
 
 import { Header } from '@/components/site/Header';
@@ -28,17 +28,14 @@ export const metadata: Metadata = {
 
 const HOW = [
   {
-    num: '01',
     label: 'ACTIVATIONS',
     body: 'Pop-ups at dispensaries, anniversary events, block-level activations. We bring product, merch and the team, and we stay for the day. It is the fastest way to turn a shelf into a relationship.',
   },
   {
-    num: '02',
     label: 'EDUCATION',
     body: 'Budtenders are the ones actually recommending product. So we sit with them — what is in it, how it smokes, who it suits. A budtender who can speak on it will always outsell a shelf tag.',
   },
   {
-    num: '03',
     label: 'AWARENESS',
     body: 'No ad budget, no billboards. Awareness gets built one shop, one event and one conversation at a time, and it compounds. People ask for it by name because someone they trust put it in their hand.',
   },
@@ -69,23 +66,26 @@ export default function AboutPage() {
       <Header />
       <main>
         <PageHero
+          tone="pulp"
           kicker="ABOUT"
           title={
             <>
-              LEGACY TO <span className="text-acid">LEGAL</span>
+              LEGACY TO
+              <br />
+              <span className="extrude">LEGAL</span>
             </>
           }
           lead="We're a 1g pre-roll brand out of Queens, licensed by the New York Office of Cannabis Management. This is how we actually got on shelves."
         />
 
-        <section className="border-b border-hairline px-4 py-12 sm:px-6 sm:py-16">
-          <div className="mx-auto grid max-w-[1400px] gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
+        <section className="tone-ink overflow-hidden px-5 py-16 sm:px-8 sm:py-24">
+          <div className="mx-auto grid max-w-[1400px] gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
             <div>
-              <h2 className="display text-[34px] text-paper sm:text-[48px]">
-                WE STARTED THIS BECAUSE WE WANTED IT
+              <h2 className="display text-[clamp(2.75rem,7.5vw,6rem)] leading-[0.82]">
+                WE STARTED THIS BECAUSE <span className="extrude">WE WANTED IT</span>
               </h2>
 
-              <div className="mt-5 space-y-4 text-[16px] leading-relaxed text-muted sm:text-[17px]">
+              <div className="soft mt-8 max-w-xl space-y-4 text-[17px] leading-relaxed">
                 <p>
                   <span className="text-paper">
                     SLAPPZ started with a pretty simple idea: make a pre-roll we&apos;d
@@ -112,112 +112,106 @@ export default function AboutPage() {
                 </p>
               </div>
 
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link
-                  href="/#locator"
-                  className="display block-press block-shadow flex h-14 items-center gap-2 bg-acid px-6 text-[17px] text-ink"
-                >
+              <div className="mt-9 flex flex-wrap gap-4">
+                <Link href="/#locator" className="btn group">
                   FIND SLAPPZ
-                  <ArrowIcon size={16} />
+                  <ArrowIcon size={16} className="arrow-step" />
                 </Link>
                 <a
                   href="https://www.instagram.com/slappz_hq/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="meta flex min-h-11 items-center gap-2 border border-hairline-strong px-5 text-paper transition-colors hover:border-acid hover:text-acid"
+                  className="btn btn-ghost"
                 >
-                  <InstagramIcon size={14} />
+                  <InstagramIcon size={16} />
                   @SLAPPZ_HQ
                 </a>
               </div>
             </div>
 
-            <div className="relative min-h-[280px] overflow-hidden border border-hairline lg:min-h-full">
-              {/* Real SLAPPZ photography, supplied by SLAPPZ — a setup on a waterfront
-                  deck. It replaced a generated tile. The caption reads OUT OF QUEENS
-                  because that is the brand's documented home base, not a geotag of this
-                  frame: nothing in the photograph names where it was taken. */}
-              <Image
-                src="/brand/slappz/lifestyle/slappz-waterfront-table-wide.webp"
-                alt="A SLAPPZ HQ branded table set up on a waterfront deck, product and caps laid out, boats moored behind."
-                fill
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                className="object-cover"
-              />
-              <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                    'linear-gradient(to top, #000 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0) 100%)',
-                }}
-              />
-              <p className="meta absolute bottom-5 left-5 text-acid">OUT OF QUEENS</p>
-            </div>
+            {/* Real SLAPPZ photography, supplied by SLAPPZ — a setup on a waterfront deck.
+                The caption says only what is in the frame. It used to read OUT OF QUEENS,
+                which is true of the brand but is not something this photograph shows, and
+                written under a print it reads as where the picture was taken. */}
+            <Print
+              src="/brand/slappz/lifestyle/slappz-waterfront-table-wide.webp"
+              alt="A SLAPPZ HQ branded table set up on a waterfront deck, product and caps laid out, boats moored behind."
+              rotate="-2deg"
+              tape="3deg"
+              aspect="aspect-5/4"
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              className="mx-auto w-full max-w-[36rem] self-center"
+            >
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em]">
+                The table, by the water
+              </span>
+            </Print>
           </div>
         </section>
 
-        {/* Activations + education — the actual growth engine */}
-        <section className="border-b border-hairline px-4 py-12 sm:px-6 sm:py-16">
+        {/* Activations + education — the actual growth engine. Three ways of working, not
+            three steps, so they carry no numerals. */}
+        <section className="tone-lemon px-5 py-16 sm:px-8 sm:py-24">
           <div className="mx-auto max-w-[1400px]">
-            <p className="meta text-acid">HOW WE GROW</p>
-            <h2 className="display mt-2 max-w-3xl text-[34px] leading-[0.95] text-paper sm:text-[52px]">
+            <p className="plate">HOW WE GROW</p>
+            <h2 className="display mt-4 max-w-5xl text-[clamp(2.75rem,8vw,6.5rem)] leading-[0.82]">
               ACTIVATIONS AND EDUCATION, NOT ADVERTISING
             </h2>
-            <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-muted">
+            <p className="mt-6 max-w-2xl text-[19px] font-medium leading-snug sm:text-[22px]">
               Awareness for a brand like ours doesn&apos;t come from spend. It comes from
               being in the room.
             </p>
 
-            <ol className="mt-9 grid gap-2.5 lg:grid-cols-3">
+            <ul className="rule-t mt-12">
               {HOW.map((item) => (
-                <li key={item.num} className="grain border border-hairline bg-surface p-6">
-                  <p
-                    className="display text-[52px] leading-none text-acid"
-                    style={{ textShadow: '3px 3px 0 var(--color-violet)' }}
-                  >
-                    {item.num}
+                <li
+                  key={item.label}
+                  className="rule-b grid gap-x-12 gap-y-3 py-7 sm:py-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:items-baseline"
+                >
+                  <p className="display text-[clamp(2.25rem,5.5vw,4.25rem)] leading-[0.86]">
+                    {item.label}
                   </p>
-                  <p className="display mt-5 text-[25px] text-paper">{item.label}</p>
-                  <p className="mt-2.5 text-[15px] leading-relaxed text-muted">{item.body}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section className="border-b border-hairline px-4 py-12 sm:px-6 sm:py-16">
-          <div className="mx-auto max-w-[1400px]">
-            <p className="meta text-acid">WHAT IT STANDS ON</p>
-            <h2 className="display mt-2 text-[34px] text-paper sm:text-[48px]">
-              TWO YEARS OF THIS
-            </h2>
-
-            <ul className="mt-8 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-              {PILLARS.map((pillar) => (
-                <li key={pillar.label} className="border border-hairline bg-surface p-5">
-                  <p className="meta text-acid">{pillar.label}</p>
-                  <p className="mt-2.5 text-[15px] leading-relaxed text-muted">{pillar.body}</p>
+                  <p className="soft max-w-2xl text-[17px] leading-relaxed">{item.body}</p>
                 </li>
               ))}
             </ul>
           </div>
         </section>
 
-        <section className="px-4 py-12 sm:px-6 sm:py-16">
+        <section className="tone-violet px-5 py-16 sm:px-8 sm:py-24">
           <div className="mx-auto max-w-[1400px]">
-            <h2 className="display text-[34px] text-paper sm:text-[48px]">
-              WANT IT ON YOUR SHELF?
+            <p className="plate">WHAT IT STANDS ON</p>
+            <h2 className="display mt-4 text-[clamp(3rem,10vw,8rem)] leading-[0.8]">
+              TWO YEARS <span className="extrude">OF THIS</span>
             </h2>
-            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">
-              We work directly with licensed New York retailers — and we&apos;ll come to you.
-            </p>
-            <Link
-              href="/wholesale"
-              className="meta mt-6 inline-flex min-h-11 items-center gap-2 border border-hairline-strong px-5 text-paper transition-colors hover:border-acid hover:text-acid"
-            >
-              CARRY SLAPPZ
-              <ArrowIcon size={13} />
-            </Link>
+
+            <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+              {PILLARS.map((pillar) => (
+                <li key={pillar.label} className="rule-t pt-5">
+                  <p className="display text-[clamp(1.75rem,2.6vw,2.4rem)] leading-[0.88]">
+                    {pillar.label}
+                  </p>
+                  <p className="soft mt-3 text-[16px] leading-relaxed">{pillar.body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="tone-acid px-5 py-16 sm:px-8 sm:py-24">
+          <div className="mx-auto grid max-w-[1400px] gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end">
+            <h2 className="display text-[clamp(3rem,10vw,8rem)] leading-[0.8]">
+              WANT IT ON <span className="extrude">YOUR SHELF?</span>
+            </h2>
+            <div>
+              <p className="text-[19px] font-medium leading-snug sm:text-[22px]">
+                We work directly with licensed New York retailers — and we&apos;ll come to you.
+              </p>
+              <Link href="/wholesale" className="btn btn-lg group mt-7">
+                CARRY SLAPPZ
+                <ArrowIcon size={20} className="arrow-step" />
+              </Link>
+            </div>
           </div>
         </section>
       </main>

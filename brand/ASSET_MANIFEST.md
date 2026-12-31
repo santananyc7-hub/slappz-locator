@@ -129,11 +129,11 @@ real SLAPPZ photography now.
 | `slappz-midtown-night.webp` | **Supplied by SLAPPZ** | Homepage `WE SHOW UP` tile 01 | 🟢 Yes, 1100 × 1375, 71KB |
 | `slappz-penn-station.webp` | **Supplied by SLAPPZ** | Homepage `WE SHOW UP` tile 02 | 🟢 Yes, 1100 × 1375, 183KB |
 | `slappz-cannafamily-cab.webp` | **Supplied by SLAPPZ** | Homepage `WE SHOW UP` tile 03 | 🟢 Yes, 1100 × 1375, 174KB |
-| `slappz-waterfront-table-wide.webp` | **Supplied by SLAPPZ** | `/about` — `OUT OF QUEENS` | 🟢 Yes, 1100 × 880, 155KB |
+| `slappz-waterfront-table-wide.webp` | **Supplied by SLAPPZ** | `/about`, set as a print. Caption "The table, by the water" — off the frame (it read `OUT OF QUEENS` until 2026-12-31, which the photograph does not show) | 🟢 Yes, 1100 × 880, 155KB |
 | `slappz-shelf-marble.webp` | **Supplied by SLAPPZ** | `/wholesale` — `WE SET IT UP IN YOUR SHOP` | 🟢 Yes, 1100 × 1375, 172KB |
 | `slappz-shelf-woodroom.webp` | **Supplied by SLAPPZ** | `/wholesale` — same strip | 🟢 Yes, 1100 × 1375, 212KB |
 | `slappz-shelf-blueroom.webp` | **Supplied by SLAPPZ** | `/wholesale` — same strip | 🟢 Yes, 1100 × 1375, 176KB |
-| `slappz-stand.webp` | **Supplied by SLAPPZ** | On the bench — not currently placed | 🟢 Yes, 768 × 1024, 71KB |
+| `slappz-stand.webp` | **Supplied by SLAPPZ** | Homepage about block (`ThisIsSlappz`), set as a print. Caption "On the table" — off the frame; alt names no strain | 🟢 Yes, 768 × 1024, 71KB |
 | `wild-handball.webp`, `wild-marina.webp`, `wild-platform.webp` | **AI-generated** | **Retired.** Superseded by the real photographs above | ⚪ Unplaced — kept, not deleted |
 
 ### Where the originals live

@@ -251,8 +251,13 @@ export function LocatorRoot({
         id="locator-hero"
         className={
           variant === 'hero'
-            ? 'grain isolate overflow-hidden border-b border-hairline px-4 pt-9 pb-8 sm:px-6 sm:pt-14 sm:pb-11 lg:pt-12 lg:pb-10'
-            : 'isolate overflow-hidden border-b border-hairline bg-surface px-4 pt-14 pb-8 sm:px-6 lg:pt-16'
+            ? 'tone-ink grain isolate overflow-hidden border-b border-hairline px-4 pt-9 pb-8 sm:px-6 sm:pt-14 sm:pb-11 lg:pt-12 lg:pb-10'
+            : // ACID. The search is the one thing on this page that has to be impossible to
+              // miss, and it used to be a dark panel under a dark section under a dark
+              // collection. Acid is the brand's action colour, so the place you type a ZIP
+              // is now a whole field of it; the map sits directly beneath, dark, and reads
+              // as the answer to it. Colours inside come from the field (FIELDS, globals.css).
+              'tone-acid isolate overflow-hidden px-5 pt-16 pb-12 sm:px-8 sm:pt-24 sm:pb-16'
         }
       >
         {/* Generated atmosphere, NOT a photograph of anywhere real — an outer-borough
@@ -316,7 +321,14 @@ export function LocatorRoot({
           </>
         )}
 
-        <div className="mx-auto max-w-[1400px]">
+        <div
+          className={
+            variant === 'section'
+              ? 'mx-auto grid max-w-[1400px] gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end'
+              : 'mx-auto max-w-[1400px]'
+          }
+        >
+          <div>
           {/* "SLAPPZ" is the REAL logo artwork, not type. Setting the brand name in a web
               font next to a custom-drawn mark always reads as an imitation of it — using the
               actual lockup is both more correct and a stronger brand signal.
@@ -337,16 +349,22 @@ export function LocatorRoot({
               hero is a leaf or a wisp of smoke, and § BRAND RULE bans both outright — along
               with Rasta palettes and neon-green-on-black dispensary templates. The honest
               signals available to this brand are the words and the product itself. */}
-          <p className={`meta rise mb-3 text-acid ${variant === 'hero' ? 'on-image' : ''}`}>
-            NEW YORK · 1G PRE-ROLLS
-          </p>
+          {variant === 'section' ? (
+            <p className="plate mb-4">NEW YORK · 1G PRE-ROLLS</p>
+          ) : (
+            <p className="meta rise on-image mb-3 text-acid">NEW YORK · 1G PRE-ROLLS</p>
+          )}
 
           {/* In 'section' the page already has an h1 (the cover), so this steps down to h2
               and drops the mark — the wordmark is in the masthead and on the cover, and a
               third is repetition rather than branding. The accessible name still carries
               both words, so the section is announced as "Find SLAPPZ" either way. */}
           {variant === 'section' ? (
-            <h2 className="display rise text-[clamp(2rem,5vw,3.75rem)] text-paper">Find SLAPPZ</h2>
+            <h2 className="display text-[clamp(4rem,15vw,11rem)] leading-[0.76]">
+              Find
+              <br />
+              <span className="extrude">SLAPPZ</span>
+            </h2>
           ) : (
           <h1 className="rise">
             {/* Desktop is the LARGEST step, not a step down. This used to read
@@ -361,6 +379,9 @@ export function LocatorRoot({
           </h1>
           )}
 
+          </div>
+
+          <div>
           {/* Sentence case, not `meta`. SLAPPZ_DIGITAL_SYSTEM.md § 4 puts supporting lines
               in letterspaced small caps, and that is right for a SHORT label — "THE BRAND
               THAT SLAPPZ", a date, a badge. Applying it to a full sentence was a
@@ -370,7 +391,13 @@ export function LocatorRoot({
               flat black or surface panel and reads fine; here it sits on a night PHOTOGRAPH,
               where a mid grey has almost nothing to separate it from the image behind. The
               hero is the one place the secondary text has to be as bright as the primary. */}
-          <p className="on-image rise rise-1 mt-4 max-w-2xl text-[17px] leading-relaxed text-paper sm:text-[19px]">
+          <p
+            className={
+              variant === 'section'
+                ? 'max-w-2xl text-[19px] font-medium leading-snug sm:text-[22px]'
+                : 'on-image rise rise-1 mt-4 max-w-2xl text-[17px] leading-relaxed text-paper sm:text-[19px]'
+            }
+          >
             Search your ZIP and get the licensed shops carrying it, closest first.
           </p>
 
@@ -387,8 +414,17 @@ export function LocatorRoot({
           </div>
 
           {origin && status === 'ok' && (
-            <p className="meta mt-4 text-muted" role="status">
-              SHOWING SPOTS NEAR <span className="text-acid">{origin.label}</span>
+            <p className="meta soft mt-4" role="status">
+              SHOWING SPOTS NEAR{' '}
+              <span
+                className={
+                  variant === 'hero'
+                    ? 'text-acid'
+                    : 'font-bold underline decoration-2 underline-offset-2'
+                }
+              >
+                {origin.label}
+              </span>
             </p>
           )}
 
@@ -408,12 +444,16 @@ export function LocatorRoot({
               phone, and centring left its tick floating beside the middle line. */}
           <ul className="rise rise-3 mt-6 flex flex-wrap items-start gap-x-5 gap-y-2">
             {trustPoints.map((point) => (
-              <li key={point} className="meta on-image flex items-start gap-1.5 text-paper/80">
-                <CheckIcon size={13} className="mt-0.5 shrink-0 text-acid" />
+              <li
+                key={point}
+                className={`meta flex items-start gap-1.5 ${variant === 'hero' ? 'on-image text-paper/80' : 'font-bold'}`}
+              >
+                <CheckIcon size={13} className="pop mt-0.5 shrink-0" />
                 {point}
               </li>
             ))}
           </ul>
+          </div>
         </div>
       </section>
 

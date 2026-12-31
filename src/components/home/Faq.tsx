@@ -106,32 +106,33 @@ export const FAQS: { q: string; a: React.ReactNode; plain: string }[] = [
 
 export function Faq() {
   return (
-    <section className="border-t border-hairline px-4 py-12 sm:px-6 sm:py-16">
-      {/* The container is max-w-[1400px] like every other section on the page, and the
-          READING column inside it is capped separately. This used to be a centred
-          max-w-[900px], which left the FAQ heading sitting 240px to the right of every other
-          heading on the homepage — the only section that did not line up. Keep the two
-          concerns separate: the outer box sets the page gutter, the inner one sets the
-          measure. */}
-      <div className="mx-auto max-w-[1400px]">
-        <div className="max-w-[900px]">
-        <p className="meta text-acid">QUESTIONS</p>
-        <h2 className="display mt-2 text-[38px] text-paper sm:text-[58px]">STRAIGHT ANSWERS</h2>
+    <section className="tone-ink relative overflow-hidden px-5 py-16 sm:px-8 sm:py-24">
+      {/* Two columns on a desktop: the heading holds still on the left while the answers
+          scroll past it on the right. On a phone it is one column and nothing sticks. */}
+      <div className="mx-auto grid max-w-[1400px] gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+        <div className="lg:sticky lg:top-24 lg:self-start">
+          <p className="plate">QUESTIONS</p>
+          <h2 className="display mt-4 text-[clamp(3.25rem,7.4vw,6.5rem)] max-lg:text-[clamp(3.25rem,13vw,6.5rem)] leading-[0.8]">
+            STRAIGHT
+            <br />
+            <span className="extrude">ANSWERS</span>
+          </h2>
+        </div>
 
-        <div className="mt-8 border-t border-hairline">
+        <div className="rule-t">
           {FAQS.map((faq) => (
-            <details key={faq.q} className="group border-b border-hairline">
-              <summary className="meta flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-paper transition-colors hover:text-acid [&::-webkit-details-marker]:hidden">
-                <span>{faq.q}</span>
-                <span
-                  aria-hidden="true"
-                  className="relative block h-3 w-3 shrink-0 text-acid before:absolute before:top-1/2 before:left-0 before:h-px before:w-3 before:-translate-y-1/2 before:bg-current after:absolute after:top-0 after:left-1/2 after:h-3 after:w-px after:-translate-x-1/2 after:bg-current after:transition-transform group-open:after:scale-y-0"
-                />
+            <details key={faq.q} className="faq-item rule-b group">
+              <summary className="flex cursor-pointer items-center justify-between gap-5 py-6 transition-colors hover:text-acid sm:py-7">
+                <span className="display text-[clamp(1.5rem,3.2vw,2.4rem)] leading-[0.92]">
+                  {faq.q}
+                </span>
+                <span aria-hidden="true" className="faq-mark" />
               </summary>
-              <div className="pb-5 text-[15px] leading-relaxed text-muted">{faq.a}</div>
+              <div className="field-copy soft max-w-2xl pb-7 text-[17px] leading-relaxed">
+                {faq.a}
+              </div>
             </details>
           ))}
-          </div>
         </div>
       </div>
     </section>

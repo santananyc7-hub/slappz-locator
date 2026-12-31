@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import { Print } from '@/components/site/Print';
+import { Talkers } from '@/components/home/Talkers';
 
 import { Header } from '@/components/site/Header';
 import { Footer } from '@/components/site/Footer';
@@ -63,7 +64,7 @@ const PILLARS = [
   ['BOLD FLAVORS', 'Terps that hit.'],
   ['CONSISTENT QUALITY', 'Customers come back.'],
   ['SHELF APPEAL', 'Packaging that stands out.'],
-];
+] as const;
 
 const STEPS = [
   ['01', 'REACH OUT', 'Email us or DM @slappz_hq. Tell us your shop and where you are.'],
@@ -77,21 +78,18 @@ export default function WholesalePage() {
       <Header />
       <main>
         <PageHero
+          tone="violet"
           kicker="FOR SHOP OWNERS, BUYERS & BUDTENDERS"
           title={
             <>
               PUT IT ON
               <br />
-              <span className="text-acid">YOUR SHELF</span>
+              <span className="extrude">YOUR SHELF</span>
             </>
           }
           lead="We'll visit your shop, meet the team, leave samples and talk about getting SLAPPZ 1g pre-rolls on your shelves."
         >
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href="mailto:wholesale@slappz.nyc"
-              className="display block-press block-shadow flex h-14 items-center gap-2 bg-acid px-6 text-[17px] text-ink"
-            >
+            <a href="mailto:wholesale@slappz.nyc" className="btn">
               <MailIcon size={16} />
               WHOLESALE@SLAPPZ.NYC
             </a>
@@ -99,127 +97,113 @@ export default function WholesalePage() {
               href="https://www.instagram.com/slappz_hq/"
               target="_blank"
               rel="noopener noreferrer"
-              className="display flex h-14 items-center gap-2 border border-hairline-strong px-6 text-[17px] text-paper transition-colors hover:border-acid hover:text-acid"
+              className="btn btn-ghost"
             >
               <InstagramIcon size={16} />
               DM @SLAPPZ_HQ
             </a>
-          </div>
         </PageHero>
 
-        <section className="border-b border-hairline px-4 py-12 sm:px-6 sm:py-16">
+        <section className="tone-ink overflow-hidden px-5 py-16 sm:px-8 sm:py-24">
           <div className="mx-auto max-w-[1400px]">
-            <p className="meta text-acid">WHY IT MOVES</p>
-            <h2 className="display mt-2 text-[34px] text-paper sm:text-[48px]">
-              WHAT YOU&apos;RE PUTTING ON THE SHELF
+            <p className="plate">WHY IT MOVES</p>
+            <h2 className="display mt-4 max-w-5xl text-[clamp(2.75rem,8vw,6.5rem)] leading-[0.82]">
+              WHAT YOU&apos;RE PUTTING <span className="extrude">ON THE SHELF</span>
             </h2>
 
-            <ul className="mt-8 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-              {PILLARS.map(([label, body]) => (
-                <li key={label} className="border border-hairline bg-surface p-5">
-                  <p className="meta text-acid">{label}</p>
-                  <p className="mt-2 text-[15px] text-muted">{body}</p>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-12">
+              <Talkers items={PILLARS} tones={['lemon', 'acid', 'pulp', 'violet']} hole="bg-ink" />
+            </div>
           </div>
         </section>
 
-        <section className="border-b border-hairline px-4 py-12 sm:px-6 sm:py-16">
+        {/* A real sequence, so it is numbered: reach out, we visit, you stock it. */}
+        <section className="tone-lemon px-5 py-16 sm:px-8 sm:py-24">
           <div className="mx-auto max-w-[1400px]">
-            <p className="meta text-acid">HOW IT WORKS</p>
-            <h2 className="display mt-2 text-[34px] text-paper sm:text-[48px]">
-              THREE STEPS
-            </h2>
+            <p className="plate">HOW IT WORKS</p>
+            <h2 className="display mt-4 text-[clamp(3rem,10vw,8rem)] leading-[0.8]">THREE STEPS</h2>
 
-            <ol className="mt-8 grid gap-2.5 lg:grid-cols-3">
+            <ol className="rule-t mt-12">
               {STEPS.map(([num, title, body]) => (
-                <li key={num} className="grain border border-hairline bg-surface p-6">
-                  <p
-                    className="display text-[58px] leading-none text-acid"
-                    style={{ textShadow: '3px 3px 0 var(--color-violet)' }}
-                  >
+                <li
+                  key={num}
+                  className="rule-b grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-6 gap-y-2 py-7 sm:gap-x-10 sm:py-9 lg:grid-cols-[9rem_minmax(0,1fr)_minmax(0,1.1fr)]"
+                >
+                  <p className="display extrude text-[clamp(3.25rem,8vw,6rem)] leading-[0.8]">
                     {num}
                   </p>
-                  <p className="display mt-5 text-[25px] text-paper">{title}</p>
-                  <p className="mt-2 text-[15px] leading-relaxed text-muted">{body}</p>
+                  <p className="display text-[clamp(2rem,5vw,4rem)] leading-[0.86]">{title}</p>
+                  <p className="soft col-span-2 max-w-xl text-[17px] leading-relaxed lg:col-span-1">
+                    {body}
+                  </p>
                 </li>
               ))}
             </ol>
           </div>
         </section>
 
-        <section className="border-b border-hairline px-4 py-12 sm:px-6 sm:py-16">
+        <section className="tone-ink overflow-hidden px-5 py-16 sm:px-8 sm:py-24">
           <div className="mx-auto max-w-[1400px]">
-            <p className="meta text-acid">WHAT IT LOOKS LIKE</p>
-            <h2 className="display mt-2 text-[34px] text-paper sm:text-[48px]">
-              WE SET IT UP IN YOUR SHOP
-            </h2>
-            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted">
-              This is what a SLAPPZ activation looks like in a licensed New York dispensary:
-              our table, our cloth and the full 1g range laid out.
-            </p>
+            <div className="grid gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,23rem)] lg:items-end">
+              <div>
+                <p className="plate">WHAT IT LOOKS LIKE</p>
+                <h2 className="display mt-4 text-[clamp(2.75rem,8vw,6.5rem)] leading-[0.82]">
+                  WE SET IT UP <span className="extrude">IN YOUR SHOP</span>
+                </h2>
+              </div>
+              <p className="soft text-[17px] leading-relaxed lg:pb-2">
+                This is what a SLAPPZ activation looks like in a licensed New York dispensary:
+                our table, our cloth and the full 1g range laid out.
+              </p>
+            </div>
 
-            <ul className="mt-8 grid gap-2.5 sm:grid-cols-3">
-              {SHELF_SHOTS.map((shot) => (
-                <li
-                  key={shot.src}
-                  className="relative overflow-hidden border border-hairline"
-                >
-                  <div className="relative aspect-4/5">
-                    <Image
-                      src={shot.src}
-                      alt={shot.alt}
-                      fill
-                      loading="lazy"
-                      sizes="(min-width: 640px) 33vw, 100vw"
-                      className="object-cover"
-                    />
-                    <div
-                      className="pointer-events-none absolute inset-0"
-                      style={{
-                        background:
-                          'linear-gradient(to top, #000 0%, rgba(0,0,0,0.45) 35%, rgba(0,0,0,0) 65%)',
-                      }}
-                    />
-                  </div>
-                  <p className="display absolute inset-x-0 bottom-0 p-5 text-[19px] text-paper">
-                    {shot.line}
-                  </p>
+            {/* No shop is named beside these: a name next to a shelf reads as a claim about
+                that shop's stock (CLAUDE.md § PHOTOGRAPHY). */}
+            <ul className="mt-12 grid gap-x-8 gap-y-12 px-2 sm:grid-cols-3 lg:gap-x-12">
+              {SHELF_SHOTS.map((shot, i) => (
+                <li key={shot.src} className={i === 1 ? 'sm:mt-10' : ''}>
+                  <Print
+                    src={shot.src}
+                    alt={shot.alt}
+                    rotate={['-2deg', '1.5deg', '-1deg'][i]}
+                    tape={['3deg', '-4deg', '2deg'][i]}
+                    sizes="(min-width: 640px) 33vw, 100vw"
+                  >
+                    <span className="display block text-[clamp(1.2rem,1.9vw,1.6rem)] leading-[0.92]">
+                      {shot.line}
+                    </span>
+                  </Print>
                 </li>
               ))}
             </ul>
           </div>
         </section>
 
-        <section className="grain bg-surface px-4 py-14 sm:px-6 sm:py-20">
+        <section className="tone-acid px-5 py-16 sm:px-8 sm:py-24">
           <div className="mx-auto max-w-[1400px]">
-            <h2 className="display max-w-3xl text-[40px] leading-[0.9] text-paper sm:text-[64px]">
+            <h2 className="display text-[clamp(3.25rem,11.5vw,10rem)] leading-[0.78]">
               LET&apos;S GROW TOGETHER.
               <br />
-              <span className="text-acid">LET&apos;S SLAPPZ.</span>
+              <span className="extrude">LET&apos;S SLAPPZ.</span>
             </h2>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href="mailto:wholesale@slappz.nyc"
-                className="display block-press block-shadow flex h-14 items-center gap-2 bg-acid px-6 text-[17px] text-ink"
-              >
-                <MailIcon size={16} />
-                WHOLESALE@SLAPPZ.NYC
-              </a>
-              <a
-                href="https://www.instagram.com/slappz_hq/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="display flex h-14 items-center gap-2 border border-hairline-strong px-6 text-[17px] text-paper transition-colors hover:border-acid hover:text-acid"
-              >
-                <InstagramIcon size={16} />
-                DM @SLAPPZ_HQ
-              </a>
+            <div className="mt-10 flex flex-wrap gap-4">
+            <a href="mailto:wholesale@slappz.nyc" className="btn btn-lg">
+              <MailIcon size={20} />
+              WHOLESALE@SLAPPZ.NYC
+            </a>
+            <a
+              href="https://www.instagram.com/slappz_hq/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-ghost btn-lg"
+            >
+              <InstagramIcon size={20} />
+              DM @SLAPPZ_HQ
+            </a>
             </div>
 
-            <p className="mt-8 max-w-2xl text-[15px] leading-relaxed text-muted">
+            <p className="soft mt-10 max-w-2xl text-[15px] leading-relaxed">
               Wholesale enquiries are for licensed New York cannabis retailers only. SLAPPZ
               operates under a New York OCM Processor (Type 3) licence.
             </p>

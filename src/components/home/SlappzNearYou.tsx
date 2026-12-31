@@ -10,11 +10,15 @@ import { useAttributedHref } from '@/lib/useAttributedHref';
 import type { Retailer } from '@/lib/types';
 
 /**
- * SLAPPZ NEAR YOU — a short, curated set of verified shops.
+ * WHO'S GOT IT — a short, curated set of verified shops.
  *
  * Deliberately NOT another directory: it shows a handful, leads with the flagship
  * relationships, and every route out of it points back at the locator or at a specific
  * store. The full list lives at /where-to-buy-slappz.
+ *
+ * The shops are light cards on the black field — the lemon one is the first flagship — each
+ * standing on the wordmark's violet extrude. They used to be three dark boxes on a dark
+ * page, which is the least visible a list of places to buy something can be.
  */
 export function SlappzNearYou({ retailers }: { retailers: Retailer[] }) {
   // Flagships first, then whatever else is verified. Capped — this is a taste of the list.
@@ -24,56 +28,64 @@ export function SlappzNearYou({ retailers }: { retailers: Retailer[] }) {
 
   return (
     <Section
+      tone="ink"
       kicker="VERIFIED RETAILERS"
-      title="WHO'S GOT IT"
-      lead="A few of the shops keeping it stocked. Search your ZIP up top for the closest ones."
+      title={
+        <>
+          WHO&apos;S <span className="extrude">GOT IT</span>
+        </>
+      }
+      lead="A few of the shops carrying SLAPPZ. Search your ZIP for the ones closest to you."
       cta={{ label: 'SEARCH BY ZIP', href: '/#locator' }}
     >
-      <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-        {featured.map((retailer) => (
-          <ShopCard key={retailer.id} retailer={retailer} />
+      <div className="grid gap-x-7 gap-y-9 pr-2 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr]">
+        {featured.map((retailer, i) => (
+          <ShopCard key={retailer.id} retailer={retailer} lead={i === 0} />
         ))}
       </div>
     </Section>
   );
 }
 
-function ShopCard({ retailer }: { retailer: Retailer }) {
+function ShopCard({ retailer, lead }: { retailer: Retailer; lead: boolean }) {
   const menuHref = useAttributedHref(retailer.menuUrl);
 
   return (
-    <article className="flex flex-col justify-between border-l-[3px] border-l-hairline bg-surface p-5 transition-colors hover:border-l-acid">
+    <article
+      className={`shop-tag flex flex-col justify-between p-6 sm:p-7 ${lead ? 'tone-lemon' : 'tone-pulp'}`}
+    >
       <div>
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="display text-[29px] text-paper">{retailer.name}</h3>
-          {retailer.featured && (
-            <span className="meta shrink-0 bg-violet px-2 py-1 text-[12px] text-paper">
-              FLAGSHIP
-            </span>
-          )}
+        <div className="flex min-h-7 items-center justify-between gap-3">
+          <p className="font-mono text-[12px] font-bold uppercase tracking-[0.18em]">
+            {[retailer.neighborhood, retailer.borough ?? retailer.address.city]
+              .filter(Boolean)
+              .join(' · ')}
+          </p>
+          {retailer.featured && <span className="plate shrink-0">FLAGSHIP</span>}
         </div>
 
-        <p className="meta mt-2 text-muted">
-          {[retailer.neighborhood, retailer.borough ?? retailer.address.city]
-            .filter(Boolean)
-            .join(' · ')}
-        </p>
+        <h3
+          className={`display mt-5 leading-[0.84] ${lead ? 'text-[clamp(2.6rem,5vw,4.25rem)]' : 'text-[clamp(2.2rem,3.6vw,3.1rem)]'}`}
+        >
+          {retailer.name}
+        </h3>
 
-        <p className="mt-3 text-[15px] leading-snug text-muted">
-          {retailer.address.street}, {retailer.address.city}, {retailer.address.state}{' '}
-          {retailer.address.zip}
+        <p className="soft mt-4 text-[15px] leading-snug">
+          {retailer.address.street}
+          <br />
+          {retailer.address.city}, {retailer.address.state} {retailer.address.zip}
         </p>
       </div>
 
-      <div className="mt-5 flex flex-wrap gap-2">
+      <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-3">
         <a
           href={directionsUrl(retailer)}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => track('directions_click', { retailer: retailer.slug, placement: 'home-near-you' })}
-          className="meta flex min-h-11 items-center gap-1.5 border border-hairline-strong px-3 text-paper transition-colors hover:border-acid hover:text-acid"
+          className="btn btn-sm"
         >
-          <NavIcon size={13} />
+          <NavIcon size={14} />
           DIRECTIONS
         </a>
 
@@ -83,16 +95,16 @@ function ShopCard({ retailer }: { retailer: Retailer }) {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => track('menu_click', { retailer: retailer.slug, placement: 'home-near-you' })}
-            className="meta flex min-h-11 items-center gap-1.5 border border-hairline-strong px-3 text-paper transition-colors hover:border-acid hover:text-acid"
+            className="btn btn-ghost btn-sm"
           >
-            <BagIcon size={13} />
+            <BagIcon size={14} />
             SHOP
           </a>
         )}
 
         <Link
           href={`/stores/${retailer.slug}`}
-          className="meta flex min-h-11 items-center border border-transparent px-3 text-muted underline underline-offset-4 transition-colors hover:border-hairline hover:text-acid"
+          className="flex min-h-11 items-center px-1 font-mono text-[12px] font-bold uppercase tracking-[0.16em] underline decoration-2 underline-offset-4"
         >
           DETAILS
         </Link>

@@ -334,6 +334,46 @@ locator → the rest. Four things about it are easy to break without noticing:
 
 ---
 
+## FIELDS — everything below the cover (branch `run-02`, 2026-12-31)
+
+SLAPPZ said the rest of the site still looked the same after the cover was rebuilt, and asked
+for a complete revamp. Every section and every inner page used to be one thing: black ground,
+acid eyebrow, white heading, a grid of bordered boxes. They are now **fields** — one flat
+colour off the Run 02 pack per section — and the pieces inside read their colours from the
+field. `FIELDS` in `src/app/globals.css` is the whole system.
+
+- **Five tones:** `tone-ink`, `tone-pulp`, `tone-violet`, `tone-lemon`, `tone-acid`. A tone
+  sets custom properties (`--fg`, `--fg-soft`, `--rule`, `--btn-*`, `--ring`…) and nothing
+  else. Inside one, use `plate`, `btn` / `btn-ghost`, `soft`, `rule-t`, `extrude` — never a
+  hard-coded `text-paper` or `text-acid`, which is only right on black.
+- **Acid is where you type a ZIP.** The locator's search and NAME THE AREA are the two acid
+  fields on the homepage, and that is deliberate. Do not hand acid to a third section.
+- **A tone can nest.** The request form is a `tone-ink` ticket on the acid field; the shop
+  cards are `tone-pulp` / `tone-lemon` on black. That is why the focus ring is a custom
+  property and not a selector per tone.
+- **`extrude` is the wordmark's extrude on a word of type.** One word per heading, at most.
+- **Lists are lists.** Markets, the ways SLAPPZ grows, wholesale steps and the locations
+  directory are full-width ruled rows, not card grids. Numerals appear only on the wholesale
+  steps, because that is the only real sequence.
+- **Photographs are prints** (`Print`): white border, tape, caption on the border. No scrim
+  is painted over SLAPPZ's photography any more. § PHOTOGRAPHY still governs every caption.
+- **The trade pillars are shelf talkers** (`Talkers`) — pass `tones` so no card matches the
+  field it stands on.
+- **The site ticker (`Marquee`) was left alone on purpose.** It sits above the cover, so its
+  height is part of the cover's fold budget (see the tube-height bullet above).
+- **While `release` is `coming-soon`, `/products` says so too.** Each Run 02 row carries a
+  COMING SOON plate and links to "shops that carry SLAPPZ", not "find this".
+
+Dribbble was the reference SLAPPZ pointed at. What was taken is pattern, not artwork: flat
+colour blocking, oversized condensed type, hard-offset buttons, tilted cards, tape. Nothing
+was copied from a shot.
+
+**Headless full-page screenshots lie about this design.** A `captureBeyondViewport` capture
+of a tall page paints some words inside display headings at a fraction of their size while their computed
+size is correct. Check a suspect heading in a real window before "fixing" it.
+
+---
+
 ## MOBILE-FIRST RULE
 
 Assume traffic arrives from:

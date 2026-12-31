@@ -1,15 +1,19 @@
 import Link from 'next/link';
 
 import { Section } from './Section';
-import { PinIcon } from '@/components/brand/Icons';
+import { ArrowIcon } from '@/components/brand/Icons';
 import { buildMarkets } from '@/lib/markets';
 import type { Retailer } from '@/lib/types';
 
 /**
- * WHERE SLAPPZ HITS — geographic discovery.
+ * BOROUGH BY BOROUGH — geographic discovery, set as an index.
  *
- * Nav calls this "LOCATIONS" for clarity; the page gets the brand's language. Markets are
- * derived from verified retailers, so this can never claim a borough SLAPPZ hasn't reached.
+ * It was a grid of six identical boxes. A list of places is a LIST: one full-width row per
+ * market, the name as large as the row allows, the shop count beside it. Each row is a link
+ * and fills from the left on hover (`market-row` in globals.css).
+ *
+ * Markets are derived from verified retailers, so this can never claim a borough SLAPPZ
+ * hasn't reached, and the counts cannot drift from the data.
  */
 export function WhereSlappzHits({ retailers }: { retailers: Retailer[] }) {
   const markets = buildMarkets(retailers);
@@ -17,36 +21,38 @@ export function WhereSlappzHits({ retailers }: { retailers: Retailer[] }) {
   return (
     <Section
       id="where-slappz-hits"
+      tone="lemon"
       kicker="LOCATIONS"
-      title="BOROUGH BY BOROUGH"
+      title={
+        <>
+          BOROUGH
+          <br />
+          BY BOROUGH
+        </>
+      }
       lead="Every market it has reached so far. New York only — when that changes, so does this."
       cta={{ label: 'VIEW ALL LOCATIONS', href: '/where-to-buy-slappz' }}
     >
-      <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="rule-t">
         {markets.map((market) => (
-          <Link
-            key={market.slug}
-            href={`/where-to-buy-slappz#${market.slug}`}
-            className="group flex flex-col justify-between border border-hairline bg-surface p-5 transition-colors hover:border-acid sm:min-h-[190px]"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <h3 className="display text-[34px] text-paper transition-colors group-hover:text-acid sm:text-[40px]">
+          <li key={market.slug}>
+            <Link href={`/where-to-buy-slappz#${market.slug}`} className="market-row group">
+              <span className="market-name display text-[clamp(2.6rem,7.4vw,5.75rem)] leading-[0.82]">
                 {market.name}
-              </h3>
-              <PinIcon size={18} className="mt-1 shrink-0 text-violet" />
-            </div>
-
-            <div className="mt-6">
-              <p className="text-[15px] leading-relaxed text-muted">
-                {market.neighborhoods.join(' · ')}
-              </p>
-              <p className="meta tabular mt-3 text-acid">
+              </span>
+              <span className="market-count market-num tabular font-mono text-[13px] font-bold uppercase tracking-[0.16em]">
                 {market.retailerCount} {market.retailerCount === 1 ? 'SHOP' : 'SHOPS'}
-              </p>
-            </div>
-          </Link>
+              </span>
+              <span className="market-hoods soft mt-2 text-[14px] leading-relaxed lg:mt-0">
+                {market.neighborhoods.join(' · ')}
+              </span>
+              <span className="market-arrow" aria-hidden="true">
+                <ArrowIcon size={30} className="arrow-step" />
+              </span>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
     </Section>
   );
 }

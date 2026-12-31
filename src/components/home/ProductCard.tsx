@@ -25,68 +25,87 @@ import type { Product } from '@/lib/types';
  * currently producing wastes their trip and is exactly the false impression CLAUDE.md
  * § RETAILER RULES is there to prevent.
  */
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({
+  product,
+  flip = false,
+  comingSoon = false,
+}: {
+  product: Product;
+  /** Puts the pack on the right, so consecutive rows alternate. */
+  flip?: boolean;
+  /**
+   * True while the product's edition has not reached a shelf. The row then says so and does
+   * not offer to "find" it — see `release` in src/data/editions.ts.
+   */
+  comingSoon?: boolean;
+}) {
+  const label = [product.strainType, product.format, product.category?.replace('-', ' ')]
+    .filter(Boolean)
+    .join(' · ');
+
   return (
-    <article className="grain group flex flex-col justify-between border border-hairline bg-surface p-5 transition-colors hover:border-hairline-strong sm:min-h-[300px] sm:p-6">
+    <article className="rule-b grid items-center gap-x-14 gap-y-7 py-12 sm:py-16 lg:grid-cols-2">
+      {product.image ? (
+        <div className={`relative aspect-5/2 w-full ${flip ? 'lg:order-2' : ''}`}>
+          <Image
+            src={product.image}
+            alt={product.name}
+            fill
+            loading="lazy"
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className={`object-contain ${
+              // Desaturated rather than dimmed: the pack shot stays legible, but it reads as
+              // shelved next to the ones that are in production.
+              product.soldOut ? 'opacity-60 saturate-[0.45]' : ''
+            }`}
+          />
+        </div>
+      ) : (
+        <p
+          className={`display extrude text-[clamp(5rem,16vw,11rem)] leading-[0.8] ${flip ? 'lg:order-2' : ''}`}
+          aria-hidden="true"
+        >
+          {product.format}
+        </p>
+      )}
+
       <div>
-        <div className="flex items-center justify-between gap-3">
-          <p className="meta text-muted">{product.category?.replace('-', ' ')}</p>
+        <div className="flex flex-wrap items-center gap-3">
+          {label && <span className="plate">{label}</span>}
           {product.soldOut ? (
-            <span className="meta border border-magenta px-2 py-1 text-[12px] text-magenta">
-              SOLD OUT
+            <span className="border-2 border-magenta px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase leading-none tracking-[0.2em] text-magenta">
+              Sold out
             </span>
           ) : (
-            product.strainType && (
-              <span className="meta border border-hairline-strong px-2 py-1 text-[12px] text-acid">
-                {product.strainType}
+            comingSoon && (
+              <span className="border-2 border-edition px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase leading-none tracking-[0.2em] text-edition">
+                Coming soon
               </span>
             )
           )}
         </div>
 
-        {product.image ? (
-          <div className="relative mt-4 aspect-5/2 w-full">
-            <Image
-              src={product.image}
-              alt={product.name}
-              fill
-              loading="lazy"
-              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-              className={`object-contain transition-transform duration-500 group-hover:scale-[1.04] ${
-                // Desaturated rather than dimmed: the pack shot stays legible, but it reads as
-                // shelved next to the ones that are in production.
-                product.soldOut ? 'opacity-60 saturate-[0.45]' : ''
-              }`}
-            />
-          </div>
-        ) : (
-          <p
-            className="display mt-6 text-[70px] leading-[0.85] text-acid sm:text-[88px]"
-            style={{ textShadow: '4px 4px 0 var(--color-violet)' }}
-            aria-hidden="true"
-          >
-            {product.format}
-          </p>
-        )}
-      </div>
+        <h2 className="display mt-5 text-[clamp(3.25rem,9.5vw,7.5rem)] leading-[0.8]">
+          {product.name}
+        </h2>
 
-      <div className="mt-8">
-        <h3 className="display text-[27px] text-paper sm:text-[32px]">{product.name}</h3>
         {product.tagline && (
-          <p className="mt-2 text-[15px] leading-relaxed text-muted">{product.tagline}</p>
+          <p className="soft mt-5 max-w-md text-[18px] leading-relaxed">{product.tagline}</p>
         )}
 
         {product.soldOut ? (
-          <p className="meta mt-5 flex min-h-11 w-full items-center justify-center border border-hairline-strong text-muted">
-            BACK SOON
+          <p className="mt-7 font-mono text-[12px] font-bold uppercase tracking-[0.2em] text-muted">
+            Back soon
           </p>
+        ) : comingSoon ? (
+          <Link href="/#locator" className="btn btn-ghost group mt-7">
+            SHOPS THAT CARRY SLAPPZ
+            <ArrowIcon size={16} className="arrow-step" />
+          </Link>
         ) : (
-          <Link
-            href="/#locator"
-            className="meta mt-5 flex min-h-11 w-full items-center justify-center gap-2 bg-acid text-ink transition-transform hover:-translate-y-px"
-          >
-            FIND THIS
-            <ArrowIcon size={13} />
+          <Link href="/#locator" className="btn group mt-7">
+            FIND A SHOP
+            <ArrowIcon size={16} className="arrow-step" />
           </Link>
         )}
       </div>

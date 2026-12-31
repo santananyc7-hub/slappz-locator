@@ -65,28 +65,33 @@ export function PullUpNext() {
   }
 
   return (
-    <section className="grain border-t border-hairline px-4 py-14 sm:px-6 sm:py-20">
+    // ACID, the same field the locator's search stands on: on this site acid is where you
+    // type a ZIP. The form itself is a black ticket set into it, so the inputs keep the
+    // contrast they were built with.
+    <section className="tone-acid relative overflow-hidden px-5 py-16 sm:px-8 sm:py-24">
       <div className="mx-auto max-w-[1400px]">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+        <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
           <div>
-            <p className="meta text-magenta">DEMAND</p>
-            <h2 className="display mt-2 text-[43px] leading-[0.9] text-paper sm:text-[66px]">
-              NAME THE
+            <p className="plate">NOT NEAR YOU YET?</p>
+            <h2 className="display mt-4 text-[clamp(3.5rem,13vw,10rem)] leading-[0.78]">
+              NAME
               <br />
-              <span className="text-acid">AREA</span>
+              THE
+              <br />
+              <span className="extrude">AREA</span>
             </h2>
-            <p className="mt-5 max-w-md text-[16px] leading-relaxed text-muted">
+            <p className="soft mt-8 max-w-md text-[18px] font-medium leading-relaxed">
               This moves one shop at a time. Tell us your area and the shop you want it in —
               that&apos;s how we decide where to go next.
             </p>
           </div>
 
           {state === 'done' ? (
-            <div className="flex items-start gap-3 self-start border border-acid bg-surface p-6">
-              <CheckIcon size={20} className="mt-0.5 shrink-0 text-acid" />
+            <div className="tone-ink flex items-start gap-4 self-center p-7 shadow-[8px_8px_0_0_var(--color-violet)] sm:p-9">
+              <CheckIcon size={26} className="mt-1 shrink-0 text-acid" />
               <div>
-                <p className="display text-[27px] text-acid">GOT IT. THANK YOU.</p>
-                <p className="mt-2 text-[15px] leading-relaxed text-muted">
+                <p className="display text-[34px] text-acid sm:text-[44px]">GOT IT. THANK YOU.</p>
+                <p className="mt-3 text-[16px] leading-relaxed text-muted">
                   {zip} is on the list{shop.trim() ? `, and so is ${shop.trim()}` : ''}. New
                   shops get announced on{' '}
                   <a
@@ -103,8 +108,11 @@ export function PullUpNext() {
               </div>
             </div>
           ) : (
-            <form onSubmit={submit} className="self-start">
-              <div className="grid gap-3 sm:grid-cols-2">
+            <form
+              onSubmit={submit}
+              className="tone-ink self-center p-6 shadow-[8px_8px_0_0_var(--color-violet)] sm:p-9"
+            >
+              <div className="grid gap-4 sm:grid-cols-2">
                 <Field
                   id="pull-zip"
                   label="ZIP CODE"
@@ -125,7 +133,7 @@ export function PullUpNext() {
                 />
               </div>
 
-              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <Field
                   id="pull-shop"
                   label="A SHOP THAT SHOULD CARRY IT"
@@ -145,7 +153,7 @@ export function PullUpNext() {
               </div>
 
               {error && (
-                <p role="alert" className="mt-3 text-[15px] text-magenta">
+                <p role="alert" className="mt-4 text-[15px] text-magenta">
                   {error}
                 </p>
               )}
@@ -153,13 +161,17 @@ export function PullUpNext() {
               <button
                 type="submit"
                 disabled={state === 'sending'}
-                className="display block-press block-shadow mt-5 flex h-14 w-full items-center justify-center gap-2 bg-acid px-6 text-[18px] text-ink disabled:opacity-60 sm:w-auto"
+                className="btn btn-lg group mt-6 w-full disabled:opacity-60"
               >
-                {state === 'sending' ? <SpinnerIcon size={16} /> : <ArrowIcon size={16} />}
                 BRING SLAPPZ HERE
+                {state === 'sending' ? (
+                  <SpinnerIcon size={18} />
+                ) : (
+                  <ArrowIcon size={18} className="arrow-step" />
+                )}
               </button>
 
-              <p className="mt-3 text-[14px] leading-relaxed text-muted">
+              <p className="mt-4 text-[14px] leading-relaxed text-muted">
                 We store your ZIP and whatever you type here. No precise location, no tracking.
               </p>
             </form>
@@ -209,7 +221,7 @@ function Field({
         inputMode={inputMode}
         autoComplete={autoComplete}
         aria-invalid={invalid ? 'true' : undefined}
-        className="meta mt-1.5 h-14 w-full border border-hairline-strong bg-ink px-4 text-[15px] text-paper placeholder:text-muted placeholder:normal-case focus:border-acid focus:outline-none"
+        className="meta mt-2 h-14 w-full border-2 border-hairline-strong bg-surface px-4 text-[15px] text-paper placeholder:text-muted placeholder:normal-case focus:border-acid focus:outline-none"
       />
     </div>
   );

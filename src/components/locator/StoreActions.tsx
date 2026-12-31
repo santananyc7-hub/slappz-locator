@@ -20,13 +20,13 @@ export function StoreActions({ retailer }: { retailer: Retailer }) {
   }, [retailer.slug]);
 
   return (
-    <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+    <div className="mt-7 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap">
       <a
         href={directionsUrl(retailer)}
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => track('directions_click', { retailer: retailer.slug, placement: 'store-page' })}
-        className="display block-press block-shadow-sm flex items-center justify-center gap-2 bg-acid px-6 py-3.5 text-[17px] text-ink"
+        className="btn"
       >
         <NavIcon size={16} />
         GET DIRECTIONS
@@ -38,7 +38,7 @@ export function StoreActions({ retailer }: { retailer: Retailer }) {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => track('menu_click', { retailer: retailer.slug, placement: 'store-page' })}
-          className="display flex items-center justify-center gap-2 border border-hairline-strong px-6 py-3.5 text-[17px] text-paper transition-colors hover:border-acid hover:text-acid"
+          className="btn btn-ghost"
         >
           <BagIcon size={16} />
           SHOP STORE
@@ -48,7 +48,7 @@ export function StoreActions({ retailer }: { retailer: Retailer }) {
       {retailer.phone && (
         <a
           href={`tel:${retailer.phone}`}
-          className="display flex items-center justify-center gap-2 border border-hairline-strong px-6 py-3.5 text-[17px] text-paper transition-colors hover:border-acid hover:text-acid"
+          className="btn btn-ghost"
         >
           <PhoneIcon size={16} />
           CALL
