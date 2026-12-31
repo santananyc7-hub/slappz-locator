@@ -134,10 +134,21 @@ export function Evolution({
               In the summer of 2026 it was a single run, and we walked it into shops
               ourselves, one counter at a time.
             </p>
+            {/* HOW it grew, which SLAPPZ asked to have spelled out. Each clause is an entry
+                in src/data/record.ts, with the Instagram post it was read from: the four
+                August pop-ups, the two fall trade floors (Revelry, Hall of Flowers), the
+                budtender training. If an entry there is corrected, correct this too. It is
+                the one typed history on the spread; the strip below it shows the rest. */}
+            <p className="mt-5 max-w-[42ch] text-lg leading-relaxed text-black/75">
+              Then we kept showing up. Four pop-ups in three weeks that August. Two trade
+              floors in the fall. Budtender training behind the counter, so the people
+              selling it could speak on it.
+            </p>
             <p className="mt-5 max-w-[42ch] text-lg leading-relaxed text-black/75">
               It didn&apos;t stay small. Shop by shop it spread out of Queens,{' '}
-              {upstate ? 'across the city and upstate' : 'across the city'}, and now the lineup
-              is growing too.
+              {upstate ? 'across the city and upstate' : 'across the city'}. Now the lineup is
+              growing too: {edition.collection ?? edition.title} is{' '}
+              {edition.release === 'coming-soon' ? 'next' : 'here'}.
             </p>
 
             <p className="mt-9 font-mono text-[11px] uppercase tracking-[0.24em] text-black/60">
