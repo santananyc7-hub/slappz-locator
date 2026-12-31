@@ -2,6 +2,7 @@ import { Print } from '@/components/site/Print';
 import Link from 'next/link';
 
 import { ArrowIcon } from '@/components/brand/Icons';
+import { fitWords } from '@/lib/fit';
 
 /**
  * The homepage brand block.
@@ -43,11 +44,16 @@ export function ThisIsSlappz() {
         <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
           <div>
             <p className="plate">ABOUT</p>
-            <h2 className="display mt-4 text-[clamp(3.5rem,12.5vw,10rem)] leading-[0.78]">
-              WE&apos;RE FROM
-              <br />
-              <span className="extrude">QUEENS</span>
-            </h2>
+            <div className="fit-box">
+              <h2
+                className="display fit mt-4 leading-[0.78] [--fit-size:clamp(3.5rem,12.5vw,10rem)]"
+                style={fitWords("WE'RE FROM QUEENS")}
+              >
+                WE&apos;RE FROM
+                <br />
+                <span className="extrude">QUEENS</span>
+              </h2>
+            </div>
 
             <p className="mt-9 max-w-xl text-[20px] font-medium leading-snug sm:text-[24px]">
               We built SLAPPZ around a pre-roll we&apos;d smoke ourselves, rolled in the

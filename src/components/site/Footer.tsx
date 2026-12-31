@@ -82,7 +82,13 @@ export function Footer() {
 /** 21+, as a seal. The rim lettering turns slowly; reduced motion holds it still. */
 function AgeSeal() {
   return (
-    <div className="relative h-28 w-28 shrink-0 sm:h-36 sm:w-36" aria-hidden="true">
+    // Smaller on a narrow phone and gone on the narrowest: at full size it squeezed the links
+    // beside it until @SLAPPZ_HQ ran out of its column. It is decoration; the words are in
+    // the paragraph below.
+    <div
+      className="relative hidden h-24 w-24 shrink-0 min-[360px]:block min-[400px]:h-28 min-[400px]:w-28 sm:h-36 sm:w-36"
+      aria-hidden="true"
+    >
       <svg viewBox="0 0 200 200" className="stamp-ring h-full w-full">
         <defs>
           <path id="seal-rim" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />

@@ -6,6 +6,7 @@ import { ArrowIcon, CheckIcon, NavIcon, SpinnerIcon } from '@/components/brand/I
 import { directionsUrl, formatDistance } from '@/lib/geo';
 import { getUtm, track } from '@/lib/analytics';
 import type { GeocodeResult, RetailerResult } from '@/lib/types';
+import { fitWords } from '@/lib/fit';
 
 /**
  * The most valuable screen in the product after the search itself.
@@ -93,9 +94,14 @@ export function ZeroResults({
           {closest && (
             <div className="rule-t mt-8 pt-6">
               <p className="meta soft">CLOSEST SLAPPZ ANYWHERE</p>
-              <h3 className="display mt-2 text-[clamp(1.875rem,7vw,2.5rem)] leading-[0.88]">
-                {closest.name}
-              </h3>
+              <div className="fit-box mt-2">
+                <h3
+                  className="display fit leading-[0.88] [--fit-size:clamp(1.875rem,7vw,2.5rem)]"
+                  style={fitWords(closest.name)}
+                >
+                  {closest.name}
+                </h3>
+              </div>
               <p className="mt-2 text-[15px]">
                 <span className="tabular font-bold">
                   {formatDistance(closest.distanceMiles)} AWAY

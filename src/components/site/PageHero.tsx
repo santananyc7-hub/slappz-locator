@@ -1,4 +1,5 @@
 import type { Tone } from '@/components/home/Section';
+import { fitWords } from '@/lib/fit';
 
 /**
  * The opening field of every inner page: the page's name at the largest size the screen
@@ -28,9 +29,14 @@ export function PageHero({
     >
       <div className="mx-auto max-w-[1400px]">
         <p className="plate">{kicker}</p>
-        <h1 className="display mt-4 text-[clamp(3.75rem,13.5vw,12rem)] leading-[0.78]">
-          {title}
-        </h1>
+        <div className="fit-box">
+          <h1
+            className="display fit mt-4 leading-[0.78] [--fit-size:clamp(3.75rem,13.5vw,12rem)]"
+            style={fitWords(title)}
+          >
+            {title}
+          </h1>
+        </div>
 
         <div className="mt-9 grid gap-x-16 gap-y-6 sm:mt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
           {lead && (

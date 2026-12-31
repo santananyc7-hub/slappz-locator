@@ -6,6 +6,7 @@ import { Header } from '@/components/site/Header';
 import { Footer } from '@/components/site/Footer';
 import { PageHero } from '@/components/site/PageHero';
 import { ArrowIcon, InstagramIcon } from '@/components/brand/Icons';
+import { fitWords } from '@/lib/fit';
 
 export const metadata: Metadata = {
   title: 'About SLAPPZ — NYC Cannabis, Queens Born',
@@ -154,9 +155,14 @@ export default function AboutPage() {
         <section className="tone-lemon px-5 py-16 sm:px-8 sm:py-24">
           <div className="mx-auto max-w-[1400px]">
             <p className="plate">HOW WE GROW</p>
-            <h2 className="display mt-4 max-w-5xl text-[clamp(2.75rem,8vw,6.5rem)] leading-[0.82]">
-              ACTIVATIONS AND EDUCATION, NOT ADVERTISING
-            </h2>
+            <div className="fit-box mt-4 max-w-5xl">
+              <h2
+                className="display fit leading-[0.82] [--fit-size:clamp(2.75rem,8vw,6.5rem)]"
+                style={fitWords('ACTIVATIONS AND EDUCATION, NOT ADVERTISING')}
+              >
+                ACTIVATIONS AND EDUCATION, NOT ADVERTISING
+              </h2>
+            </div>
             <p className="mt-6 max-w-2xl text-[19px] font-medium leading-snug sm:text-[22px]">
               Awareness for a brand like ours doesn&apos;t come from spend. It comes from
               being in the room.

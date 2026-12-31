@@ -35,6 +35,15 @@ if (!chrome) throw new Error('Chrome not found. Set CHROME_PATH.');
 const res = await fetch(url);
 if (!res.ok) throw new Error(`${url} answered ${res.status}. Is the dev server running?`);
 
+// The real typeface or nothing. When the dev server cannot reach Google Fonts it serves a
+// fallback and says so only in its own log, and a card photographed then is set in Arial.
+// That happened once, and the card looked plausible enough to be shown before it was caught.
+const sheets = [...new Set([...(await res.text()).matchAll(/href="([^"]+\.css[^"]*)"/g)].map((m) => m[1].replace(/&amp;/g, '&')))];
+const css = (await Promise.all(sheets.map((h) => fetch(new URL(h, base)).then((r) => r.text())))).join('\n');
+if (!/@font-face\s*\{[^}]*font-family:\s*["']?Archivo["']?\s*[;}]/.test(css)) {
+  throw new Error('The page is not using the real Archivo typeface. Restart the dev server and run this again.');
+}
+
 const dir = mkdtempSync(join(tmpdir(), 'slappz-card-'));
 const shot = join(dir, 'card.png');
 try {

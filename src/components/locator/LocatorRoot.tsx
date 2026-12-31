@@ -14,6 +14,7 @@ import { ZeroResults } from './ZeroResults';
 import { track } from '@/lib/analytics';
 import { DEFAULT_SCENE, type Scene } from '@/lib/scene';
 import type { Coordinates, GeocodeResult, Retailer, RetailerResult } from '@/lib/types';
+import { fitWords } from '@/lib/fit';
 
 /**
  * MapLibre is the only heavy dependency in the project. Loading it client-side after first
@@ -360,11 +361,16 @@ export function LocatorRoot({
               third is repetition rather than branding. The accessible name still carries
               both words, so the section is announced as "Find SLAPPZ" either way. */}
           {variant === 'section' ? (
-            <h2 className="display text-[clamp(4rem,15vw,11rem)] leading-[0.76]">
-              Find
-              <br />
-              <span className="extrude">SLAPPZ</span>
-            </h2>
+            <div className="fit-box">
+              <h2
+                className="display fit leading-[0.76] [--fit-size:clamp(4rem,15vw,11rem)]"
+                style={fitWords('FIND SLAPPZ')}
+              >
+                Find
+                <br />
+                <span className="extrude">SLAPPZ</span>
+              </h2>
+            </div>
           ) : (
           <h1 className="rise">
             {/* Desktop is the LARGEST step, not a step down. This used to read

@@ -5,6 +5,7 @@ import { directionsUrl, formatDistance, formatPhone } from '@/lib/geo';
 import { track } from '@/lib/analytics';
 import { useAttributedHref } from '@/lib/useAttributedHref';
 import type { RetailerResult } from '@/lib/types';
+import { fitWords } from '@/lib/fit';
 
 /**
  * THE ANSWER.
@@ -28,12 +29,15 @@ export function NearestCard({ retailer }: { retailer: RetailerResult }) {
     >
       <p className="plate">NEAREST SLAPPZ</p>
 
-      <h2
-        id="nearest-name"
-        className="display mt-4 text-[clamp(2.75rem,11.5vw,4.5rem)] leading-[0.82] text-balance"
-      >
-        {retailer.name}
-      </h2>
+      <div className="fit-box mt-4">
+        <h2
+          id="nearest-name"
+          className="display fit leading-[0.82] text-balance [--fit-size:clamp(2.75rem,11.5vw,4.5rem)]"
+          style={fitWords(retailer.name)}
+        >
+          {retailer.name}
+        </h2>
+      </div>
 
       <p className="meta soft mt-3">
         {[retailer.neighborhood, retailer.borough ?? retailer.address.city]

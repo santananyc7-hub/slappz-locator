@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { ArrowIcon } from '@/components/brand/Icons';
 import type { Product } from '@/lib/types';
+import { fitWords } from '@/lib/fit';
 
 /**
  * Product card.
@@ -85,9 +86,14 @@ export function ProductCard({
           )}
         </div>
 
-        <h2 className="display mt-5 text-[clamp(3.25rem,9.5vw,7.5rem)] leading-[0.8]">
-          {product.name}
-        </h2>
+        <div className="fit-box mt-5">
+          <h2
+            className="display fit leading-[0.8] [--fit-size:clamp(3.25rem,9.5vw,7.5rem)]"
+            style={fitWords(product.name)}
+          >
+            {product.name}
+          </h2>
+        </div>
 
         {product.tagline && (
           <p className="soft mt-5 max-w-md text-[18px] leading-relaxed">{product.tagline}</p>

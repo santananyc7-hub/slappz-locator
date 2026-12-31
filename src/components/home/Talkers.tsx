@@ -1,4 +1,5 @@
 import type { Tone } from './Section';
+import { fitWords } from '@/lib/fit';
 
 /**
  * SHELF TALKERS — the cards a shop hangs off a shelf edge, used for SLAPPZ's four trade
@@ -29,7 +30,14 @@ export function Talkers({
             aria-hidden="true"
             className={`absolute left-1/2 top-3 h-3.5 w-3.5 -translate-x-1/2 rounded-full ${hole}`}
           />
-          <p className="display text-[clamp(1.35rem,2.6vw,2.4rem)] leading-[0.88]">{label}</p>
+          <div className="fit-box">
+            <p
+              className="display fit leading-[0.88] [--fit-size:clamp(1.35rem,2.6vw,2.4rem)]"
+              style={fitWords(label)}
+            >
+              {label}
+            </p>
+          </div>
           <p className="soft mt-2 text-[14px] leading-snug sm:text-[16px]">{body}</p>
         </li>
       ))}

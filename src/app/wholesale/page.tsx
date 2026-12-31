@@ -6,6 +6,7 @@ import { Header } from '@/components/site/Header';
 import { Footer } from '@/components/site/Footer';
 import { PageHero } from '@/components/site/PageHero';
 import { InstagramIcon, MailIcon } from '@/components/brand/Icons';
+import { fitWords } from '@/lib/fit';
 
 export const metadata: Metadata = {
   title: 'Carry SLAPPZ — Wholesale for NY Dispensaries',
@@ -181,14 +182,22 @@ export default function WholesalePage() {
 
         <section className="tone-acid px-5 py-16 sm:px-8 sm:py-24">
           <div className="mx-auto max-w-[1400px]">
-            <h2 className="display text-[clamp(3.25rem,11.5vw,10rem)] leading-[0.78]">
-              LET&apos;S GROW TOGETHER.
-              <br />
-              <span className="extrude">LET&apos;S SLAPPZ.</span>
-            </h2>
+            <div className="fit-box">
+              <h2
+                className="display fit leading-[0.78] [--fit-size:clamp(3.25rem,11.5vw,10rem)]"
+                style={fitWords("LET'S GROW TOGETHER. LET'S SLAPPZ.")}
+              >
+                LET&apos;S GROW TOGETHER.
+                <br />
+                <span className="extrude">LET&apos;S SLAPPZ.</span>
+              </h2>
+            </div>
 
             <div className="mt-10 flex flex-wrap gap-4">
-            <a href="mailto:wholesale@slappz.nyc" className="btn btn-lg">
+            <a
+              href="mailto:wholesale@slappz.nyc"
+              className="btn btn-lg max-[374px]:px-4! max-[374px]:text-[1rem]!"
+            >
               <MailIcon size={20} />
               WHOLESALE@SLAPPZ.NYC
             </a>

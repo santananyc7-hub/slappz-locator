@@ -10,6 +10,7 @@ import { productBySlug } from '@/data/products';
 import { formatPhone } from '@/lib/geo';
 import { JsonLd } from '@/components/site/JsonLd';
 import { storePageLd, breadcrumbLd } from '@/lib/seo';
+import { fitWords } from '@/lib/fit';
 
 /**
  * Shareable retailer page.
@@ -94,9 +95,14 @@ export default async function StorePage({ params }: { params: Promise<{ slug: st
               <p className="plate">SLAPPZ HERE</p>
             </div>
 
-            <h1 className="display mt-4 text-[clamp(3.5rem,13vw,11rem)] leading-[0.78]">
-              {retailer.name}
-            </h1>
+            <div className="fit-box mt-4">
+              <h1
+                className="display fit leading-[0.78] [--fit-size:clamp(3.5rem,13vw,11rem)]"
+                style={fitWords(retailer.name)}
+              >
+                {retailer.name}
+              </h1>
+            </div>
 
             <p className="mt-6 font-mono text-[13px] font-bold uppercase tracking-[0.18em]">
               {where}

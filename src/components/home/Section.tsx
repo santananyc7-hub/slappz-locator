@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { ArrowIcon } from '@/components/brand/Icons';
+import { fitWords } from '@/lib/fit';
 
 /**
  * A FIELD — the shell every homepage section below the cover stands in.
@@ -43,9 +44,12 @@ export function Section({
     >
       <div className="mx-auto max-w-[1400px]">
         <header className="grid gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,23rem)] lg:items-end">
-          <div>
+          <div className="fit-box">
             {kicker && <p className="plate">{kicker}</p>}
-            <h2 className="display mt-4 text-[clamp(3.25rem,11vw,8.75rem)] leading-[0.8]">
+            <h2
+              className="display fit mt-4 leading-[0.8] [--fit-size:clamp(3.25rem,11vw,8.75rem)]"
+              style={fitWords(title)}
+            >
               {title}
             </h2>
           </div>

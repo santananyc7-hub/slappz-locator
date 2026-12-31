@@ -10,6 +10,7 @@ import { buildMarkets } from '@/lib/markets';
 import { formatPhone } from '@/lib/geo';
 import { JsonLd } from '@/components/site/JsonLd';
 import { storeListLd, breadcrumbLd } from '@/lib/seo';
+import { fitWords } from '@/lib/fit';
 
 export const metadata: Metadata = {
   title: 'Where to Buy SLAPPZ — Licensed NYC Dispensaries',
@@ -97,11 +98,19 @@ export default async function WhereToBuyPage() {
               className="tone-ink scroll-mt-20 px-5 pt-14 sm:px-8 sm:pt-20"
             >
               <div className="mx-auto max-w-[1400px]">
-                <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
-                  <h2 className="display text-[clamp(3.25rem,11vw,8.5rem)] leading-[0.8]">
-                    {market.name}
-                  </h2>
-                  <p className="plate tabular mb-2">
+                {/* A grid, not a wrapping flex row: the name's column has to have a width of
+                    its own for the name to be fitted to it. On a phone the count sits under
+                    the name instead of beside it. */}
+                <div className="grid items-end gap-x-8 gap-y-3 sm:grid-cols-[minmax(0,1fr)_auto]">
+                  <div className="fit-box">
+                    <h2
+                      className="display fit leading-[0.8] [--fit-size:clamp(3.25rem,11vw,8.5rem)]"
+                      style={fitWords(market.name)}
+                    >
+                      {market.name}
+                    </h2>
+                  </div>
+                  <p className="plate tabular mb-2 justify-self-start sm:justify-self-end">
                     {market.retailerCount} {market.retailerCount === 1 ? 'SHOP' : 'SHOPS'}
                   </p>
                 </div>
@@ -119,9 +128,14 @@ export default async function WhereToBuyPage() {
                         <p className="font-mono text-[12px] font-bold uppercase tracking-[0.18em] text-edition">
                           {retailer.neighborhood}
                         </p>
-                        <h3 className="display mt-2 text-[clamp(1.9rem,3vw,2.6rem)] leading-[0.88] transition-colors group-hover:text-acid">
-                          {retailer.name}
-                        </h3>
+                        <div className="fit-box mt-2">
+                          <h3
+                            className="display fit leading-[0.88] transition-colors group-hover:text-acid [--fit-size:clamp(1.9rem,3vw,2.6rem)]"
+                            style={fitWords(retailer.name)}
+                          >
+                            {retailer.name}
+                          </h3>
+                        </div>
                         <p className="soft mt-3 text-[15px] leading-snug">
                           {retailer.address.street}
                           <br />

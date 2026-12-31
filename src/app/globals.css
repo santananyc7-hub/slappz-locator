@@ -1419,3 +1419,31 @@ html[data-preroll-cursor] {
     box-shadow: inset 4px 0 0 0 var(--color-acid);
   }
 }
+
+/* ==========================================================================
+   FIT — display type sized to its box, not to the window. See src/lib/fit.ts.
+
+   `--fit-size` is the size the design asks for; `--fit-em` is how wide the longest word is.
+   The font size is whichever is smaller: the design's, or the one at which that word fills
+   the `.fit-box` around it. So nothing changes where a heading already fits, and nothing
+   can run out of its column where it does not.
+
+   Unlayered like the rest of FIELDS, so it outranks a `text-[...]` utility: give a fitted
+   heading its size as `[--fit-size:...]`, never as `text-[...]`.
+
+   A browser without container units (iOS 15 and older) keeps the design's size and breaks
+   the word instead — ugly, but on the screen.
+   ========================================================================== */
+.fit-box {
+  container-type: inline-size;
+}
+.fit {
+  font-size: var(--fit-size);
+  overflow-wrap: anywhere;
+}
+@supports (width: 1cqi) {
+  .fit {
+    font-size: min(var(--fit-size), calc(100cqi / var(--fit-em, 1)));
+    overflow-wrap: normal;
+  }
+}

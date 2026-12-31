@@ -4,6 +4,7 @@ import { Section } from './Section';
 import { ArrowIcon } from '@/components/brand/Icons';
 import { buildMarkets } from '@/lib/markets';
 import type { Retailer } from '@/lib/types';
+import { fitWords } from '@/lib/fit';
 
 /**
  * BOROUGH BY BOROUGH — geographic discovery, set as an index.
@@ -37,8 +38,15 @@ export function WhereSlappzHits({ retailers }: { retailers: Retailer[] }) {
         {markets.map((market) => (
           <li key={market.slug}>
             <Link href={`/where-to-buy-slappz#${market.slug}`} className="market-row group">
-              <span className="market-name display text-[clamp(2.6rem,7.4vw,5.75rem)] leading-[0.82]">
-                {market.name}
+              {/* The grid cell is the box and the name is fitted to it: WESTCHESTER is half
+                  as long again as QUEENS and used to run under its own neighbourhoods. */}
+              <span className="market-name fit-box">
+                <span
+                  className="display fit block leading-[0.82] [--fit-size:clamp(2.6rem,7.4vw,5.75rem)]"
+                  style={fitWords(market.name)}
+                >
+                  {market.name}
+                </span>
               </span>
               <span className="market-count market-num tabular font-mono text-[13px] font-bold uppercase tracking-[0.16em]">
                 {market.retailerCount} {market.retailerCount === 1 ? 'SHOP' : 'SHOPS'}

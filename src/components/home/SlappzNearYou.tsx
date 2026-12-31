@@ -8,6 +8,7 @@ import { directionsUrl } from '@/lib/geo';
 import { track } from '@/lib/analytics';
 import { useAttributedHref } from '@/lib/useAttributedHref';
 import type { Retailer } from '@/lib/types';
+import { fitWords } from '@/lib/fit';
 
 /**
  * WHO'S GOT IT — a short, curated set of verified shops.
@@ -64,11 +65,14 @@ function ShopCard({ retailer, lead }: { retailer: Retailer; lead: boolean }) {
           {retailer.featured && <span className="plate shrink-0">FLAGSHIP</span>}
         </div>
 
-        <h3
-          className={`display mt-5 leading-[0.84] ${lead ? 'text-[clamp(2.6rem,5vw,4.25rem)]' : 'text-[clamp(2.2rem,3.6vw,3.1rem)]'}`}
-        >
-          {retailer.name}
-        </h3>
+        <div className="fit-box mt-5">
+          <h3
+            className={`display fit leading-[0.84] ${lead ? '[--fit-size:clamp(2.6rem,5vw,4.25rem)]' : '[--fit-size:clamp(2.2rem,3.6vw,3.1rem)]'}`}
+            style={fitWords(retailer.name)}
+          >
+            {retailer.name}
+          </h3>
+        </div>
 
         <p className="soft mt-4 text-[15px] leading-snug">
           {retailer.address.street}

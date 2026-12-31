@@ -392,6 +392,43 @@ size is correct. Check a suspect heading in a real window before "fixing" it.
 
 ---
 
+## LETTERING — type is fitted to its box (2026-12-31)
+
+SLAPPZ reported lettering running outside its boxes and over other lettering. An audit of
+every page at nineteen widths found it was one fault, many times: display type was sized as
+a share of the WINDOW (`clamp(min, Nvw, max)`), most of it sits in a column narrower than
+the window, and a lot of it is data. DYNASTY COMMODITIES and CANNAFAMILY ran off a phone,
+WESTCHESTER ran under its own neighbourhoods, CHAMPAGNE KUSH made `/products` scroll
+sideways on a laptop, and the locator's SLAPPZ ran into the search box from 1024 to 1366.
+
+- **`.fit` caps a heading at the size where its longest word fills its box.**
+  `src/lib/fit.ts` knows how wide the words are; `FIT` in `globals.css` does the sizing.
+  The design's size goes in `[--fit-size:clamp(...)]` — never `text-[...]`, which `.fit`
+  outranks — and the box can only make it smaller, so a heading that fits is untouched.
+- **Anything that prints a name out of the data gets it**: a shop, a borough, a strain.
+  So does a hand-written heading that sits in a column. `Section` and `PageHero` do it for
+  their own titles.
+- **`.fit-box` goes on a plain block wrapper of its own.** A measured box cannot take its
+  width from what it measures, so as a content-sized flex item it collapses to nothing.
+  That is why the market headings on `/where-to-buy-slappz` are a grid and no longer a
+  wrapping flex row.
+- **The letter widths in `fit.ts` belong to the `display` utility as it is now** — Archivo
+  800, `wdth` 92, -0.02em. Change any of those and measure them again.
+- **`node scripts/audit-lettering.mjs` is the check.** Dev server running; it opens every
+  page, every store page and a search from every shop's ZIP, plus the age gate and the open
+  phone menu, and exits 1 if type leaves its box or sits on other type. Run it after adding
+  a retailer or touching a heading size. `--quick` for a few widths, `--pages=/about` for
+  one page. It does not look at the pinned bars or inside the map.
+- **The dev server can serve the wrong typeface without saying so.** If it cannot reach
+  Google Fonts when it starts, it sets everything in an Arial stand-in and mentions it only
+  in its own log. That is how this site was previewed for most of 2026-12-31, and how a
+  share card set in Arial got as far as being shown. The live site was never affected — a
+  production build fails outright instead. Both the audit and `build-social-card.mjs` now
+  refuse to run until the real Archivo is on the page; the cure is to restart the dev
+  server. If a local screenshot's headings look like Helvetica, this is why.
+
+---
+
 ## MOBILE-FIRST RULE
 
 Assume traffic arrives from:

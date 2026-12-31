@@ -7,6 +7,7 @@ import { directionsUrl, formatDistance, formatPhone } from '@/lib/geo';
 import { track } from '@/lib/analytics';
 import { useAttributedHref } from '@/lib/useAttributedHref';
 import type { Retailer, RetailerResult } from '@/lib/types';
+import { fitWords } from '@/lib/fit';
 
 function isResult(r: Retailer | RetailerResult): r is RetailerResult {
   return typeof (r as RetailerResult).distanceMiles === 'number';
@@ -56,9 +57,14 @@ export function RetailerCard({
       )}
 
       <div className="min-w-0">
-        <h3 className="display text-[clamp(1.75rem,7vw,2.375rem)] leading-[0.88]">
-          {retailer.name}
-        </h3>
+        <div className="fit-box">
+          <h3
+            className="display fit leading-[0.88] [--fit-size:clamp(1.75rem,7vw,2.375rem)]"
+            style={fitWords(retailer.name)}
+          >
+            {retailer.name}
+          </h3>
+        </div>
 
         <p className="meta soft mt-2">
           {[retailer.neighborhood, retailer.borough ?? retailer.address.city]
