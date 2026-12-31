@@ -178,6 +178,18 @@ layer is drawn over it from live conditions. `src/lib/scene.ts` is the whole of 
   night still as both first and last frame and ignored the last: the train pulls away and
   the clip ends on empty track. That is the motion wanted, so the tail is cross-faded into
   the head as before. The 24fps render is played at 20 so the train takes longer to leave.
+- **One train every fifteen seconds, not every five.** Looped as generated the clip read as
+  a GIF. `scripts/build-hero-loop.mjs` plays the closed loop three times and covers the line
+  with an empty track on the second and third, so the street is quiet for ten seconds
+  between trains. The empty track is measured from the clip itself. That was the free
+  route; a genuinely longer clip is about 56 Higgsfield credits and was not bought.
+- **On a phone the picture is a band across the top, not a backdrop.** The cover stands four
+  tubes in the middle of the screen, which is where a portrait frame put the truck: it was
+  hidden behind the product, with the train under the headline. Below 1024px the WIDE frame
+  now runs full width at the top — logo upper left, train upper right, truck right — and
+  the street carries on below it behind the type (`scripts/build-hero-phone-cut.mjs`,
+  `HeroScene phone="band"`). Nothing opaque may sit over the top of that band; the train is
+  in the frame's first rows, which is why the cover's masthead is desktop-only.
 - **The SSR is a hardtop, not a convertible.** Generators default to drawing it open, and
   SLAPPZ caught it on a regenerated frame. Any new frame must state the roof is closed —
   solid roof panel, full windshield frame, windows up — and be checked before it ships.
@@ -303,12 +315,19 @@ locator → the rest. Four things about it are easy to break without noticing:
   headline is the public name, THE 2027 COLLECTION; "Run 02" is the folio, not the title.
 - **The tube height on the cover is a `calc()` of the viewport, on purpose.** It is whatever
   is left after the fixed furniture, so the ZIP bar stays above the fold. Checked at 390x844,
-  390x664, 1440x900 and 1366x657. Change it and re-check all four.
+  390x664, 1440x900 and 1366x657. Change it and re-check all four. On a phone that furniture
+  includes the picture band (`--band`, 43vw) and the site header above the cover, and no
+  longer the masthead: the folio rides in the band on its own plate.
 - **The pointer is a pre-roll trailing smoke, because SLAPPZ asked for it** (`SmokeCursor`).
   It is the one sanctioned exception to § BRAND RULE's ban on smoke: a pointer, not a
   backdrop, mouse-only, off under reduced motion, off in `/admin`. It is also the nearest
   thing on the site to depicting consumption, which New York's cannabis advertising rules
   restrict — SLAPPZ should have it checked before launch. `ENABLED` in that file turns it off.
+  The artwork is `ui/cursor-preroll.svg`, served as two PNGs built by
+  `scripts/build-cursor.mjs`. It was redrawn on 2026-12-31 because SLAPPZ asked for it to
+  look more real: a cone, widest at the lit end, ash and cherry, flower showing through the
+  paper. It still carries no SLAPPZ mark, and it stays 32px — a larger cursor drops back to
+  the arrow at the edge of the window.
 - **Buttons press.** `block-shadow` + `block-press` + `block-lift` give a control rest, hover
   and pressed states along the wordmark's extrude diagonal; `arrow-step` moves its arrow. The
   flavor picker is a segmented control. Use these rather than inventing a new button.

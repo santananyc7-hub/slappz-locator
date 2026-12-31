@@ -1,11 +1,107 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-  <!-- A generic pre-roll, drawn for the pointer. Not SLAPPZ artwork and carries no mark.
-       The lit tip is the hotspot (3,3), so it points like an arrow does. -->
-  <g transform="rotate(45 3 3)">
-    <path d="M3 3 L27 0.2 Q29 3 27 5.8 Z" fill="#000" opacity=".55" transform="translate(.8 1.2)"/>
-    <path d="M3 3 L21 0.6 L21 5.4 Z" fill="#f4f1e8" stroke="#121212" stroke-width=".8" stroke-linejoin="round"/>
-    <rect x="21" y=".6" width="7" height="4.8" rx=".6" fill="#f2eb67" stroke="#121212" stroke-width=".8"/>
-    <circle cx="3.6" cy="3" r="1.9" fill="#ff7a1a" stroke="#121212" stroke-width=".7"/>
-    <circle cx="3.3" cy="2.7" r=".7" fill="#ffd27a"/>
+  <!-- A generic lit pre-roll, drawn for the pointer. Not SLAPPZ artwork and carries no mark.
+       SOURCE FILE: browsers are given the PNGs that scripts/build-cursor.mjs renders from it.
+       The lit end is the hotspot (4,4), so it points the way an arrow does.
+       Drawn along its own axis and then turned 45 degrees: x runs from the ash (0) to the
+       mouth end (34), y is across the roll. A cone, so it is WIDEST at the lit end. -->
+  <defs>
+    <linearGradient id="paper" gradientUnits="userSpaceOnUse" x1="0" y1="-3.6" x2="0" y2="3.6">
+      <stop offset="0" stop-color="#d8d0b6"/>
+      <stop offset=".2" stop-color="#fbf8ec"/>
+      <stop offset=".5" stop-color="#ece5cf"/>
+      <stop offset=".8" stop-color="#c9bfa2"/>
+      <stop offset="1" stop-color="#8f866c"/>
+    </linearGradient>
+    <linearGradient id="crutch" gradientUnits="userSpaceOnUse" x1="0" y1="-2.6" x2="0" y2="2.6">
+      <stop offset="0" stop-color="#e6e0cf"/>
+      <stop offset=".22" stop-color="#ffffff"/>
+      <stop offset=".55" stop-color="#f1ecdd"/>
+      <stop offset=".85" stop-color="#cfc7b1"/>
+      <stop offset="1" stop-color="#9a927b"/>
+    </linearGradient>
+    <linearGradient id="scorch" gradientUnits="userSpaceOnUse" x1="2.6" y1="0" x2="8" y2="0">
+      <stop offset="0" stop-color="#1c0f07" stop-opacity=".95"/>
+      <stop offset=".3" stop-color="#4a2a12" stop-opacity=".7"/>
+      <stop offset=".65" stop-color="#8a6332" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#8a6332" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="ember" gradientUnits="userSpaceOnUse" cx="2.5" cy="-.4" r="3.6">
+      <stop offset="0" stop-color="#fff6c2"/>
+      <stop offset=".3" stop-color="#ffb02e"/>
+      <stop offset=".62" stop-color="#f0510f"/>
+      <stop offset="1" stop-color="#7c1c04"/>
+    </radialGradient>
+    <linearGradient id="ash" gradientUnits="userSpaceOnUse" x1="0" y1="-3.2" x2="0" y2="3.2">
+      <stop offset="0" stop-color="#b9b6b0"/>
+      <stop offset=".28" stop-color="#f1efea"/>
+      <stop offset=".6" stop-color="#b3b0aa"/>
+      <stop offset="1" stop-color="#5f5c58"/>
+    </linearGradient>
+    <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="2.4" cy="0" r="5.4">
+      <stop offset="0" stop-color="#ff8a1f" stop-opacity=".7"/>
+      <stop offset=".45" stop-color="#ff5a0a" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#ff5a0a" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="body"><path d="M2.6 -3.5 L26 -2.6 L26 2.6 L2.6 3.5 Z"/></clipPath>
+    <filter id="soft" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation=".75"/></filter>
+  </defs>
+
+  <g transform="translate(4.2 4.2) rotate(45)">
+    <!-- cast shadow, so it holds on a light surface as well as a dark one -->
+    <path d="M1 -3.4 L26 -2.6 L34 -2.3 L34 2.3 L26 2.6 L1 3.4 Z" fill="#000" opacity=".5" filter="url(#soft)" transform="translate(.2 1.5)"/>
+    <!-- the cherry lighting the air around it -->
+    <circle cx="2.4" cy="0" r="5.4" fill="url(#glow)"/>
+
+    <!-- paper, with the ground flower showing through it -->
+    <path d="M2.6 -3.5 L26 -2.6 L26 2.6 L2.6 3.5 Z" fill="url(#paper)"/>
+    <g clip-path="url(#body)">
+      <g fill="#4f5a26" opacity=".34">
+        <ellipse cx="5.50" cy="2.31" rx="0.46" ry="0.23" transform="rotate(34 5.50 2.31)"/><ellipse cx="16.15" cy="-0.83" rx="0.75" ry="0.42" transform="rotate(6 16.15 -0.83)"/><ellipse cx="19.19" cy="0.63" rx="0.79" ry="0.24" transform="rotate(-19 19.19 0.63)"/><ellipse cx="19.66" cy="0.91" rx="0.31" ry="0.39" transform="rotate(-5 19.66 0.91)"/>
+        <ellipse cx="23.95" cy="1.34" rx="0.36" ry="0.33" transform="rotate(63 23.95 1.34)"/><ellipse cx="19.27" cy="0.67" rx="0.64" ry="0.47" transform="rotate(61 19.27 0.67)"/><ellipse cx="12.94" cy="-0.83" rx="0.80" ry="0.27" transform="rotate(-52 12.94 -0.83)"/><ellipse cx="11.45" cy="-0.37" rx="0.46" ry="0.48" transform="rotate(9 11.45 -0.37)"/>
+        <ellipse cx="20.09" cy="1.74" rx="0.32" ry="0.25" transform="rotate(9 20.09 1.74)"/><ellipse cx="15.68" cy="-0.38" rx="0.40" ry="0.47" transform="rotate(-67 15.68 -0.38)"/><ellipse cx="12.81" cy="-0.79" rx="0.69" ry="0.47" transform="rotate(2 12.81 -0.79)"/><ellipse cx="8.81" cy="-0.50" rx="0.46" ry="0.28" transform="rotate(-11 8.81 -0.50)"/>
+        <ellipse cx="12.15" cy="0.16" rx="0.66" ry="0.24" transform="rotate(61 12.15 0.16)"/><ellipse cx="14.66" cy="1.79" rx="0.67" ry="0.38" transform="rotate(2 14.66 1.79)"/><ellipse cx="15.60" cy="0.92" rx="0.86" ry="0.29" transform="rotate(31 15.60 0.92)"/><ellipse cx="10.52" cy="0.45" rx="0.50" ry="0.27" transform="rotate(-16 10.52 0.45)"/>
+        <ellipse cx="21.39" cy="1.70" rx="0.35" ry="0.44" transform="rotate(-63 21.39 1.70)"/><ellipse cx="13.64" cy="-1.73" rx="0.33" ry="0.50" transform="rotate(-42 13.64 -1.73)"/><ellipse cx="18.15" cy="-1.68" rx="0.56" ry="0.36" transform="rotate(-54 18.15 -1.68)"/><ellipse cx="23.94" cy="1.67" rx="0.83" ry="0.46" transform="rotate(61 23.94 1.67)"/>
+        <ellipse cx="20.72" cy="-1.02" rx="0.29" ry="0.24" transform="rotate(-64 20.72 -1.02)"/><ellipse cx="5.53" cy="0.64" rx="0.42" ry="0.41" transform="rotate(-2 5.53 0.64)"/><ellipse cx="19.25" cy="-1.22" rx="0.83" ry="0.24" transform="rotate(-19 19.25 -1.22)"/><ellipse cx="23.39" cy="-1.67" rx="0.58" ry="0.16" transform="rotate(62 23.39 -1.67)"/>
+        <ellipse cx="18.24" cy="1.99" rx="0.29" ry="0.47" transform="rotate(-47 18.24 1.99)"/><ellipse cx="24.87" cy="0.28" rx="0.70" ry="0.25" transform="rotate(-42 24.87 0.28)"/>
+      </g>
+      <g fill="#7a5527" opacity=".3">
+        <ellipse cx="9.68" cy="0.34" rx="0.31" ry="0.42" transform="rotate(30 9.68 0.34)"/><ellipse cx="19.78" cy="-0.01" rx="0.30" ry="0.20" transform="rotate(63 19.78 -0.01)"/><ellipse cx="8.12" cy="1.00" rx="0.83" ry="0.17" transform="rotate(57 8.12 1.00)"/><ellipse cx="22.73" cy="2.18" rx="0.87" ry="0.42" transform="rotate(-12 22.73 2.18)"/>
+        <ellipse cx="10.46" cy="1.18" rx="0.83" ry="0.30" transform="rotate(-40 10.46 1.18)"/><ellipse cx="13.60" cy="1.93" rx="0.63" ry="0.28" transform="rotate(18 13.60 1.93)"/><ellipse cx="20.20" cy="-0.76" rx="0.73" ry="0.30" transform="rotate(-45 20.20 -0.76)"/><ellipse cx="11.73" cy="2.48" rx="0.90" ry="0.38" transform="rotate(56 11.73 2.48)"/>
+        <ellipse cx="23.87" cy="-1.31" rx="0.68" ry="0.21" transform="rotate(0 23.87 -1.31)"/><ellipse cx="16.65" cy="1.30" rx="0.87" ry="0.32" transform="rotate(-47 16.65 1.30)"/><ellipse cx="14.43" cy="-1.65" rx="0.69" ry="0.34" transform="rotate(9 14.43 -1.65)"/><ellipse cx="15.63" cy="1.25" rx="0.50" ry="0.42" transform="rotate(-71 15.63 1.25)"/>
+        <ellipse cx="11.48" cy="0.21" rx="0.41" ry="0.41" transform="rotate(-31 11.48 0.21)"/><ellipse cx="10.21" cy="0.83" rx="0.55" ry="0.19" transform="rotate(41 10.21 0.83)"/><ellipse cx="21.96" cy="1.86" rx="0.84" ry="0.39" transform="rotate(69 21.96 1.86)"/><ellipse cx="6.00" cy="1.43" rx="0.65" ry="0.41" transform="rotate(60 6.00 1.43)"/>
+        <ellipse cx="6.24" cy="-1.98" rx="0.33" ry="0.20" transform="rotate(-62 6.24 -1.98)"/><ellipse cx="5.69" cy="0.58" rx="0.87" ry="0.23" transform="rotate(-55 5.69 0.58)"/><ellipse cx="9.54" cy="0.92" rx="0.43" ry="0.32" transform="rotate(74 9.54 0.92)"/><ellipse cx="13.95" cy="0.86" rx="0.76" ry="0.29" transform="rotate(-13 13.95 0.86)"/>
+      </g>
+      <g fill="#2f3a17" opacity=".26">
+        <ellipse cx="6.72" cy="-1.46" rx="0.78" ry="0.49" transform="rotate(-52 6.72 -1.46)"/><ellipse cx="24.01" cy="0.04" rx="0.36" ry="0.23" transform="rotate(15 24.01 0.04)"/><ellipse cx="8.91" cy="-2.23" rx="0.45" ry="0.38" transform="rotate(8 8.91 -2.23)"/><ellipse cx="15.11" cy="2.42" rx="0.33" ry="0.30" transform="rotate(-28 15.11 2.42)"/>
+        <ellipse cx="5.58" cy="-2.71" rx="0.54" ry="0.19" transform="rotate(-40 5.58 -2.71)"/><ellipse cx="23.98" cy="1.21" rx="0.75" ry="0.31" transform="rotate(53 23.98 1.21)"/><ellipse cx="24.75" cy="1.30" rx="0.69" ry="0.35" transform="rotate(-23 24.75 1.30)"/><ellipse cx="13.64" cy="-0.02" rx="0.59" ry="0.35" transform="rotate(33 13.64 -0.02)"/>
+        <ellipse cx="18.80" cy="0.62" rx="0.73" ry="0.46" transform="rotate(52 18.80 0.62)"/><ellipse cx="25.26" cy="-0.26" rx="0.58" ry="0.49" transform="rotate(71 25.26 -0.26)"/><ellipse cx="12.66" cy="-2.13" rx="0.49" ry="0.46" transform="rotate(31 12.66 -2.13)"/><ellipse cx="20.26" cy="2.09" rx="0.77" ry="0.23" transform="rotate(-39 20.26 2.09)"/>
+      </g>
+      <!-- the gum line, and the paper browning toward the burn -->
+      <path d="M4 1.5 L26 1.05" stroke="#6b6046" stroke-width=".3" opacity=".45"/>
+      <rect x="2.6" y="-4" width="5.6" height="8" fill="url(#scorch)"/>
+      <!-- cylinder shading over the lot -->
+      <path d="M2.6 -2.2 L26 -1.65" stroke="#fff" stroke-width=".7" opacity=".5"/>
+      <path d="M2.6 2.95 L26 2.2" stroke="#000" stroke-width="1" opacity=".16"/>
+    </g>
+
+    <!-- the crutch: clean card under the paper, so whiter and harder-edged than the fill -->
+    <path d="M26 -2.6 L33.6 -2.3 Q34.3 0 33.6 2.3 L26 2.6 Z" fill="url(#crutch)"/>
+    <path d="M26 -2.6 L26 2.6" stroke="#6b6046" stroke-width=".35" opacity=".6"/>
+    <path d="M28.6 -2.5 L28.6 2.5 M31 -2.4 L31 2.4" stroke="#8d8468" stroke-width=".25" opacity=".4"/>
+    <ellipse cx="33.7" cy="0" rx=".55" ry="1.9" fill="#8d846b"/>
+    <ellipse cx="33.75" cy="0" rx=".3" ry="1.25" fill="#3d382b"/>
+
+    <!-- the cherry, then the ash it is burning into -->
+    <path d="M3.3 -3.5 L1.7 -3.25 Q1 0 1.7 3.25 L3.3 3.5 Q2.7 0 3.3 -3.5 Z" fill="url(#ember)"/>
+    <path d="M2 -3.2 L1 -3.05 Q.1 -3.1 -.3 -2.3 Q-1.2 -1.9 -1.1 -.9 Q-1.6 -.1 -1 .7 Q-1.1 1.7 -.2 2.2 Q.2 3 1.1 2.95 L2 3.2 Q2.6 0 2 -3.2 Z" fill="url(#ash)"/>
+    <g fill="#2f2c29" opacity=".6">
+      <ellipse cx="-.3" cy="-1.6" rx=".42" ry=".22" transform="rotate(30 -.3 -1.6)"/><ellipse cx=".7" cy=".2" rx=".3" ry=".5" transform="rotate(-20 .7 .2)"/>
+      <ellipse cx="-.5" cy="1.3" rx=".34" ry=".2" transform="rotate(55 -.5 1.3)"/><ellipse cx="1.2" cy="2.3" rx=".3" ry=".18"/><ellipse cx=".9" cy="-2.4" rx=".26" ry=".16"/>
+    </g>
+    <g fill="#fbfaf7" opacity=".7"><ellipse cx="-.1" cy="-.5" rx=".4" ry=".24" transform="rotate(-35 -.1 -.5)"/><ellipse cx=".4" cy="-1.9" rx=".3" ry=".16"/></g>
+    <path d="M1.9 -2.6 L1.4 -1.9 M1.9 .9 L1.3 1.5 L1.6 2.1" stroke="#ff8a22" stroke-width=".28" fill="none" opacity=".85"/>
+
+    <!-- one hairline round the whole roll: it is what keeps white paper visible on white -->
+    <path d="M2.6 -3.5 L26 -2.6 L33.6 -2.3 Q34.3 0 33.6 2.3 L26 2.6 L2.6 3.5" fill="none" stroke="#17120a" stroke-width=".4" opacity=".55"/>
   </g>
 </svg>

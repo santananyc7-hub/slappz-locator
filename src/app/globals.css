@@ -913,19 +913,28 @@ body {
    become. The attribute is only ever set for a mouse with motion allowed.
    Anything that sets its own cursor (links, buttons, inputs, the map) keeps it.
    ========================================================================== */
+/* PNG, at two densities: see scripts/build-cursor.mjs for why not the SVG. The first
+   declaration is the fallback for a browser without image-set() on `cursor`. The hotspot
+   (4,4) is the lit end. */
 html[data-preroll-cursor] {
   cursor:
-    url('/brand/slappz/ui/cursor-preroll.svg') 3 3,
+    url('/brand/slappz/ui/cursor-preroll.png') 4 4,
+    auto;
+  cursor:
+    image-set(url('/brand/slappz/ui/cursor-preroll.png') 1x, url('/brand/slappz/ui/cursor-preroll-2x.png') 2x) 4 4,
     auto;
 }
+/* A wisp, not a ball: taller than wide, cool grey rather than white, and invisible until
+   its animation starts it, so a dropped frame never flashes a dot at the pointer. */
 .smoke-puff {
   position: fixed;
   z-index: 90;
-  width: 12px;
-  height: 12px;
+  width: 9px;
+  height: 13px;
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(circle, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.18) 55%, transparent 72%);
-  filter: blur(2.5px);
+  opacity: 0;
+  background: radial-gradient(closest-side, rgb(238 241 245 / 0.75), rgb(222 228 236 / 0.24) 58%, transparent);
+  filter: blur(3px);
   will-change: transform, opacity;
 }

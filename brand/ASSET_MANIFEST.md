@@ -180,7 +180,8 @@ placed. The logo lockups are superseded by `/public/brand/slappz/logos/` — see
 | `hero-ssr-low-night.webp` / `-tall` | **AI-generated** (Higgsfield, GPT Image 2.5) | Homepage hero, NIGHT + age-gate backdrop | 🟡 In use on `run-02` — generated, see note |
 | `hero-ssr-low-golden.webp` / `-tall` | **AI-generated** (Higgsfield, Seedream 5.5 relight of the night frame) | Homepage hero, GOLDEN HOUR | 🟡 In use on `run-02` — generated |
 | `hero-ssr-low-day.webp` / `-tall` | **AI-generated** (Higgsfield, Seedream 5.5 relight of the night frame) | Homepage hero, DAY | 🟡 In use on `run-02` — generated |
-| `hero-ssr-low-loop.mp4` | **AI-generated** (Higgsfield, Seedance 2.6) | Hero ambient loop, desktop + night only | 🟡 In use on `run-02` — 5s, 238KB, see note |
+| `hero-ssr-low-loop.mp4` | **AI-generated** (Higgsfield, Seedance 2.6) | Hero ambient loop, desktop + night only | 🟡 In use on `run-02` — 15s, 438KB, see note |
+| `hero-ssr-low-{night,golden,day}-phone.webp` | **Derived** from the wide frames above, no new generation | Run 02 cover below 1024px | 🟡 In use on `run-02` — see note |
 | `hero-ssr-el-{night,golden,day}.webp` / `-tall` / `hero-ssr-loop.mp4` | **AI-generated** (Higgsfield, GPT Image 2.5 / Seedance 2.6) | **The hero on `main` and in production.** Superseded on `run-02` by the low-angle set above | 🟡 Live on `main` — keep; it is the revert target |
 | `hero-queens-night.webp` | **AI-generated** (Recraft V4.1) | **Retired.** Superseded by the above | ⚪ Unplaced — kept, not deleted |
 | `hero-loop.mp4` | **AI-generated** (Seedance 2.0) | **Retired.** Was generated from `hero-queens-night` | ⚪ Unplaced — kept, not deleted |
@@ -207,8 +208,16 @@ placed. The logo lockups are superseded by `/public/brand/slappz/logos/` — see
 > - **Loop**: job `f1b0d8c2-a504-45c7-9a03-dcc274aa87c1` (Seedance 2.6, 5s, 720p, silent),
 >   started on the night wide. The train pulls away down the line and the clip ends on empty
 >   track, so the served file is that clip slowed to 20fps and closed with
->   `sh scripts/loopify.sh <slowed> <out> 1.0 20` — 5.05s, 238KB. Master
->   `hero-ssr-low-loop-src.mp4`.
+>   `sh scripts/loopify.sh <slowed> <out> 1.0 20`. Master `hero-ssr-low-loop-src.mp4`.
+> - **Loop, as served (2026-12-31)**: `node scripts/build-hero-loop.mjs <master> <out> 3` —
+>   15.15s, 438KB. Same clip, no new generation: the closed loop is played three times and
+>   the line is covered with an empty track on the second and third pass, so one train
+>   passes and the street is quiet for ten seconds. The empty track is the per-pixel
+>   average of the darkest quarter of the clip's own frames.
+> - **Phone cut (2026-12-31)**: `node scripts/build-hero-phone-cut.mjs` — 1000 × 2300, the
+>   wide frame across the top and its own bottom rows stretched down and faded to black
+>   beneath it. Not a new picture; nothing in it that is not in the wide frame. The `-tall`
+>   frames are no longer on the Run 02 cover and are kept for the plain locator hero.
 >
 > **Why the wide frame was generated twice.** The first attempt (job `79350d77`, not shipped)
 > put the camera under the el looking along it. It was a good picture and wrong for the
@@ -291,6 +300,7 @@ placed. The logo lockups are superseded by `/public/brand/slappz/logos/` — see
 | --- | --- | --- | --- |
 | `favicon` / app icons | Built in-repo from `SlappzMark` | Browser tab, PWA | 🟡 Placeholder |
 | UI icons (pin, directions, phone, cart, arrow) | Built in-repo, inline SVG | Buttons, cards | ✅ Production ready |
+| `ui/cursor-preroll.svg` → `cursor-preroll.png`, `-2x.png` | Drawn in-repo; **not SLAPPZ artwork**, carries no mark. PNGs built by `scripts/build-cursor.mjs` | The mouse pointer (`SmokeCursor`) | 🟡 In use on `run-02` — depicts a lit pre-roll; SLAPPZ to have it checked against NY advertising rules |
 
 No icon library is installed — icons are ~12 inline SVG paths, which is far cheaper than a dependency and
 keeps the stroke weight matched to the brand's hard-edged language.

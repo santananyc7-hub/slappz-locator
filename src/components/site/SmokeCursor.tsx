@@ -52,17 +52,29 @@ export function SmokeCursor() {
       document.body.appendChild(puff);
       live += 1;
 
-      const drift = (Math.random() - 0.5) * 34;
-      const rise = 46 + Math.random() * 34;
+      // Smoke off a lit tip leaves as a thin thread, then slows, spreads and curls. Three
+      // stages rather than one straight fade: thin and fast, widening as it leans, then
+      // rolled over on itself and gone.
+      const drift = (Math.random() - 0.5) * 26;
+      const curl = (Math.random() - 0.5) * 34;
+      const rise = 54 + Math.random() * 40;
+      const grow = 2.4 + Math.random() * 1.4;
+      const at = (x: number, y: number) => `translate(calc(-50% + ${x}px), calc(-50% - ${y}px))`;
       const anim = puff.animate(
         [
-          { transform: 'translate(-50%, -50%) scale(0.5)', opacity: 0.55 },
+          { transform: `${at(0, 0)} scale(0.35)`, opacity: 0 },
+          { transform: `${at(drift * 0.3, rise * 0.2)} scale(0.75, 1)`, opacity: 0.5, offset: 0.14 },
           {
-            transform: `translate(calc(-50% + ${drift}px), calc(-50% - ${rise}px)) scale(${2.6 + Math.random()})`,
+            transform: `${at(drift, rise * 0.62)} rotate(${curl}deg) scale(${grow * 0.6}, ${grow * 0.8})`,
+            opacity: 0.24,
+            offset: 0.55,
+          },
+          {
+            transform: `${at(drift - curl * 0.5, rise)} rotate(${curl * 2}deg) scale(${grow}, ${grow * 1.25})`,
             opacity: 0,
           },
         ],
-        { duration: 900 + Math.random() * 500, easing: 'cubic-bezier(0.2, 0.6, 0.3, 1)' },
+        { duration: 1300 + Math.random() * 700, easing: 'cubic-bezier(0.2, 0.5, 0.3, 1)' },
       );
       const done = () => {
         puff.remove();

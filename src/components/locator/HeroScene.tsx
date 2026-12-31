@@ -19,13 +19,23 @@ import { HeroWeather } from './HeroWeather';
  *   - a train passes overhead on the night frame, and the loop is that train moving
  *   - the signage buzzes, in CSS, on every phase including phones
  *   - live weather is drawn over the frame
- *   - on a fine pointer the art drifts against the cursor
+ *
+ * `phone="band"` (the Run 02 cover) changes what a narrow screen gets. Instead of a portrait
+ * frame filling the box, the WIDE frame runs full width across the top and the street carries
+ * on below it. The cover's own furniture — four tubes in the middle of the screen — sat
+ * exactly where a portrait frame put the truck, so the truck was hidden and the train was
+ * behind the headline. In the band both are in the clear. It applies below 1024px, the same
+ * breakpoint the cover's scrim and the video loop already switch on. Nothing opaque may sit
+ * over the top of the scene in that layout: the train is in the top rows of the frame.
  *
  * It renders the ART ONLY. The scrim stays with the caller, deliberately: each surface sets
  * type at a different size in a different place, and the scrim is tuned per-surface against
  * measured contrast. A shared scrim would be tuned for neither.
  */
-export function HeroScene({ scene }: { scene: Scene }) {
+export function HeroScene({ scene, phone = 'tall' }: { scene: Scene; phone?: 'tall' | 'band' }) {
+  const band = phone === 'band';
+  const frames = SCENE_FRAMES[scene.phase];
+
   return (
     <div className="absolute inset-0 -z-10">
       {/* ART DIRECTION, not just a resize. The hero box runs from 0.62 on a phone to 3.9
@@ -44,14 +54,21 @@ export function HeroScene({ scene }: { scene: Scene }) {
           SLAPPZ asked for it to stop on 2026-12-30. Do not add it back. */}
       <div className="absolute inset-0">
         <picture>
-          <source media="(min-width: 640px)" srcSet={SCENE_FRAMES[scene.phase].wide} />
+          <source media={band ? '(min-width: 1024px)' : '(min-width: 640px)'} srcSet={frames.wide} />
           <img
-            src={SCENE_FRAMES[scene.phase].tall}
+            src={band ? frames.phone : frames.tall}
             alt=""
             aria-hidden="true"
             fetchPriority="high"
             decoding="async"
-            className="absolute inset-0 h-full w-full object-cover object-center"
+            // The phone cut is placed by WIDTH from the top and allowed to end: it fades to
+            // black by its own bottom edge and the cover behind it is black. Cover-fitting
+            // it would scale the band with the height of the page.
+            className={
+              band
+                ? 'absolute inset-x-0 top-0 h-auto w-full lg:inset-0 lg:h-full lg:object-cover lg:object-center'
+                : 'absolute inset-0 h-full w-full object-cover object-center'
+            }
           />
         </picture>
 
@@ -65,7 +82,16 @@ export function HeroScene({ scene }: { scene: Scene }) {
         {/* The signage buzzing. Pure CSS, every phase, phones included — it is the only
             motion the mobile hero has, since the loop is desktop-only. Sits over the loop
             so the night frame flickers too. */}
-        <HeroNeon />
+        {band ? (
+          // The hotspots are placed in percentages of the WIDE frame, so on the phone cut the
+          // layer is sized to that frame (16:9 of the width) rather than to the whole cover,
+          // and faded out at its foot so a glow is never cut off in a straight line.
+          <div className="absolute inset-x-0 top-0 h-[56.25vw] [mask-image:linear-gradient(to_bottom,#000_68%,transparent)] lg:inset-0 lg:h-auto lg:[mask-image:none]">
+            <HeroNeon />
+          </div>
+        ) : (
+          <HeroNeon />
+        )}
       </div>
 
       {/* Live weather, over the frame and under the caller's scrim, so the scrim keeps the

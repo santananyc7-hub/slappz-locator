@@ -142,7 +142,12 @@ export async function getScene(): Promise<Scene> {
 }
 
 /**
- * The hero frame for a phase, landscape and portrait.
+ * The hero frame for a phase: landscape, portrait, and the phone cut.
+ *
+ * `phone` is the WIDE frame set across the top of a tall canvas with the street carried on
+ * below it (scripts/build-hero-phone-cut.mjs). The Run 02 cover uses it so the truck and the
+ * train sit in a clear band above the headline instead of behind the tubes; see HeroScene's
+ * `phone="band"`. `tall` is the separate portrait generation the plain locator hero uses.
  *
  * Night is the frame the site shipped with. Day and golden are the same scene regenerated at
  * those times, so the camera, the truck and the street do not jump between phases — only the
@@ -153,17 +158,20 @@ export async function getScene(): Promise<Scene> {
  * exactly the mismatch that retired the previous loop. `HeroVideo` is rendered only when the
  * phase is night; do not loosen that without generating loops for the other frames.
  */
-export const SCENE_FRAMES: Record<ScenePhase, { wide: string; tall: string }> = {
+export const SCENE_FRAMES: Record<ScenePhase, { wide: string; tall: string; phone: string }> = {
   night: {
     wide: '/brand/slappz/campaign/hero-ssr-low-night.webp',
     tall: '/brand/slappz/campaign/hero-ssr-low-night-tall.webp',
+    phone: '/brand/slappz/campaign/hero-ssr-low-night-phone.webp',
   },
   golden: {
     wide: '/brand/slappz/campaign/hero-ssr-low-golden.webp',
     tall: '/brand/slappz/campaign/hero-ssr-low-golden-tall.webp',
+    phone: '/brand/slappz/campaign/hero-ssr-low-golden-phone.webp',
   },
   day: {
     wide: '/brand/slappz/campaign/hero-ssr-low-day.webp',
     tall: '/brand/slappz/campaign/hero-ssr-low-day-tall.webp',
+    phone: '/brand/slappz/campaign/hero-ssr-low-day-phone.webp',
   },
 };

@@ -13,8 +13,8 @@ import { useMediaQuery } from '@/lib/useMediaQuery';
  * Four constraints, because this product's primary runtime is a phone inside the Instagram
  * in-app browser (CLAUDE.md § PERFORMANCE):
  *
- *   1. DESKTOP ONLY. Mobile keeps the still. The clip is real weight on cell data, and the
- *      phone hero is art-directed to a portrait crop this landscape clip does not match.
+ *   1. DESKTOP ONLY. Mobile keeps the still. The clip is real weight on cell data, and it
+ *      is cut for a full-bleed landscape box, which the phone hero is not.
  *   2. NEVER on `prefers-reduced-motion: reduce`. The element is not rendered at all rather
  *      than hidden — a hidden <video> still downloads and decodes.
  *   3. It mounts AFTER hydration and sits over the static image, so it can never delay LCP.
@@ -26,11 +26,18 @@ import { useMediaQuery } from '@/lib/useMediaQuery';
  * for half of every cycle. `scripts/loopify.sh` closes the loop by cross-fading the tail
  * into the head instead.
  *
- * The current file (`hero-ssr-low-loop.mp4`, 2026-12-30) is 5.05s at 20fps. Measured on it:
- * last frame against first is 1.61 mean absolute difference, so the wrap is clean, and the
- * headline's worst contrast across ten sampled frames is 14.4:1. It OPENS on empty track
- * with the train fading in where the poster's train sits, which is what makes the hand-off
- * from poster to video read as one picture.
+ * ONE TRAIN, THEN A QUIET STREET. The generated clip is five seconds, and played as it came
+ * a train left every five seconds — a GIF, not a street. `scripts/build-hero-loop.mjs`
+ * plays the closed loop three times and covers the line with a measured empty track on the
+ * second and third, so the file (`hero-ssr-low-loop.mp4`, 2026-12-31) is 15.15s at 20fps:
+ * the train arrives and leaves over the first five, and the wet street shimmers on its own
+ * for ten. Build it with that script, not with loopify alone.
+ *
+ * Measured on it: the frame where the cover comes on differs from the one before by 0.09
+ * mean absolute, last frame against first by 3.22, and the headline's worst contrast across
+ * eleven sampled frames is 14.4:1. It OPENS on empty track with the train fading in where
+ * the poster's train sits, which is what makes the hand-off from poster to video read as
+ * one picture.
  */
 export function HeroVideo({ poster }: { poster: string }) {
   const isDesktop = useMediaQuery('(min-width: 1024px)');

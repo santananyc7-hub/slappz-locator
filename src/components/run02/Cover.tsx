@@ -53,14 +53,18 @@ export function Cover({
     <section
       aria-labelledby="cover-title"
       data-cover
-      className="grain relative isolate overflow-hidden border-b border-hairline bg-ink"
+      // --band is the strip of clear picture across the top on a phone. 43vw is where the
+      // truck's wheels are in a frame set full width; the 30vh cap only bites on a phone
+      // held sideways, where 43vw would be the whole screen.
+      className="grain relative isolate overflow-hidden border-b border-hairline bg-ink [--band:min(43vw,30vh)]"
     >
-      <HeroScene scene={scene} />
+      <HeroScene scene={scene} phone="band" />
 
       {/* SCRIMS, measured against all three frames (night, golden, day) on both cuts.
-          Phone: type runs the full height of a narrow column, so the ramp is dark at the
-          top for the headline, eases in the middle where the opaque tubes stand and the
-          street can show between them, and closes at the bottom.
+          Phone: the picture is a band across the top — train upper right, truck right — and
+          the band is left almost clear, darkened only on the left where the logo sits. It
+          closes fast at the foot of the band for the headline, eases where the opaque tubes
+          stand so the street shows between them, and closes again for the note.
           Desktop: everything readable lives in the left half; the right half is left
           almost clear for the truck. */}
       <div
@@ -68,7 +72,7 @@ export function Cover({
         className="absolute inset-0 -z-10 lg:hidden"
         style={{
           background:
-            'linear-gradient(to bottom, rgba(0,0,0,0.86) 0%, rgba(0,0,0,0.8) 38%, rgba(0,0,0,0.5) 56%, rgba(0,0,0,0.62) 78%, rgba(0,0,0,0.94) 100%)',
+            'linear-gradient(to bottom, rgba(0,0,0,0.16) 0, rgba(0,0,0,0.06) calc(var(--band) * 0.5), rgba(0,0,0,0.1) calc(var(--band) - 12px), rgba(0,0,0,0.84) calc(var(--band) + 9px), rgba(0,0,0,0.8) calc(var(--band) + 150px), rgba(0,0,0,0.52) calc(var(--band) + 230px), rgba(0,0,0,0.6) calc(100% - 190px), rgba(0,0,0,0.95) calc(100% - 110px), rgba(0,0,0,0.95) 100%), linear-gradient(to right, rgba(0,0,0,0.72) 0, rgba(0,0,0,0.5) 30%, rgba(0,0,0,0) 48%) top / 100% calc(var(--band) * 0.9) no-repeat',
         }}
       />
       <div
@@ -82,8 +86,11 @@ export function Cover({
 
       {/* MASTHEAD. A solid bar, not type over the photograph: on the day frame the muted
           folio number measured 3.27:1 against the sky. 11px type cannot ride on a frame
-          that changes with the clock, so the masthead carries its own ground. */}
-      <div className="border-b border-hairline bg-ink">
+          that changes with the clock, so the masthead carries its own ground.
+          Desktop only. On a phone it was a third bar under the nav and the marquee, it
+          cost 41px above the fold, and it would sit over the train. The folio moves into
+          the picture band there, on a plate of its own. */}
+      <div className="hidden border-b border-hairline bg-ink lg:block">
         <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-5 py-3 sm:px-8">
           <span className="hidden font-mono text-[11px] uppercase tracking-[0.28em] text-muted sm:inline">
             SLAPPZ HQ · Queens, New York
@@ -95,15 +102,27 @@ export function Cover({
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1600px] px-5 pb-10 pt-7 sm:px-8 lg:pb-10 lg:pt-8">
+      <div className="mx-auto max-w-[1600px] px-5 pb-10 sm:px-8 lg:pb-10 lg:pt-8">
         <div className="max-w-[46rem]">
           {/* `decorative`: the h1 below already says SLAPPZ, so a screen reader is not
-              read the name twice. `hero` is the size that sets next/image priority. */}
-          <SlappzWordmark size="hero" decorative className="mb-3 lg:mb-4 lg:h-[min(112px,12vh)]!" />
+              read the name twice. `hero` is the size that sets next/image priority.
+              On a phone the logo stands IN the band, upper left, against the dark side of
+              the frame — the desktop arrangement, turned to fit. The box is the band's
+              height, so the headline starts where the picture hands over to the street. */}
+          <div className="flex h-(--band) flex-col items-start justify-between pb-3 pt-[4vw] lg:block lg:h-auto lg:p-0">
+            <SlappzWordmark
+              size="hero"
+              decorative
+              className="max-lg:h-[min(17vw,104px,calc(var(--band)*0.42))]! lg:mb-4 lg:h-[min(112px,12vh)]!"
+            />
+            <span className="border border-edition/60 bg-ink px-2 py-1 font-mono text-[11px] font-bold uppercase leading-none tracking-[0.24em] text-edition lg:hidden">
+              {edition.title}
+            </span>
+          </div>
 
           <h1
             id="cover-title"
-            className="display text-[clamp(2.6rem,min(14vw,11vh),8.75rem)] leading-[0.86] text-paper lg:text-[clamp(2.75rem,min(7.4vw,10vh),8.75rem)]"
+            className="display mt-2 text-[clamp(2.6rem,min(14vw,11vh),8.75rem)] leading-[0.86] text-paper lg:mt-0 lg:text-[clamp(2.75rem,min(7.4vw,10vh),8.75rem)]"
           >
             <span className="sr-only">SLAPPZ. </span>
             {lines.map((line, i) => (
@@ -123,7 +142,7 @@ export function Cover({
 
           {/* SLAPPZ's own strain lockup from the 2027 key art: a violet-to-magenta bar over
               a lemon plate. The plates carry their own ground, so they hold on any frame. */}
-          <div className="mt-4 flex flex-wrap items-stretch gap-2 lg:mt-5">
+          <div className="mt-3 flex flex-wrap items-stretch gap-2 lg:mt-5">
             <div className="inline-flex flex-col">
               <span aria-hidden="true" className="h-1.5 w-full bg-linear-to-r from-violet to-magenta" />
               <span className="bg-edition px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-ink">
@@ -140,10 +159,12 @@ export function Cover({
           {/* ------------------------------------------------------------ THE SHELF
               Tube height is whatever is LEFT after the fixed furniture, not a flat share
               of the viewport: the bar they stand on has to stay above the fold, and the
-              Instagram browser's visible height is far shorter than the phone's. Checked
-              at 390x844, 390x664, 1440x900 and 1366x657 (a 768 laptop minus its chrome).
-              Change the calc and re-check all four. */}
-          <div className="mt-6 max-w-[32rem] lg:max-w-[27rem]">
+              Instagram browser's visible height is far shorter than the phone's. On a
+              phone the picture band is part of that furniture, and the masthead is not,
+              which is where the phone calc's numbers come from. Checked at 390x844, 390x664, 1440x900
+              and 1366x657 (a 768 laptop minus its chrome). Change the calc and re-check
+              all four. */}
+          <div className="mt-4 max-w-[32rem] lg:mt-6 lg:max-w-[27rem]">
             <ul className="flex items-end justify-between px-[5%]">
               {packs.map((p, i) => (
                 <li key={p.slug} className="pack-stand relative">
@@ -162,7 +183,7 @@ export function Cover({
                       height={1320}
                       priority
                       sizes="(min-width: 1024px) 82px, 62px"
-                      className="pack-land h-[clamp(120px,calc(66vh-262px),300px)] w-auto lg:h-[clamp(130px,calc(45vh-175px),330px)]"
+                      className="pack-land h-[clamp(120px,calc(74vh-325px),300px)] w-auto lg:h-[clamp(130px,calc(45vh-175px),330px)]"
                       style={{ '--i': i, '--tilt': `${i % 2 ? 9 : -11}deg` } as CSSProperties}
                     />
                   </Link>
