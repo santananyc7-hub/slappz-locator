@@ -38,7 +38,7 @@ Established from public sources (Instagram `@slappz_hq`, retailer sites, NY OCM 
 | License | OCM License Type — Processor, Type 3 (per IG bio) |
 | Positioning (own words) | "Premium Cannabis · NYC Inspired · Culture Focused" |
 | Home base | Queens, New York (posts geotagged Queens; #HowardBeach) |
-| Core product | **1g pre-rolls** |
+| Core product | **1g pre-rolls** — the range today, NOT what the brand is. SLAPPZ, 2026-12-31: "keep the brand open, we're not a 1g preroll brand". Copy that says what SLAPPZ *is* (About, the locator eyebrow, metadata, structured data) says premium cannabis out of Queens and names no format. Copy about a product or the current range can still say 1g pre-roll |
 | B2B line | "Looking to add SLAPPZ HQ 1g pre-rolls to your shop? Send us a DM" — 718-708-8430. **The site does not publish this number.** SLAPPZ asked for it to come off; `/wholesale` routes to `wholesale@slappz.nyc` and Instagram DM. The number is still real, it is just not a route this site offers — do not re-add it |
 | Hashtags | #SLAPPZHQ #TheBrandThatSLAPPZ #Cannafamily #NYCannabis |
 | Trade pillars | Premium Flower · Bold Flavors · Consistent Quality · Shelf Appeal |

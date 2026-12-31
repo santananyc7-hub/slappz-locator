@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     template: '%s — SLAPPZ',
   },
   description:
-    'Find the licensed New York dispensaries carrying SLAPPZ 1g pre-rolls. Search by ZIP, city or address and get directions to the nearest shop.',
+    'Find the licensed New York dispensaries carrying SLAPPZ. Search by ZIP, city or address and get directions to the nearest shop.',
   applicationName: 'SLAPPZ Locator',
   keywords: [
     'SLAPPZ',

@@ -11,7 +11,7 @@ import { fitWords } from '@/lib/fit';
 export const metadata: Metadata = {
   title: 'About SLAPPZ — NYC Cannabis, Queens Born',
   description:
-    'SLAPPZ is a licensed New York cannabis brand out of Queens making 1g pre-rolls. Built through activations, budtender education and showing up in person.',
+    'SLAPPZ is a licensed New York cannabis brand out of Queens. Premium cannabis, NYC inspired, built through activations, budtender education and showing up in person.',
   alternates: { canonical: '/about' },
 };
 
@@ -76,7 +76,11 @@ export default function AboutPage() {
               <span className="extrude">LEGAL</span>
             </>
           }
-          lead="We're a 1g pre-roll brand out of Queens, licensed by the New York Office of Cannabis Management. This is how we actually got on shelves."
+          // SLAPPZ sent the first version back (2026-12-31): it opened "We're a 1g pre-roll
+          // brand", and they are not one. The range is 1g pre-rolls today; the brand is
+          // wider than its current format. So this line is their own positioning — "Premium
+          // Cannabis · NYC Inspired · Culture Focused" — and names no product.
+          lead="Premium cannabis out of Queens, licensed by the New York Office of Cannabis Management. NYC inspired, culture focused, and built by showing up in person."
         />
 
         <section className="tone-ink overflow-hidden px-5 py-16 sm:px-8 sm:py-24">

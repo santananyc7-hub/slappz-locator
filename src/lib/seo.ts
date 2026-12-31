@@ -30,7 +30,7 @@ export function brandLd(retailerCount: number) {
     name: 'SLAPPZ',
     alternateName: 'SLAPPZ HQ',
     slogan: 'The brand that SLAPPZ',
-    description: `SLAPPZ is an NYC cannabis brand producing 1g pre-rolls, available at ${retailerCount} licensed New York dispensaries.`,
+    description: `SLAPPZ is a premium NYC cannabis brand out of Queens, available at ${retailerCount} licensed New York dispensaries.`,
     url: SITE_URL,
     logo: absolute('/brand/slappz/logos/slappz-wordmark.png'),
     sameAs: ['https://www.instagram.com/slappz_hq/'],
@@ -51,7 +51,7 @@ export function organizationLd() {
     url: SITE_URL,
     logo: absolute('/brand/slappz/logos/slappz-wordmark.png'),
     description:
-      'SLAPPZ is a licensed New York cannabis brand out of Queens, producing 1g pre-rolls sold through licensed New York dispensaries.',
+      'SLAPPZ is a licensed New York cannabis brand out of Queens, sold through licensed New York dispensaries.',
     sameAs: ['https://www.instagram.com/slappz_hq/'],
     areaServed: { '@type': 'State', name: 'New York' },
     // The wholesale route, labelled as sales rather than consumer support. This carried the

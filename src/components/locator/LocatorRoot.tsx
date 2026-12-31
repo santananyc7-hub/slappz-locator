@@ -351,9 +351,9 @@ export function LocatorRoot({
               with Rasta palettes and neon-green-on-black dispensary templates. The honest
               signals available to this brand are the words and the product itself. */}
           {variant === 'section' ? (
-            <p className="plate mb-4">NEW YORK · 1G PRE-ROLLS</p>
+            <p className="plate mb-4">NEW YORK · PREMIUM CANNABIS</p>
           ) : (
-            <p className="meta rise on-image mb-3 text-acid">NEW YORK · 1G PRE-ROLLS</p>
+            <p className="meta rise on-image mb-3 text-acid">NEW YORK · PREMIUM CANNABIS</p>
           )}
 
           {/* In 'section' the page already has an h1 (the cover), so this steps down to h2
