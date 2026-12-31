@@ -27,6 +27,9 @@ import type { Edition, Product, RecordEntry } from '@/lib/types';
  * the published file contains no part of that mark. Re-crop from the original if this is
  * ever regenerated; do not scale the watermark out of view and call it removed.
  *
+ * The cut and the grade are both in scripts/prepare-lifestyle-photos.mjs now. The first
+ * version was the bare crop at twice its size, and SLAPPZ said the colours looked muted.
+ *
  * WHY THERE IS NO RUN 01 / RUN 02 PAIRING HERE YET
  * ------------------------------------------------
  * The brief asks to "pair a detail from Run 01 with its Run 02 counterpart at the same
@@ -49,6 +52,7 @@ import type { Edition, Product, RecordEntry } from '@/lib/types';
  */
 
 const NUMBER_WORDS = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+const sentenceCase = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 /**
  * "two hybrids, an indica and a sativa", counted off the catalog rather than written down.
@@ -128,14 +132,20 @@ export function Evolution({
                 run got to (counted from the repository, so it matches the locator) and what
                 is in the second (counted from the catalog). The old copy described the
                 packaging; this says what happened. */}
+            {/* Rewritten again 2026-12-31: SLAPPZ asked for it to sound more natural. The
+                facts are the same ones, still counted rather than typed. What changed is the
+                voice — first person, like /about, short sentences, and none of the site's
+                own vocabulary ("verified shops", "art panel") that nobody says out loud. */}
             <p className="mt-7 max-w-[42ch] text-lg leading-relaxed text-black/75">
-              The first run went out in the summer of 2026. It is now in {shopCount} verified
-              shops across {NUMBER_WORDS[marketCount] ?? marketCount} New York markets.
+              Our first run came out in the summer of 2026, and we carried it into shops
+              ourselves. Today you&apos;ll find SLAPPZ in {shopCount} licensed shops across{' '}
+              {NUMBER_WORDS[marketCount] ?? marketCount} New York markets.
             </p>
             <p className="mt-5 max-w-[42ch] text-lg leading-relaxed text-black/75">
-              {edition.title} is what comes next: {NUMBER_WORDS[packs.length] ?? packs.length}{' '}
-              strains{mix ? ` — ${mix} — ` : ', '}each tube with its own art panel. Same
-              lettering on the truck.
+              {edition.collection ?? edition.title} is what&apos;s next.{' '}
+              {sentenceCase(String(NUMBER_WORDS[packs.length] ?? packs.length))} new strains
+              {mix ? `: ${mix}.` : '.'} Every tube has its own artwork. Same name on the
+              truck.
             </p>
           </div>
 
@@ -161,8 +171,8 @@ export function Evolution({
             <figure>
               <div className="reveal-wipe relative aspect-[16/10] overflow-hidden bg-black/5">
                 <Image
-                  src="/brand/slappz/lifestyle/slappz-ssr-el.webp"
-                  alt="The official SLAPPZ SSR, its windshield lettered with the SLAPPZ wordmark, on a street beneath an elevated train line."
+                  src="/brand/slappz/lifestyle/slappz-ssr-windshield.webp"
+                  alt="The SLAPPZ SSR, its windshield lettered with the SLAPPZ wordmark, on a street beneath an elevated train line."
                   fill
                   sizes="(min-width:1024px) 760px, 92vw"
                   className="object-cover"
@@ -172,7 +182,7 @@ export function Evolution({
                   elevated structure above it. No neighbourhood is claimed — CLAUDE.md
                   § PHOTOGRAPHY, captions come off the frame. */}
               <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-black/60">
-                The official SLAPPZ SSR, under the elevated line
+                The SLAPPZ SSR, under the el
               </figcaption>
             </figure>
           </div>

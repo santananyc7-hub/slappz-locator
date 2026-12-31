@@ -45,6 +45,14 @@ const QUALITY = 82;
  *   crop    — [left, top, right, bottom] as fractions of the source, applied BEFORE the
  *             resize. For when the frame has to be placed sideways as well: a band alone
  *             always cuts from the centre.
+ *   grade   — { contrast, highlights, saturation, vibrance, warm }. A stronger regrade in place of the
+ *             light touch every other tile gets, for a frame that came in flat. Levels are
+ *             set from the frame itself, contrast is a curve on brightness only (`contrast`
+ *             deepens the dark half, `highlights` below 1 holds the bright half back so a
+ *             pale sky keeps its colour instead of going to white), and
+ *             `vibrance` lifts dull colour more than colour that is already full, so a
+ *             saturated area is not pushed into a flat block. No pixel is invented: it is
+ *             the same photograph with its tones moved.
  */
 
 /**
@@ -86,6 +94,23 @@ const PICKS = [
     crop: [0, 0.1465, 1, 0.8965],
   },
   {
+    from: 'WhatsApp Image 2026-09-25 at 6.45.46 PM.jpeg',
+    to: 'slappz-ssr-windshield.webp',
+    note: "The SSR's windshield, lettered with the SLAPPZ wordmark, under an elevated line.",
+    // The band is y 214-720 of the 1024 original, and it has to stay that: the frame
+    // carries a third-party publication's watermark bottom right, and the cut ends above
+    // it. Never widen this downwards.
+    aspect: 818 / 506,
+    width: 1600,
+    crop: [0, 214 / 1024, 1, 720 / 1024],
+    // REGRADED 2026-12-31. SLAPPZ said the colours looked muted, and they were: the frame
+    // is small and has a faded, low-contrast look, and it ships at twice its size on a
+    // pale page. Deeper blacks in the glass, a cleaner yellow, a blue sky. The first
+    // version of this tile (slappz-ssr-el.webp) was the same crop with no grade.
+    grade: { contrast: 1.35, highlights: 0.8, saturation: 1.38, vibrance: 0.55, warm: 0.01 },
+    sharpen: true,
+  },
+  {
     from: 'WhatsApp Image 2026-09-25 at 6.45.46 PM (2).jpeg',
     to: 'slappz-waterfront-table-wide.webp',
     note: 'The same waterfront setup, cut landscape for the About page slot.',
@@ -121,6 +146,44 @@ try {
 } catch {
   console.error('sharp is unavailable — try `npm install` first.');
   process.exit(1);
+}
+
+/** See `grade` above. Takes a pipeline, returns a new one over the regraded pixels. */
+async function regrade(pipeline, { contrast = 1, highlights = contrast, saturation = 1, vibrance = 0, warm = 0 }) {
+  const { data, info } = await pipeline.removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const luma = (r, g, b) => 0.299 * r + 0.587 * g + 0.114 * b;
+
+  // Levels: the darkest 0.4% of the frame becomes black and the brightest 0.2% white.
+  const hist = new Uint32Array(256);
+  for (let i = 0; i < data.length; i += 3) hist[Math.round(luma(data[i], data[i + 1], data[i + 2]))]++;
+  const total = info.width * info.height;
+  let lo = 0;
+  for (let v = 0, n = 0; v < 256; v++) if ((n += hist[v]) > total * 0.004) { lo = v; break; }
+  let hi = 255;
+  for (let v = 255, n = 0; v >= 0; v--) if ((n += hist[v]) > total * 0.002) { hi = v; break; }
+
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const curve = (x) => (x < 0.5 ? 0.5 * (2 * x) ** contrast : 1 - 0.5 * (2 * (1 - x)) ** highlights);
+
+  for (let i = 0; i < data.length; i += 3) {
+    let r = clamp((data[i] - lo) / (hi - lo));
+    let g = clamp((data[i + 1] - lo) / (hi - lo));
+    let b = clamp((data[i + 2] - lo) / (hi - lo));
+    const y = luma(r, g, b);
+    const lift = y > 1e-4 ? curve(y) / y : 1;
+    r *= lift; g *= lift; b *= lift;
+    const max = Math.max(r, g, b);
+    const full = max > 0 ? (max - Math.min(r, g, b)) / max : 0;
+    const boost = saturation + vibrance * (1 - full);
+    const grey = luma(r, g, b);
+    r = (grey + (r - grey) * boost) * (1 + warm);
+    g = grey + (g - grey) * boost;
+    b = (grey + (b - grey) * boost) * (1 - warm);
+    data[i] = Math.round(clamp(r) * 255);
+    data[i + 1] = Math.round(clamp(g) * 255);
+    data[i + 2] = Math.round(clamp(b) * 255);
+  }
+  return sharp(data, { raw: { width: info.width, height: info.height, channels: 3 } });
 }
 
 for (const pick of PICKS) {
@@ -160,16 +223,17 @@ for (const pick of PICKS) {
   }
 
   const width = pick.width ?? WIDTH;
-  pipeline = pipeline
-    .resize({
-      width,
-      height: Math.round(width / (pick.aspect ?? ASPECT)),
-      fit: 'cover',
-      position: 'centre',
-      withoutEnlargement: false,
-    })
-    .modulate({ saturation: 1.04 })
-    .linear(1.03, -4);
+  pipeline = pipeline.resize({
+    width,
+    height: Math.round(width / (pick.aspect ?? ASPECT)),
+    fit: 'cover',
+    position: 'centre',
+    kernel: 'lanczos3',
+    withoutEnlargement: false,
+  });
+  pipeline = pick.grade
+    ? await regrade(pipeline, pick.grade)
+    : pipeline.modulate({ saturation: 1.04 }).linear(1.03, -4);
 
   if (pick.sharpen) pipeline = pipeline.sharpen({ sigma: 1, m1: 0.6, m2: 0.4 });
 

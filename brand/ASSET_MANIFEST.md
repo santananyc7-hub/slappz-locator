@@ -133,6 +133,7 @@ real SLAPPZ photography now.
 | `slappz-shelf-marble.webp` | **Supplied by SLAPPZ** | `/wholesale` — `WE SET IT UP IN YOUR SHOP` | 🟢 Yes, 1100 × 1375, 172KB |
 | `slappz-shelf-woodroom.webp` | **Supplied by SLAPPZ** | `/wholesale` — same strip | 🟢 Yes, 1100 × 1375, 212KB |
 | `slappz-shelf-blueroom.webp` | **Supplied by SLAPPZ** | `/wholesale` — same strip | 🟢 Yes, 1100 × 1375, 176KB |
+| `slappz-ssr-windshield.webp` | **Supplied by SLAPPZ**, regraded (levels, contrast, colour — no pixel invented) | Homepage, `Same name. New chapter.` Caption "The SLAPPZ SSR, under the el" — off the frame | 🟢 Yes, 1600 × 990, 120KB. Cut from y 214–720 of an 818 × 1024 original so it ends above a third-party watermark; replaced the ungraded `slappz-ssr-el.webp` on 2026-12-31 when SLAPPZ said the colours looked muted |
 | `slappz-stand.webp` | **Supplied by SLAPPZ** | Homepage about block (`ThisIsSlappz`), set as a print. Caption "On the table" — off the frame; alt names no strain | 🟢 Yes, 768 × 1024, 71KB |
 | `wild-handball.webp`, `wild-marina.webp`, `wild-platform.webp` | **AI-generated** | **Retired.** Superseded by the real photographs above | ⚪ Unplaced — kept, not deleted |
 
