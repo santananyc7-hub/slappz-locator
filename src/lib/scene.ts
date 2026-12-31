@@ -155,15 +155,15 @@ export async function getScene(): Promise<Scene> {
  */
 export const SCENE_FRAMES: Record<ScenePhase, { wide: string; tall: string }> = {
   night: {
-    wide: '/brand/slappz/campaign/hero-ssr-el-night.webp',
-    tall: '/brand/slappz/campaign/hero-ssr-el-night-tall.webp',
+    wide: '/brand/slappz/campaign/hero-ssr-low-night.webp',
+    tall: '/brand/slappz/campaign/hero-ssr-low-night-tall.webp',
   },
   golden: {
-    wide: '/brand/slappz/campaign/hero-ssr-el-golden.webp',
-    tall: '/brand/slappz/campaign/hero-ssr-el-golden-tall.webp',
+    wide: '/brand/slappz/campaign/hero-ssr-low-golden.webp',
+    tall: '/brand/slappz/campaign/hero-ssr-low-golden-tall.webp',
   },
   day: {
-    wide: '/brand/slappz/campaign/hero-ssr-el-day.webp',
-    tall: '/brand/slappz/campaign/hero-ssr-el-day-tall.webp',
+    wide: '/brand/slappz/campaign/hero-ssr-low-day.webp',
+    tall: '/brand/slappz/campaign/hero-ssr-low-day-tall.webp',
   },
 };

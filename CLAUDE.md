@@ -165,6 +165,19 @@ layer is drawn over it from live conditions. `src/lib/scene.ts` is the whole of 
   disk (`hero-el-train-*`) and nothing references them. If a hero change is asked for again,
   the thing SLAPPZ has twice chosen is **this frame**: the truck under the elevated line
   with a train passing overhead.
+- **On `run-02` the camera moved, and nothing else did.** SLAPPZ asked for the Run 02 cover
+  to be rebuilt on a brand-new scene (2026-12-30). The subject they have twice chosen was
+  kept — yellow SSR, elevated line, train passing — and reshot from knee height on wet
+  asphalt: `hero-ssr-low-*`, six stills and a loop. `main` still serves `hero-ssr-el-*`,
+  which stay on disk as the revert target.
+- **The train has to sit where the scrim is light — upper RIGHT.** The first low-angle frame
+  put it upper left, behind the headline, under 90% black: a train nobody could see, with a
+  loop animating it. That is invisible in an image viewer and obvious on the page, so a
+  candidate frame gets judged in the hero, under the scrim, before anything is built on it.
+- **The loop is built with `scripts/loopify.sh`, 1s fade, at 20fps.** Seedance was given the
+  night still as both first and last frame and ignored the last: the train pulls away and
+  the clip ends on empty track. That is the motion wanted, so the tail is cross-faded into
+  the head as before. The 24fps render is played at 20 so the train takes longer to leave.
 - **The SSR is a hardtop, not a convertible.** Generators default to drawing it open, and
   SLAPPZ caught it on a regenerated frame. Any new frame must state the roof is closed —
   solid roof panel, full windshield frame, windows up — and be checked before it ships.

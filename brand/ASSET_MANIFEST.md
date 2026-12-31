@@ -177,11 +177,11 @@ placed. The logo lockups are superseded by `/public/brand/slappz/logos/` — see
 
 | Asset | Source | Usage | Production ready |
 | --- | --- | --- | --- |
-| `hero-ssr-el-night.webp` | **AI-generated** (Higgsfield, GPT Image 2.5) | Homepage hero ≥640px, NIGHT + age-gate backdrop | 🟡 In use — generated, see note |
-| `hero-ssr-el-golden.webp` / `-tall` | **AI-generated** (Higgsfield, GPT Image 2.5) | Homepage hero, GOLDEN HOUR | 🟡 In use — generated |
-| `hero-ssr-el-day.webp` / `-tall` | **AI-generated** (Higgsfield, GPT Image 2.5) | Homepage hero, DAY | 🟡 In use — generated |
-| `hero-ssr-loop.mp4` | **AI-generated** (Higgsfield, Seedance 2.6) | Hero ambient loop, desktop + night only | 🟡 In use — 4s, 278KB |
-| `hero-ssr-el-night-tall.webp` | **AI-generated** (Higgsfield, GPT Image 2.5) | Homepage hero <640px | 🟡 In use — generated, see note |
+| `hero-ssr-low-night.webp` / `-tall` | **AI-generated** (Higgsfield, GPT Image 2.5) | Homepage hero, NIGHT + age-gate backdrop | 🟡 In use on `run-02` — generated, see note |
+| `hero-ssr-low-golden.webp` / `-tall` | **AI-generated** (Higgsfield, Seedream 5.5 relight of the night frame) | Homepage hero, GOLDEN HOUR | 🟡 In use on `run-02` — generated |
+| `hero-ssr-low-day.webp` / `-tall` | **AI-generated** (Higgsfield, Seedream 5.5 relight of the night frame) | Homepage hero, DAY | 🟡 In use on `run-02` — generated |
+| `hero-ssr-low-loop.mp4` | **AI-generated** (Higgsfield, Seedance 2.6) | Hero ambient loop, desktop + night only | 🟡 In use on `run-02` — 5s, 238KB, see note |
+| `hero-ssr-el-{night,golden,day}.webp` / `-tall` / `hero-ssr-loop.mp4` | **AI-generated** (Higgsfield, GPT Image 2.5 / Seedance 2.6) | **The hero on `main` and in production.** Superseded on `run-02` by the low-angle set above | 🟡 Live on `main` — keep; it is the revert target |
 | `hero-queens-night.webp` | **AI-generated** (Recraft V4.1) | **Retired.** Superseded by the above | ⚪ Unplaced — kept, not deleted |
 | `hero-loop.mp4` | **AI-generated** (Seedance 2.0) | **Retired.** Was generated from `hero-queens-night` | ⚪ Unplaced — kept, not deleted |
 | `hero-el-train-{night,golden,day}.webp` / `-tall` / `-loop.mp4` | **AI-generated** (Higgsfield, Seedream 5.5 stills / Seedance 2.6 loops) | **Reverted 2026-12-30.** Were the hero for part of one day — a graffitied subway train crossing the el, no SSR — before SLAPPZ asked for the live hero back | ⚪ Unplaced — kept, not deleted |
@@ -189,6 +189,40 @@ placed. The logo lockups are superseded by `/public/brand/slappz/logos/` — see
 | Blacklight shark/jellyfish artwork | 📎 IG reference | Reference only | 📎 Reference only |
 | Yellow-cab B2B graphic | 📎 IG reference | Future `/retailers` trade page | 🔴 Needed |
 | 2-year anniversary graphic | 📎 IG reference | Reference only | 📎 Reference only |
+
+> **The `hero-ssr-low-*` set (2026-12-30) is the same subject from a new camera.** SLAPPZ
+> asked for the Run 02 cover to be recreated with a brand-new scene. What they have twice
+> chosen is the truck under the elevated line with a train passing, so that did not change;
+> the camera did. It is now about knee height on wet asphalt, front three-quarter on the
+> yellow SSR, with the el running from the upper right corner down to a vanishing point at
+> the far left and the train on top of it, tail lights toward camera.
+>
+> - **Night wide**: job `a10c6090-c748-4dcb-b2c6-5ed02cea4a19` (GPT Image 2.5, 16:9, 2K,
+>   quality high), referenced from the night tall so both cuts are one street.
+>   Master `/brand/source/generated/hero-ssr-low-night-wide.webp` (2688 × 1520).
+> - **Night tall**: job `a25fa4f1-ab75-44ec-9db9-93152732df43` (2:3). Master
+>   `hero-ssr-low-night-tallsrc.webp`.
+> - **Golden / day**: relights of those two frames, not new compositions, so only the light
+>   changes between phases (jobs `8271acdd`, `a2fc5f84` wide; `7f8eb8a0`, `b1dee000` tall).
+> - **Loop**: job `f1b0d8c2-a504-45c7-9a03-dcc274aa87c1` (Seedance 2.6, 5s, 720p, silent),
+>   started on the night wide. The train pulls away down the line and the clip ends on empty
+>   track, so the served file is that clip slowed to 20fps and closed with
+>   `sh scripts/loopify.sh <slowed> <out> 1.0 20` — 5.05s, 238KB. Master
+>   `hero-ssr-low-loop-src.mp4`.
+>
+> **Why the wide frame was generated twice.** The first attempt (job `79350d77`, not shipped)
+> put the camera under the el looking along it. It was a good picture and wrong for the
+> slot: the train ended up in the upper LEFT, which is exactly where the scrim has to be
+> black for the headline, so on the real page the train — the thing the loop exists to
+> show — was invisible. The shipped frame puts the train upper RIGHT, above the truck, where
+> the scrim is at its lightest. Judge a hero frame on the page, under the scrim, not in a
+> viewer.
+>
+> **Checked on every frame before placing:** roof closed (solid roof panel, full windshield
+> frame, windows up), no lettering, no plate, no livery, no people, no other vehicles, no
+> open water. The only mark on the truck is the maker's own grille badge.
+>
+> Everything below this point describes the `hero-ssr-el-*` set those frames replaced.
 
 > **`hero-ssr-el-night.webp` is generated imagery, not a photograph of anywhere real.** An
 > outer-borough street under an elevated line at night: wet asphalt throwing acid-green and

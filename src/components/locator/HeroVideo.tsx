@@ -21,16 +21,16 @@ import { useMediaQuery } from '@/lib/useMediaQuery';
  *      The image is what paints; this is decoration arriving later.
  *   4. `preload="none"`, so it costs nothing until the browser chooses to fetch it.
  *
- * THE FILE IS NOT A PALINDROME, whatever this comment said before 2026-12-30. Measured by
- * sampling mirrored frame pairs and diffing them: t=0 against t=9.166 comes back at 0.74
- * mean absolute difference, so the loop point is clean — but t=1.5 against t=7.666 is 5.15
- * and t=3.0 against t=6.166 is 3.19, which a mirrored file could not produce. It is a
- * one-way clip whose first and last frames happen to match.
+ * THE FILE IS NOT A PALINDROME, and must not become one. The train overhead moves in one
+ * direction — away from camera, down the line — and a mirrored file would run it backwards
+ * for half of every cycle. `scripts/loopify.sh` closes the loop by cross-fading the tail
+ * into the head instead.
  *
- * That matters because the train overhead moves in one direction. A genuinely mirrored file
- * would run it backwards for half of every cycle. Any replacement must keep this property:
- * loop cleanly WITHOUT mirroring — `scripts/loopify.sh` does it by cross-fading the tail
- * into the head. Do not "restore" the mirroring described by the old comment.
+ * The current file (`hero-ssr-low-loop.mp4`, 2026-12-30) is 5.05s at 20fps. Measured on it:
+ * last frame against first is 1.61 mean absolute difference, so the wrap is clean, and the
+ * headline's worst contrast across ten sampled frames is 14.4:1. It OPENS on empty track
+ * with the train fading in where the poster's train sits, which is what makes the hand-off
+ * from poster to video read as one picture.
  */
 export function HeroVideo({ poster }: { poster: string }) {
   const isDesktop = useMediaQuery('(min-width: 1024px)');
@@ -50,7 +50,7 @@ export function HeroVideo({ poster }: { poster: string }) {
       aria-hidden="true"
       tabIndex={-1}
     >
-      <source src="/brand/slappz/campaign/hero-ssr-loop.mp4" type="video/mp4" />
+      <source src="/brand/slappz/campaign/hero-ssr-low-loop.mp4" type="video/mp4" />
     </video>
   );
 }
